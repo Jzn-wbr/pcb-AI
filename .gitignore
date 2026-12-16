@@ -16,8 +16,6 @@ __pycache__/
 fp-info-cache
 
 # Fichiers générés
-**/renders/
-**/fabrication/
 **/datasheets/
 
 # Système
