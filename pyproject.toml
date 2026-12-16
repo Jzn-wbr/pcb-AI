@@ -1,0 +1,30 @@
+[project]
+name = "pcb-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Jzn-wbr", email = "jason.weber1@hes-so.ch" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "easyeda2kicad>=1.0.1",
+    "kiutils>=1.4.8",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "pcbdraw>=1.3.0",
+    "pillow>=13.0.0",
+    "pyyaml>=6.0.5",
+    "requests>=2.34.2",
+    "scipy>=1.18.1",
+    "sexpdata>=1.0.2",
+    "shapely>=2.2.0",
+]
+
+[project.scripts]
+pcb-ai = "pcb_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
