@@ -1,5 +1,5 @@
 mpn,description,boitier,quantite,statut,notes
-ESP32-WROOM-32,Module Wi-Fi,SMD,,disponible,Variante exacte et quantité à confirmer
-BQ24074RGTR,Chargeur LiPo Power Path,VQFN-16,,commandé,Référence et réception à confirmer
-FT232RL,Adaptateur USB-UART,module,1,commandé,Confirmer DTR RTS et logique 3V3
-POGO-6,Interface de programmation,,1,commandé,Confirmer pas et orientation
+FT232RL,Adaptateur USB-UART,module,1,commandé,contient un switch logique 3V3/5v
+POGO-6,Interface de programmation,pads,1,commandé,"6 pads pas de 1,27mm, ordre modifiable"
+ESP32-WROOM-32,Module Wi-Fi,SMD,2,disponible,Variante exacte à confirmer
+BQ24074RGTR,Chargeur LiPo Power Path,VQFN-16,5,commandé,Référence à confirmer

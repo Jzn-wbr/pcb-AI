@@ -624,7 +624,7 @@ wheels = [
 [[package]]
 name = "pcb-ai"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "easyeda2kicad" },
     { name = "kiutils" },
