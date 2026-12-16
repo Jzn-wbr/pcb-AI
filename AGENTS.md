@@ -64,6 +64,8 @@ Analyser fonctions, interfaces, puissance, budget, mécanique et risques. Propos
 
 ### B — Schéma
 
+Ajouter sur le schéma, près des composants concernés, des zones de texte indiquant les courants prévus et justifiant les valeurs critiques (choix des condensateurs de découplage, calcul de la résistance ISET, etc.).
+
 Générer .kicad_sch et .kicad_pro éditables ; symboles/empreintes vérifiés ; blocs lisibles, noms de nets clairs. Vérifier reset/boot, alimentation, découplage, protections, états GPIO, interfaces, tension et courant. ESP32 : vérifier strapping, pointes de courant et dégagement antenne selon variante. USB-C sink : CC1/CC2, courant autorisé et ESD selon usage. LiPo : vérifier cellule, courant/NTC, Power Path, protection indépendante si nécessaire, thermique et plage du régulateur . Exécuter ERC, justifier chaque avertissement et PWR_FLAG ; ne masquer aucune erreur. Exporter PDF et images lisibles, inspecter si vision disponible. Livrables : schéma, reports/B.md, ERC, rendus. Arrêt pour validation orale/écrite dans le chat de la phase B.
 
 ### C — Placement
