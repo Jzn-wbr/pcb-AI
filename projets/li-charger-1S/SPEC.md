@@ -20,10 +20,11 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 | NTC ON / OFF | Activer la surveillance ou sélectionner explicitement son contournement. Marquer OFF « BYPASS ». |
 | CHARGE ON / OFF | Autorisation générale de charge. OFF impose matériellement l’arrêt via CE même si le logiciel est bloqué. L’affichage et les sorties restent utilisables selon les sources présentes. |
 
-- Régler la consigne par balayage du doigt sur un curseur capacitif linéaire intégré au PCB, sans potentiomètre ni sélecteur de gamme. Électrodes de cuivre segmentées et imbriquées sous masque isolant continu. Étudier géométrie, dégagements, blindage, ESD et influence des masses selon le contrôleur retenu.
+- Régler la consigne par balayage du doigt sur un curseur capacitif linéaire intégré au PCB, sans potentiomètre ni sélecteur de gamme. Électrodes de cuivre segmentées et imbriquées sous masque isolant continu. Définir la géométrie, les dégagements, les masses, le blindage et la protection ESD selon les recommandations du fabricant du contrôleur retenu.
 - Réglage tactile aussi continu que possible de 100 à 1 500 mA, croissant de gauche à droite. En I-SET, le bargraphe indique la consigne approximative avec une résolution de 100 mA. Aucune précision fine de sélection exigée. Définir le pas électronique en phase A en privilégiant la simplicité, la robustesse et le coût.
 - Sous USB valide, permettre le réglage et la consultation de la consigne avant de brancher la cellule et charge coupée. Afficher la tension réelle dès qu’une cellule est présente, même charge coupée. La tension cible de 4,2 V est fixe et imprimée.
 - Autoriser le réglage uniquement en CHARGE OFF et I-SET. En ON, ignorer tout geste, même pendant une pause ou après la fin de charge. Ne mémoriser aucun geste pour plus tard. Au retour en OFF, attendre le retrait du doigt puis un nouveau balayage. Tester contact isolé, doigt posé au démarrage, humidité, parasites USB et commutation des LED.
+- Vérifier sur prototype la sensibilité, la répétabilité et l’absence de modification intempestive de la consigne dans tous les modes d’alimentation et d’affichage.
 - Initialiser la consigne à 100 mA au démarrage et la réinitialiser à 100 mA dès le débranchement de l’USB, même si la batterie maintient le MCU sous tension. Appliquer également cette remise à zéro au retrait de la cellule sous USB pour protéger la suivante. Ne jamais restaurer l’ancienne valeur au rebranchement. Un simple passage ON vers OFF conserve la consigne.
 - Vérifier en A le réarmement proposé après perte de source ou changement de cellule (passage OFF puis ON avant reprise). Tester notamment le retrait USB pendant une charge à forte consigne, puis son retour avec CHARGE resté sur ON.
 
@@ -127,7 +128,10 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 - PCB rectangulaire et compact ; objectif de rester sous 100 × 100 mm.
 
 - Quatre trous de fixation proposés ; diamètre, entraxes, hauteur et boîtier : TODO.
-- Deux rangées de LED alignées, curseur accessible au doigt, commandes et voyants regroupés, USB-C et batterie au bord.
+- Deux rangées de LED alignées, commandes et voyants regroupés, USB-C et batterie au bord.
+- En phase C, traiter le placement du curseur en priorité avec la puissance et la thermique. Privilégier un bord du PCB avec accès dégagé au doigt.
+- Réserver la zone des électrodes sur toutes les couches, sans composants, pistes étrangères ni décoration conductrice.
+- Garder les pistes tactiles courtes et limiter les couplages parasites. Éloigner des électrodes et de leurs pistes les signaux commutés, les lignes des LED multiplexées et les pistes de puissance.
 - **Exigence ergonomique majeure : la sérigraphie doit structurer le PCB en zones fonctionnelles clairement délimitées, comme la façade d'un instrument de laboratoire.** Grouper visuellement chaque commande avec les indicateurs qu'elle contrôle. Utiliser des cadres blancs fins, des titres courts, une hiérarchie typographique cohérente, des alignements propres et des espaces suffisants. Ne pas disperser les contrôles ni les légendes sur le PCB.
 - Zones à prévoir : USB IN ; BAT / NTC ; BATTERY VOLTAGE (15 LED et échelle) ; BATTERY CURRENT (15 LED, échelle, interrupteur I-SET / I-REAL et curseur) ; CHARGE CONTROL (CHARGE ON/OFF et NTC ON/OFF) ; STATUS (PWR, CHG, FULL, FAULT) ; OUTPUTS (SYS OUT, VBUS et 3V3) ; PROGRAMMING ; TEST POINTS.
 - Laisser les graduations et unités visibles avec les composants montés. Indiquer nom du projet, révision, polarités et repères de montage. Aucun texte recouvert par une empreinte ou sur une ouverture de masque. Vérifier l'aspect d'ensemble via le rendu 3D du dessus avant validation du placement.
