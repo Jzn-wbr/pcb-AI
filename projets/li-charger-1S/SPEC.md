@@ -77,7 +77,7 @@ Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm,
 ## 3. Entrées/sorties, communications, connecteurs
 
 - USB-C SMD, entrée 5 V uniquement, sans communication USB.
-- Protéger les lignes utilisées du port USB-C (VBUS 5 V, CC1 et CC2) contre les décharges électrostatiques (ESD) au plus près de l’embase. Préserver la détection du courant annoncé sur CC1 et CC2.
+- Protéger les deux lignes CC1 et CC2 du port USB-C contre les décharges électrostatiques (ESD) au plus près de l’embase. Préserver la détection du courant annoncé sur CC1 et CC2.
 - Batterie 1S protégée branchée directement sur une embase JST-PH détrompée à deux contacts au pas de 2,00 mm sur le PCB, sans pièce mécanique supplémentaire pour détecter le retrait. Convention de câblage selon la [photo fournie](images/PH-reference.png), vue de droite avec les contacts métalliques visibles et les fils vers la gauche, rouge (+) en haut et noir (−) en bas. Vérifier la polarité réelle avant branchement.
 - Connecteur NTC externe pour une sonde placée au contact de la cellule.
 - Trois connecteurs de sortie distincts et clairement identifiés : SYS OUT / GND (Power Path), 5V / GND (VBUS) et 3V3 / GND (régulée). Références et courant admissible à définir.
@@ -94,7 +94,7 @@ Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm,
 
 ## 5. Alimentation, tensions, courant de pointe, autonomie
 - Entrée nominale USB-C 5 V. Détecter ou limiter correctement le courant autorisé par la source USB-C, en tenant compte du chargeur, de la logique, des LED et des charges sur SYS OUT, VBUS et 3V3. Limiter et protéger la sortie VBUS qui contourne le chargeur. Aucun fonctionnement à 1,5 A garanti sur une source insuffisante.
-- La consigne maximale nominale vise 1,5 A. Utiliser les limitations du BQ24074 pour respecter ses limites électriques. Plafonner matériellement le courant de charge à 1,5 A, tolérances comprises. Conserver les 15 graduations jusqu’à 1,5 A pour I-REAL.
+- La graduation maximale I-SET correspond à une consigne approximative de 1 500 mA. Le BQ24074 limite matériellement le courant dans ses limites électriques. Le courant réel dépend des tolérances, de la source USB, des charges et de la température. Conserver les 15 graduations jusqu’à 1,5 A pour I-REAL.
 - Dimensionner les résistances de programmation, la terminaison, le temporisateur, les alimentations analogiques, les protections, les pistes et les vias selon les datasheets et calculs.
 - Limiter le courant des LED et vérifier le budget de courant dans le pire cas (toutes les LED actives).
 - Sur batterie seule, tant que la tension logique reste dans sa plage de fonctionnement, maintenir en continu le MCU, la mesure de tension, la sélection I-SET / I-REAL, les bargraphes et les voyants d’état, sans bouton de réveil ni extinction temporisée. Respecter la coupure de décharge profonde intégrée à la batterie, sans chemin parasite qui la contourne. En A, chiffrer la consommation propre et l’autonomie selon la luminosité et la charge externe. Vérifier les transitions USB dans les deux sens avec les sorties chargées.
@@ -115,7 +115,7 @@ Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm,
 
 | Fonction | Responsable | Couverture exigée |
 |---|---|---|
-| Charge normale | PCB, BQ24074 | Régulation CC/CV à 4,2 V, limitation matérielle à 1,5 A maximum, terminaison, temporisation de sécurité et régulation thermique du chargeur. |
+| Charge normale | PCB, BQ24074 | Régulation CC/CV à 4,2 V, consigne maximale d’environ 1,5 A avec limitation matérielle par le BQ24074, terminaison, temporisation de sécurité et régulation thermique du chargeur. |
 | Coupures de secours de la cellule | Batterie | Surtension, décharge profonde, surcourant en charge et en décharge, court-circuit aux bornes protégées. Aucun second protecteur de cellule sur le PCB. |
 | Polarité inversée au PH | PCB | Bloquer le courant dangereux dans les deux ordres de branchement, avec ou sans USB. Le détrompeur et la protection interne de la batterie ne suffisent pas. |
 | Court-circuit sur SYS OUT, VBUS ou 3V3 | PCB | Limiter ou couper chaque sortie indépendamment de la protection de la batterie, y compris sous USB seul. Utiliser MOSFET et fusible réarmable PTC sur chaque sortie. Vérifier les pointes et la tenue pendant le délai de déclenchement. |

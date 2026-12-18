@@ -7,7 +7,7 @@ Codex ajoute ici les décisions importantes, en 2 à 4 phrases maximum chacune. 
 Choix et raison, avec alternative si utile. Conséquence ou risque et source courte si nécessaire.
 -->
 
-## ADR-001 — Plafond de charge (A, accepté sur ce point uniquement)
+## ADR-001 — Plafond de charge (A, remplacé par ADR-005)
 Le 17 décembre 2026, l’utilisateur retient un plafond matériel de 1,5 A et une consigne nominale maximale proche de 1,35 A. La dispersion de KISET chez TI interdit de garantir ce plafond par une résistance calculée à 1,5 A typique. Le réseau et ses marges restent à valider.
 
 ## ADR-002 — Mesure indépendante (A, proposé)
@@ -19,8 +19,8 @@ Le 17 décembre 2026, l’utilisateur précise que la batterie se débranche sur
 ## ADR-004 — CH32V203C8T6 (A, proposé)
 Le coût indicatif inférieur et les fonctions TKey et USART1 en ROM motivent son étude en priorité. La qualité du curseur, le budget de broches et le premier flash restent à vérifier avant adoption.
 
-## ADR-005 — Retour à 1,5 A de consigne (A, proposé, révise ADR-001)
-L’utilisateur accepte une indication approximative saturée à 1,5 A et souhaite confier la limitation au BQ24074. Étudier ILIM pour conserver cette échelle tout en respectant le maximum absolu de BAT (TI §8.1). La variante à 1,34 A reste le repli.
+## ADR-005 — Retour à 1,5 A de consigne (A, principe accepté, remplace ADR-001)
+L’utilisateur accepte une indication approximative saturée à 1,5 A et souhaite confier la limitation au BQ24074. Conserver ISET et ILIM tels que dimensionnés dans le rapport A. La graduation haute indique la consigne, sans garantie de fournir 1,5 A à la cellule.
 
 ## ADR-006 — Gel de la consigne et réarmement (A, proposé)
 Séparer le réglage en mémoire du registre ISET à effacement asynchrone. Permettre le transfert en OFF avec cellule présente, et exiger une nouvelle séquence OFF puis ON après perte de source. Le modèle A3 teste la logique, la détection physique reste ouverte.
@@ -86,7 +86,7 @@ Le CH32 commande quatre NMOS ISET et reprend le verrouillage logiciel, avec coup
 OPA2 reprend la tension PH, ce qui libère le TLV9004 et laisse cinq électrodes tactiles. La sonde passe sur TS du BQ avec lecture PA7 pour signaler les défauts et resserrer la plage de charge sans TLV3704. Conserver le TLV7011 qui doit fonctionner avant le démarrage du MCU et le pilote des 34 LED.
 
 ## ADR-027 — Sorties discrètes (A, principe accepté, révise ADR-022)
-Remplacer les deux TPS2553 et le TPS22950C par des commutateurs MOSFET et trois PTC. Les limites d’usage ne sont plus des limites électroniques de courant. La conformité aux §5 et §6 reste à démontrer sous surcharge et court-circuit.
+Remplacer les trois interrupteurs de charge intégrés par des commutateurs MOSFET et trois PTC. Les limites d’usage ne sont plus des limites électroniques de courant. La conformité aux §5 et §6 reste à démontrer sous surcharge et court-circuit.
 
 ## ADR-028 — Pont de tension sur PA4 (A, principe accepté, révise ADR-026)
 Deux résistances de 10 kΩ à 1 % remplacent le soustracteur OPA2. PB10 et PB14 sont libérées, OPA1 conserve la mesure signée. La mesure référencée à GND exige de qualifier la correction de PH−, notamment sous USB en OFF quand le transistor de retour est bloqué.
