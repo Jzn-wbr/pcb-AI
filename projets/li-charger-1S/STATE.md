@@ -1,12 +1,13 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase B · IN_PROGRESS.** Phase A validée explicitement le 18 décembre 2026 sur la révision `9cac176`. Seul `agents/A.md` a changé entre cette révision et `ee46656`. Passage en B autorisé, schéma à commencer en session neuve.
+**Phase B · BLOCKED.** Base `da2bb06` du 18 décembre 2026. Phase A validée sur `9cac176`. Schéma réalisé à la demande de l’utilisateur. Revue de fin de phase et passage en C en attente.
 
-**Reprise en contexte vierge.** Lire [SPEC.md](SPEC.md), [rapport A](reports/A.md), [BOM](BOM.csv) et [brochage](reports/MCU.csv). Les [décisions](ADR.md) incluent les anciennes variantes. 47 références et 129 pièces par carte. BOOT0 et PB2/BOOT1 ont chacun un rappel de 10 kΩ à GND.
+**Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv) avec 130 pièces montées et une sonde. Lire [SPEC](SPEC.md), [rapport A](reports/A.md), [brochage](reports/MCU.csv) et [ADR](ADR.md). Les modifications de découplage sont proposées en ADR-033.
 
-**Prochaine action.** Lire les [consignes de phase B](../../agents/B.md) et commencer le schéma KiCad. Vérifier en priorité [les limites électriques et les contrôles transmis](reports/A.md#vérifications-à-transmettre). Les protections en défaut, la tenue thermique et le fonctionnement sur batterie faible restent à qualifier. Offres AliExpress non garanties. Essais sur émulateur limité avant toute batterie 1S protégée. Aucune simulation relancée.
+**Prochaine action.** Obtenir le plan CMS coté du MSS22D18 et vérifier les communs, puis lever l’écart trou–cuivre de J1 et les réserves électriques du [rapport B](reports/B.md) avant validation. Sans justification de tenue SYS, réexaminer ADR-027 en A sur accord explicite. Aucun essai sur cellule réelle.
 
 ## Accords des 17 et 18 décembre 2026
+
 
 - Spécifications initiales et signalisation acceptées, démarrage de la phase A autorisé.
 - Cible initiale de 1,35 A révisée à 1,5 A nominal affiché, dans les limites du BQ24074.
@@ -28,5 +29,7 @@
 - 18 décembre 2026, mesure différentielle OPA2 acceptée. Deux 30 kΩ ajoutées par carte, aucune nouvelle référence. Précision et injections à vérifier.
 - 18 décembre 2026, ajout accepté d’une 10 kΩ dédiée à BOOT0, rappel CAY16 conservé sur BOOT1. Revue A en attente.
 - 18 décembre 2026, phase A validée sur `9cac176`. La validation couvre les choix d’architecture et de composants. Les essais matériels restent à faire.
+
+- 18 décembre 2026, pause pour revoir le calcul SYS puis demande explicite de réaliser le schéma B. Aucun changement d’architecture ni acceptation des risques.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.

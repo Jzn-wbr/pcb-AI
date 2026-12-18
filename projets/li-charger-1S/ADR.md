@@ -102,3 +102,6 @@ Réserver PB2/BOOT1 à la masse et déplacer le rappel 10 kΩ du réseau CAY16 v
 
 ## ADR-032 — Rappels indépendants du CH32 (A, choix accepté, remplace ADR-031)
 Ajouter une résistance 0603 de 10 kΩ à ±1 % entre BOOT0 et GND pour le démarrage autonome. Conserver le rappel 10 kΩ du CAY16 sur PB2/BOOT1 afin de laisser PB2 disponible après démarrage.
+
+## ADR-033 — Schéma sur architecture A et découplage (B, proposé)
+Après discussion de la pointe SYS, l’utilisateur demande le schéma sur la base existante. La tenue en défaut reste ouverte sans nouveau limiteur. Trois 10 µF par rail BAT et OUT et quatre 2,2 µF 0805 remplacent les paires de 10 µF et les quatre 1 µF pour garder une marge sous polarisation, à vérifier sur lot.
