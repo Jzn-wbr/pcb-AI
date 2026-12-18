@@ -4,7 +4,20 @@
 
 [Spécification](../SPEC.md) · [BOM provisoire](../BOM.csv) · [Broches du MCU](MCU.csv) · [Décisions](../ADR.md)
 
-## Choix principaux
+## Simplifications proposées avant modification de la BOM
+
+Base `d5adb7b` décrite ci-dessous. Sur 136 pièces, 34 sont des LED, 37 des résistances ou réseaux et 27 des condensateurs. Les quatre changements suivants donneraient **environ 125 pièces**, à passifs secondaires comparables. Économie indicative de **1,74 à 6,85 CHF par carte** aux prix de la BOM, si les nouvelles résistances coûtent autant que les anciennes.
+
+| Exigence | Proposition | Gain prévu et contrepartie |
+|---|---|---|
+| Blocage logiciel (§4) | Utiliser l’IWDG du CH32 sur son oscillateur indépendant, déjà prévu pour le repli USB. Garder CE matériel en OFF et inactif au reset. | 3 pièces, TPS3431, CWD et un découplage présumé. Perte de la surveillance externe. Vérifier reset, broches et réarmement sur blocage. |
+| Entrée 5 V (§5) | Alimenter directement le BQ et le TPS2553 de VBUS depuis le port, selon [TI fig. 9-2 et 10-12](../sources/bq24074.pdf). Conserver Rd, ESD, EN2 et les trois limiteurs de sortie. | 3 pièces, TPS259530, 1 kΩ ILM et 22 nF. Plus d’écrêtage ni de limitation globale par eFuse. Vérifier capacité totale avant les interrupteurs (<10 µF), appel et retours. Source 5 V conforme uniquement. |
+| Mesure et CTN (§2 et §6) | Alimenter le pont CTN et ses deux seuils par VLOG. Mesurer VLOG sur l’entrée VBUS de l’[INA226 fig. 8-1](https://www.ti.com/lit/ds/symlink/ina226.pdf), indépendante du shunt, pour convertir les codes ADC. Conserver la mesure différentielle PH et la fenêtre matérielle. | 3 pièces, REF3320 et deux condensateurs. Vérifier l’erreur lors des variations de VLOG, l’autoéchauffement CTN et la calibration. Le registre de puissance ne représente plus celle du pack. |
+| Réglage approximatif (§2) | Garder 8,87 kΩ et quatre branches 9,53 / 4,75 / 2,40 / 1,20 kΩ à 0,1 %, deux voies TMUX puis deux NMOS. Même loi et même ILIM. | 2 pièces, une résistance et un NMOS. 16 codes au lieu de 32, 100 à 1 493 mA nominaux, pas de 90 à 94 mA. Les 15 graduations restent accessibles par arrondi. R minimale calculée 595,28 Ω. |
+
+**À conserver.** Le reset interne du CH32 peut descendre à 1,9 V, sous les 2,7 V du pilote et de l’INA226. Garder le TPS3808. Conserver le registre et la logique tant que la coupure de CE, le gel en ON et la perte USB sur batterie ne sont pas assurés autrement. Garder le TLV7011 pour l’amorçage, le TLV3704 pour la fenêtre CTN, le TMUX pour CC et ISET. Le TLV9004 reste à dimensionner pour mesurer PH− flottant. Les résistances de cette mesure ne sont pas encore détaillées. Aucun gain compté sur ces blocs.
+
+## Choix principaux de la base à 136 pièces
 
 | Fonction | Proposition et limite |
 |---|---|

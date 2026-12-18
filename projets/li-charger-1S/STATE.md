@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Revue A du 18 décembre 2026, 136 pièces. Le LDO AP2112K remplace le convertisseur de la révision c10a41d. Attendre l’accord explicite avant B. Propositions ADR-019, 021 et 022. Offres AliExpress non garanties. En B, contrôler le démarrage sur batterie faible, le seuil de reset, la séquence de grille, les fuites en inversion, les contacts NTC, le démarrage à 100 mA, le repli USB sous 60 ms et le remappage GPIO. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Revue A du 18 décembre 2026. Base d5adb7b de 136 pièces inchangée. Quatre simplifications proposées dans reports/A.md (environ 125 pièces). Attendre le choix avant modification de la BOM et nouvelle revue A. Le LDO AP2112K remplace le convertisseur de la révision c10a41d. Attendre l’accord explicite avant B. Propositions ADR-019, 021 et 022. Offres AliExpress non garanties. En B, contrôler le démarrage sur batterie faible, le seuil de reset, la séquence de grille, les fuites en inversion, les contacts NTC, le démarrage à 100 mA, le repli USB sous 60 ms et le remappage GPIO. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
