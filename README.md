@@ -11,7 +11,7 @@ codex --sandbox workspace-write
 ```
 Installer au préalable Codex, KiCad CLI récent, Python, tmux, Git et les outils de rendu nécessaires. Vérifier les versions. Autoriser le réseau selon les besoins sans désactiver le sandbox par défaut.
 
-Dans Codex, envoyer : « Travaille sur projets/mon-pcb. Lis AGENTS.md et reprends la phase courante. Arrête-toi à chaque revue pour me demander mon accord. »
+Dans Codex, demander « Travaille sur projets/mon-pcb. Reprends la phase courante et arrête-toi à chaque revue pour me demander mon accord. »
 
 Détacher tmux : Ctrl+B puis D. Revenir : `tmux attach -t pcb`. Codex peut travailler pendant la déconnexion, mais attendra ton accord à la revue.
 
@@ -32,6 +32,8 @@ Codex récupère le profil DRC JLCPCB approprié avant le routage, le compare au
 Si le contexte devient trop important, demander à Codex de sauvegarder l'état puis quitter et relancer Codex dans une nouvelle session. Il reprend à partir des fichiers ; si une revue est en attente, il te la présente de nouveau avant de demander ton accord.
 
 ## Fichiers
-AGENTS.md : règles communes et préférences ; STOCK.csv : inventaire ; SPEC.md : cahier des charges ; STATE.md : suivi automatique ; ADR.md : décisions courtes. Les dossiers kicad/, reports/, renders/, scripts/, datasheets/, libraries/, 3dmodels/, fabrication/ et rules/ sont créés au besoin. Ne pas utiliser _template comme projet actif.
+Modifier [AGENTS.md](AGENTS.md) pour les règles communes et le fichier correspondant dans [agents/](agents/) pour une phase précise. Par exemple, en phase A, Codex lit les règles communes et [agents/A.md](agents/A.md). La phase active est indiquée dans `STATE.md`.
+
+`STOCK.csv` recense les composants. Chaque projet possède un cahier des charges `SPEC.md`, un suivi `STATE.md` et un journal des décisions `ADR.md`. Les dossiers kicad/, reports/, renders/, scripts/, datasheets/, libraries/, 3dmodels/, fabrication/ et rules/ sont créés au besoin. Ne pas utiliser _template comme projet actif.
 
 Les validations sont des instructions, pas un verrou logiciel. Le workflow n'a pas été testé de bout en bout sur Debian. Aucun achat automatique.

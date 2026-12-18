@@ -1,10 +1,12 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase A · WAITING_APPROVAL.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
+**Phase A · BLOCKED.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Revue A du 18 décembre 2026. Les quatre simplifications proposées en `e01221c` sont intégrées (ADR-023). BOM de 125 pièces, 56 références. Attendre la validation explicite de cette révision avant B. Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VLOG. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Révision `593b8d1` non validée le 18 décembre 2026. Phase A en pause dans l’attente des motifs de l’utilisateur. Reprendre avec ses retours et soumettre une nouvelle revue A avant tout passage en B. Les quatre simplifications de `e01221c` restent intégrées (ADR-023, 125 pièces, 56 références).
+
+Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VLOG. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
