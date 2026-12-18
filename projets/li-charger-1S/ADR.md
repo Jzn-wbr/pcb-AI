@@ -6,3 +6,63 @@ Codex ajoute ici les décisions importantes, en 2 à 4 phrases maximum chacune. 
 ## ADR-001 — Titre (phase A, proposé)
 Choix et raison, avec alternative si utile. Conséquence ou risque et source courte si nécessaire.
 -->
+
+## ADR-001 — Plafond de charge (A, accepté sur ce point uniquement)
+Le 17 décembre 2026, l’utilisateur retient un plafond matériel de 1,5 A et une consigne nominale maximale proche de 1,35 A. La dispersion de KISET chez TI interdit de garantir ce plafond par une résistance calculée à 1,5 A typique. Le réseau et ses marges restent à valider.
+
+## ADR-002 — Mesure indépendante (A, proposé)
+Mesurer le courant signé par shunt dans le trajet commun de la cellule. La sortie ISET ne couvre pas la décharge et CHG seul ne qualifie pas la terminaison (TI SLUS810N §9.3.5.7).
+
+## ADR-003 — Batterie directement sur JST-PH (A, interface acceptée)
+Le 17 décembre 2026, l’utilisateur précise que la batterie se débranche sur le PCB en PH 2 voies au pas de 2 mm. Réserver ce format à BAT et étudier séparément la détection de retrait.
+
+## ADR-004 — CH32V203C8T6 (A, proposé)
+Le coût indicatif inférieur et les fonctions TKey et USART1 en ROM motivent son étude en priorité. La qualité du curseur, le budget de broches et le premier flash restent à vérifier avant adoption.
+
+## ADR-005 — Retour à 1,5 A de consigne (A, proposé, révise ADR-001)
+L’utilisateur accepte une indication approximative saturée à 1,5 A et souhaite confier la limitation au BQ24074. Étudier ILIM pour conserver cette échelle tout en respectant le maximum absolu de BAT (TI §8.1). La variante à 1,34 A reste le repli.
+
+## ADR-006 — Gel de la consigne et réarmement (A, proposé)
+Séparer le réglage en mémoire du registre ISET à effacement asynchrone. Permettre le transfert en OFF avec cellule présente, et exiger une nouvelle séquence OFF puis ON après perte de source. Le modèle A3 teste la logique, la détection physique reste ouverte.
+
+## ADR-007 — Surveillance USB-C (A, proposé)
+La fiche TUSB320LAI §7.2.1.2 décrit une lecture à l’attachement. Étudier la surveillance des tensions CC en continu et conditionner la branche haute de 5,62 kΩ à deux indications concordantes. Le coût et la tenue aux transitions restent à vérifier.
+
+## ADR-008 — Convention PH (A, proposé selon photo utilisateur)
+Affecter le circuit 1 au noir CELL_NEG et le 2 au rouge CELL_POS selon la vue des contacts et le dessin du PHR-2 JST page 3. La protection inverse reste nécessaire et la polarité des pièces réelles doit être mesurée.
+
+## ADR-009 — Affichage économique (A, proposé)
+Deux registres et trois groupes de LED permettent de conserver les deux barres et les quatre états. Vérifier le courant de crête, la luminosité et le routage avant de confirmer cette économie modeste.
+
+## ADR-010 — Détection sur les deux contacts PH (A, contrainte acceptée, solution proposée)
+L’utilisateur écarte toute pièce mécanique auxiliaire le 17 décembre 2026. Étudier une impulsion de mesure au shunt et une isolation électronique au repos sous USB. L’étude A5 révèle une défaillance si la commande tarde, interdisant de considérer cette protection comme acquise.
+
+## ADR-011 — Changement de cellule en OFF (A, règle acceptée, remplace la détection rapide d’ADR-010)
+Le 17 décembre 2026, l’utilisateur accepte le changement de batterie en OFF et le retour à 100 mA à chaque passage ON → OFF. La présence reste indicative et la sonde active est retirée. Un remplacement non détecté en ON peut conserver l’ancienne consigne. Les protections électriques indépendantes et le réarmement après perte USB restent exigés.
+
+## ADR-012 — Séparer décharge et autorisation de charge (A, proposé)
+Étudier une diode idéale LM66100 et un PMOS de charge commandé par le second pôle du curseur CHARGE. Le connecteur PH reste direct. Les essais A7 montrent des impulsions lors d’une inversion rapide et ne permettent pas de qualifier la protection.
+
+## ADR-013 — Alimentation des sorties à batterie basse (A, proposé)
+Étudier la mise en commun du TPS63031 pour la logique et la sortie 3V3 et un TPS22950C pour SYS, avec une cible de 350 mA sur SYS seul. Vérifier la tenue du MCU et l’arrêt de charge si la sortie externe est court-circuitée. Voir reports/A.md.
+
+## ADR-014 — Charge bloquée dès la prise PH (A, proposé en remplacement d’ADR-012)
+Placer le PMOS d’autorisation avant les condensateurs, avec une Schottky de décharge et une voie de mesure indépendante. Le banc A8 converge au démarrage et réduit les pointes en OFF. Une inversion en pleine conduction demeure dangereuse et la fermeture demande une comparaison préalable des tensions.
+
+## ADR-015 — Qualification indépendante de l’USB et de la NTC (A, proposé)
+Alimenter le contrôleur CC depuis VBUS avant l’interrupteur d’entrée et conditionner le démarrage principal à une annonce suffisante. Alimenter la sonde par une référence indépendante de CE et faire agir sa fenêtre directement sur l’autorisation matérielle. Le BYPASS doit être confirmé sur les deux pôles.
+
+## ADR-016 — Simplification (A, proposé, révise ADR-007, 009 et 015)
+Confier les 34 LED à l’IS31FL3236A, la détection CC au STUSB4500L et la surveillance de base de la CTN au BQ24074. Le TMUX1511 réduit le nombre de commutateurs et le 74HC273 conserve aussi l’armement. Vérifier les marges de tension des LED, le repli USB et les seuils thermiques avant adoption.
+
+## ADR-017 — Batteries protégées uniquement (A, accepté pour ce périmètre, révise ADR-014)
+L’utilisateur accepte de confier les coupures de secours au protecteur intégré à la batterie. Le PCB conserve la régulation, la sécurité de charge, la protection contre l’inversion et la limitation des sorties. Le retrait du BQ29700 et de sa voie de mesure exclut les cellules non protégées.
+
+## ADR-018 — Comparateur et NMOS sur le retour (A, principe accepté, remplace ADR-014)
+Reprendre la figure 1 de Maxim APP 4572, avec un TLV7011 alimenté par VLOG et un AO3400A. Le démarrage autonome repose sur la diode interne et impose de vérifier les chemins de retour. Les valeurs proposées et les transitoires restent à qualifier.
+
+## ADR-019 — Seuils de charge et démarrage (A, proposé, révise ADR-016 et précise ADR-018)
+TS seul dépasse la plage 0–45 °C visée. Reprendre la fenêtre indépendante d’ADR-015 avec deux comparateurs disponibles. Sous USB valide, OFF bloque aussi le NMOS pour éviter le maintien après retrait. La Schottky de retour réduit la chute au démarrage et impose de contrôler les fuites en inversion.
+
+## ADR-020 — USB-C (A, proposé)
+Réserver l’entrée principale aux sources annonçant 1,5 A ou 3 A. La limitation matérielle inclut une marge pour VBUS et l’auxiliaire. Une annonce par défaut laisse la carte sur batterie si disponible.

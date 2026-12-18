@@ -1,0 +1,84 @@
+A8 - defaut historique arret_110, ne pas lancer automatiquement
+* Ngspice 44.2 en mode PSpice (set ngbehavior=ps dans spinit).
+* Modele TI externe https://www.ti.com/lit/zip/slpm162 (SLPM162A).
+* SHA256 archive 202640eaf1bba880a9955945f593e186270a5521df0df211202487586dd5e61f
+* Dans une copie temporaire de CSD25404Q3.lib ajouter le signe egal
+* entre le nom et la valeur des .PARAM pWidth et perim.
+* Retrait a 500 us, inversion a 600 us, debut de coupure a 610 us.
+* Resultat historique bmin = -1.341951 V, opposite = 29.62844 A.
+* Comparaison arret_avant avec interlock=-100, opposite = 0.9878374 A.
+.include CSD25404Q3.lib
+.param initial=3.7 final=-4.2 usb=4.2 feed=3 interlock=110 lead=0.1
+.param had=1 cg=2.2n cb=10u dead=0 late=0
+.param rneg=0.036
+.param purge=100k monload=1meg
+.temp 27
+* USB represente la tension de test cote BAT du chargeur, pas VBUS.
+Vsrc v sys PWL(0 {usb*(1-late)} 2m {usb*(1-late)} 2.1m {usb})
+Rfeed v board {feed}
+Rneg sys 0 {rneg}
+Ebat batdiff 0 board sys 1
+Resr board vcap 0.025
+Cb vcap sys {cb}
+Vold old 0 {initial}
+Vnew new 0 {final}
+Rold old a 0.1
+Rnew new wire 0.12
+Lcable wire b 100n
+Ccable b 0 30p
+Voldctl co 0 PWL(0 1 0.5m 1 0.5001m 0)
+Vnewctl cn 0 PWL(0 0 {arr} 0 {arr+100n} 1)
+Bbefore a ph I=V(a,ph)*(1e-10+100*V(co)**2*had)
+Bafter b ph I=V(b,ph)*(1e-10+100*V(cn)**2)
+* Blocage en tete, SS14 parallele pour la decharge.
+X1 ph gate p CSD25404Q3
+Daux ph p ss14
+Rsn ph sn 10
+Csn sn p 1n
+Rgs gate p 220k
+Cgs gate p {cg}
+.param allow={if(interlock>10000,0,1)}
+Vauth auth 0 PWL(0 0 0.025m 0 0.026m {allow} {0.5m+min(2000,interlock)*1u} {allow} {0.501m+min(2000,interlock)*1u} 0)
+Bclose gate 0 I=V(gate)*V(auth)/22000
+Boff gate p I=V(gate,p)*(1-V(auth))/150
+.meas tran active find i(Vold) at=0.45m
+.meas tran inrush max i(Vold) from=0.025m to=0.45m
+Dclamp 0 p ss14
+.model ss14 d(is=0.3u n=1.12 rs=0.05 cjo=150p bv=40)
+Xsoft isolated soft p CSD25404Q3
+Rsoft soft 0 22k
+Csoft soft p 47n
+Cmiller soft isolated 3.3n
+Rsh isolated board 0.01
+* entree BAT du BQ29700, retour idealise
+Rf ph sense 330
+Xsense sense 0 monitor CSD25404Q3
+Cf monitor 0 100n
+Rmon monitor 0 {monload}
+Rbleed ph 0 {purge}
+Vload ctl 0 PWL(0 0 0.1m 0 0.2m 1)
+Bload board sys I={V(ctl)*dead*1e-3*min(1,max(0,V(board,sys)/0.2))}
+.options method=trap reltol=0.003 abstol=1n vntol=1u chgtol=1e-14 trtol=7
+.param arr={0.5m+lead*1m}
+.tran 0.2u {arr+2m}
+.meas tran bmin min v(batdiff) from={arr} to={arr+2m}
+.meas tran pmin min v(monitor) from={arr} to={arr+2m}
+.meas tran rawmin min v(p) from={arr} to={arr+2m}
+.meas tran peak min i(Vnew) from={arr} to={arr+2m}
+.meas tran opposite max i(Vnew) from={arr} to={arr+2m}
+.meas tran tail find i(Vnew) at={arr+1.99m}
+.meas tran bat find v(batdiff) at={arr+1.99m}
+.meas tran raw find v(ph) at={arr+1.99m}
+.meas tran unplug find v(ph) at={arr-10u}
+.meas tran iso_min min v(isolated) from={arr} to={arr+2m}
+.meas tran rmsplug rms i(Vnew) from={arr} to={arr+2m}
+.meas tran returnpeak max v(sys) from={arr} to={arr+2m}
+.meas tran returnmin min v(sys) from={arr} to={arr+2m}
+Egs vgs 0 gate p 1
+Eds vds 0 ph p 1
+.meas tran gmin min v(vgs)
+.meas tran gmax max v(vgs)
+.meas tran dmin min v(vds)
+.meas tran dmax max v(vds)
+.meas tran mfin find v(monitor) at={arr+1.99m}
+.end

@@ -1,16 +1,19 @@
-# État du projet — géré uniquement par Codex
+# Li-CHARGER 1S — 18 décembre 2026
 
-- Phase A — Architecture et composants, NOT_STARTED.
-- 2026-12-17 — Cadrage mis à jour dans SPEC.md et images/concept-pcb.png. Illustration indicative uniquement.
-- 2026-12-17 — Batterie seule avec affichage actif, mesure bidirectionnelle, verrouillage en ON et retour à 100 mA au débranchement USB. Signalisation validée et réarmement proposé dans SPEC.md.
-- 2026-12-17 — Cadrage SPEC.md précisé pour la sérigraphie des sorties, le MCU UART hors ESP32 et les essais de protection.
-- 2026-12-17 — Vérification de la cellule et choix du courant à la charge de l’utilisateur, sans identification automatique.
-- 2026-12-17 — Réglage tactile quasi continu, affichage approximatif à 100 mA près en I-SET. Pas électronique à définir en A.
-- 2026-12-17 — Illustration images/concept-pcb.png actualisée (UART, I-REAL, 34 LED). Calibres de sortie à définir en A.
-- 2026-12-17 — SPEC.md §§ 2 et 7 complétés pour le placement prioritaire du curseur, le routage tactile et les essais sur prototype.
-- Prochaine action : étudier en A le MCU, la commande sûre ISET, la détection des états, les protections et les budgets USB et thermique.
-- Aucun livrable de phase ni manifeste à ce stade.
+**Phase A · WAITING_APPROVAL.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
 
-## Accords humains enregistrés par Codex
-- 2026-12-17 — Signalisation validée explicitement en cadrage. PWR fixe sous USB valide, clignotement lent sur batterie seule. En I-REAL, barre fixe en charge et pulsée en décharge.
-Aucune phase validée.
+[Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
+
+Revue A du 18 décembre 2026, 145 pièces. Révision identifiée par le commit de cette revue. Attendre l’accord explicite avant B. Propositions ADR-019 et 020. Offres AliExpress non garanties. En B, contrôler la séquence de grille, les fuites en inversion, les contacts NTC, le repli USB et les broches. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+
+Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
+
+## Accords du 17 décembre 2026
+
+- Spécifications initiales et signalisation acceptées, démarrage de la phase A autorisé.
+- Cible initiale de 1,35 A révisée à 1,5 A nominal affiché, dans les limites du BQ24074.
+- PH direct selon photo, sans contact supplémentaire. Réponse initiale sur le faisceau retirée. Changement en OFF et remise à 100 mA sur ON → OFF acceptés.
+- Composants économiques sans plafond fixé. Seule l’extraction locale de Ngspice dans /tmp a été autorisée.
+- Format commun BOM et stock, règles de concision, simulations exceptionnelles et tri des fichiers demandés. Aucun passage au schéma.
+- Simplification acceptée pour les batteries protégées uniquement. Le PCB conserve la protection contre l’inversion et les courts-circuits des sorties. Aucun accord de fin de phase.
+- Choix demandé du comparateur et du NMOS sur le retour. Aucun accord de fin de phase.

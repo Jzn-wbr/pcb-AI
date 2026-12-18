@@ -1,7 +1,7 @@
 # Spécifications — Li-CHARGER 1S
 
 ## 1. Nom et objectif
-Chargeur de laboratoire autonome LiPo ou Li-ion 1S à fin de charge 4,2 V. Le BQ24074 assure la charge CC/CV et le Power Path. Un microcontrôleur économique et très répandu gère le curseur tactile, la consigne et les affichages. Utilisation sans ordinateur après programmation. Cinq cartes identiques entièrement assemblées avec trois sorties SYS OUT, VBUS et 3V3.
+Chargeur de laboratoire autonome pour batteries LiPo ou Li-ion 1S protégées uniquement, à fin de charge 4,2 V. Le BQ24074 assure la charge CC/CV et le Power Path. Un microcontrôleur économique et très répandu gère le curseur tactile, la consigne et les affichages. Utilisation sans ordinateur après programmation. Cinq cartes identiques entièrement assemblées avec trois sorties SYS OUT, VBUS et 3V3.
 
 ![Concept visuel du chargeur, masque vert](images/concept-pcb.png)
 
@@ -21,19 +21,20 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 | CHARGE ON / OFF | Autorisation générale de charge. OFF impose matériellement l’arrêt via CE même si le logiciel est bloqué. L’affichage et les sorties restent utilisables selon les sources présentes. |
 
 - Régler la consigne par balayage du doigt sur un curseur capacitif linéaire intégré au PCB, sans potentiomètre ni sélecteur de gamme. Électrodes de cuivre segmentées et imbriquées sous masque isolant continu. Définir la géométrie, les dégagements, les masses, le blindage et la protection ESD selon les recommandations du fabricant du contrôleur retenu.
-- Réglage tactile aussi continu que possible de 100 à 1 500 mA, croissant de gauche à droite. En I-SET, le bargraphe indique la consigne approximative avec une résolution de 100 mA. Aucune précision fine de sélection exigée. Définir le pas électronique en phase A en privilégiant la simplicité, la robustesse et le coût.
+- Réglage tactile aussi continu que possible de 100 mA à 1 500 mA nominaux, croissant de gauche à droite. En I-SET, le bargraphe indique la consigne approximative avec une résolution de 100 mA. Aucune précision fine de sélection exigée. Définir le pas électronique en phase A en privilégiant la simplicité, la robustesse et le coût.
 - Sous USB valide, permettre le réglage et la consultation de la consigne avant de brancher la cellule et charge coupée. Afficher la tension réelle dès qu’une cellule est présente, même charge coupée. La tension cible de 4,2 V est fixe et imprimée.
 - Autoriser le réglage uniquement en CHARGE OFF et I-SET. En ON, ignorer tout geste, même pendant une pause ou après la fin de charge. Ne mémoriser aucun geste pour plus tard. Au retour en OFF, attendre le retrait du doigt puis un nouveau balayage. Tester contact isolé, doigt posé au démarrage, humidité, parasites USB et commutation des LED.
 - Vérifier sur prototype la sensibilité, la répétabilité et l’absence de modification intempestive de la consigne dans tous les modes d’alimentation et d’affichage.
-- Initialiser la consigne à 100 mA au démarrage et la réinitialiser à 100 mA dès le débranchement de l’USB, même si la batterie maintient le MCU sous tension. Appliquer également cette remise à zéro au retrait de la cellule sous USB pour protéger la suivante. Ne jamais restaurer l’ancienne valeur au rebranchement. Un simple passage ON vers OFF conserve la consigne.
-- Vérifier en A le réarmement proposé après perte de source ou changement de cellule (passage OFF puis ON avant reprise). Tester notamment le retrait USB pendant une charge à forte consigne, puis son retour avec CHARGE resté sur ON.
+- Initialiser la consigne à 100 mA au démarrage, à chaque passage de CHARGE ON vers OFF et dès la perte USB, même sur batterie et en I-REAL. Appliquer la remise à 100 mA une seule fois par transition. En OFF stable, permettre un nouveau réglage en I-SET, y compris sans cellule sous USB. Ne jamais restaurer la valeur précédente au retour USB.
+- **Changement de batterie** — Mettre CHARGE sur OFF avant de débrancher. Brancher la nouvelle cellule en OFF, vérifier sa polarité et sa compatibilité, régler ou confirmer le courant en I-SET puis passer sur ON. Si la carte était déjà en OFF, vérifier quand même la consigne avant chaque nouvelle cellule. Sérigraphier « CHARGE OFF BEFORE BATTERY CHANGE » près de BAT.
+- La détection électronique de présence est indicative. Aucun délai de détection de remplacement n’est garanti. En ON, une absence détectée inhibe la charge et impose un retour OFF puis ON. Un échange non détecté en ON peut conserver la consigne précédente. Respecter la répartition des protections matérielles du §6. Après perte USB, exiger OFF observé sous USB valide puis ON. Tester le retour USB avec CHARGE resté sur ON.
 
 ### Mesures et affichage
 
 - Deux rangées horizontales de **15 LED chacune**, en mode bargraphe cumulatif.
 - Tension réelle aux bornes de la batterie : plage 3,0–4,5 V, seuils de 3,1 à 4,5 V par pas de 0,1 V. Toutes les LED éteintes à 3,0 V ou moins ; les seuils supérieurs à 4,2 V signalent une tension anormale et ne constituent pas une consigne de charge.
 - Courant, couleur bleue proposée. En I-SET, afficher la consigne de charge. En I-REAL, mesurer le courant net signé au connecteur batterie, indépendamment de la consigne. Afficher sa valeur absolue, en charge comme en décharge, y compris lorsque la batterie complète une entrée USB insuffisante. Sur batterie seule, inclure les sorties, la logique, les LED et les pertes de conversion. La consigne de charge ne limite pas le courant de décharge.
-- Seuils de 100 à 1 500 mA par pas de 100 mA. Sous 100 mA, barre éteinte même si la carte consomme. Au-delà de 1 500 mA, barre saturée. Dimensionner la mesure en A pour le courant maximal dans les deux sens. Sans cellule, éteindre les barres de tension et de courant réel, conserver I-SET disponible.
+- Seuils de 100 à 1 500 mA par pas de 100 mA. Sous 100 mA, barre éteinte même si la carte consomme. Au-delà de 1 500 mA, barre saturée. Dimensionner la mesure en A pour le courant maximal dans les deux sens. Si la cellule est détectée absente ou la présence incertaine, éteindre les barres de tension et de courant réel, conserver I-SET disponible.
 - **34 LED** au total, soit 30 pour les deux bargraphes et quatre pour les états. Sérigraphier les graduations et unités.
 
 #### États souhaités
@@ -52,7 +53,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 | Temporisation dépassée | ✓ | — | — | ✓ |
 | Polarité inversée détectée | ✓ | — | — | ✓ |
 
-✓ signifie allumé fixe, — éteint. PWR clignote lentement sur batterie seule et reste fixe sous USB valide. En I-REAL, faire pulser la barre en décharge et la maintenir fixe en charge. Un défaut détecté est prioritaire quelle que soit la source. Effacer CHG et FULL dès la perte de l’entrée USB. Effacer FULL au retrait, à la désactivation, à la reprise de charge ou sur défaut. CHG peut rester allumé sous 100 mA. Ne jamais conclure à FULL sur la seule base de CHG, de la tension ou d’un courant faible. En A, établir comment distinguer chaque état, y compris les impulsions de détection batterie et les pauses thermiques. Signaler toute ambiguïté et garder FULL éteint en cas de doute.
+✓ signifie allumé fixe, — éteint. PWR clignote lentement sur batterie seule et reste fixe sous USB valide. En I-REAL, faire pulser la barre en décharge et la maintenir fixe en charge. Un défaut détecté est prioritaire quelle que soit la source. Effacer CHG et FULL dès la perte de l’entrée USB. Effacer FULL au retrait détecté, en cas de doute sur la présence, à la désactivation, à la reprise de charge ou sur défaut. CHG peut rester allumé sous 100 mA. Ne jamais conclure à FULL sur la seule base de CHG, de la tension ou d’un courant faible. En A, établir comment distinguer chaque état, y compris les impulsions de détection batterie et les pauses thermiques. Signaler toute ambiguïté et garder FULL éteint en cas de doute.
 
 #### Échelles
 - Couleurs imposées du bargraphe de tension (15 LED) :
@@ -76,7 +77,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 ## 3. Entrées/sorties, communications, connecteurs
 
 - USB-C SMD, entrée 5 V uniquement ; pas de communication USB nécessaire.
-- Connecteur batterie 1S détrompé ; référence, pas et polarité à valider selon les batteries réelles.
+- Batterie 1S protégée branchée directement sur une embase JST-PH détrompée à deux contacts au pas de 2,00 mm sur le PCB, sans pièce mécanique supplémentaire pour détecter le retrait. Convention de câblage selon la [photo fournie](images/PH-reference.png), vue de droite avec les contacts métalliques visibles et les fils vers la gauche, rouge (+) en haut et noir (−) en bas. Vérifier la polarité réelle avant branchement.
 - Connecteur NTC externe pour une sonde placée au contact de la cellule.
 - Trois connecteurs de sortie distincts et clairement identifiés : SYS OUT / GND (Power Path), 5V / GND (VBUS) et 3V3 / GND (régulée). Références et courant admissible à définir.
 - Sérigraphier près de chaque connecteur le courant maximal autorisé lorsque cette sortie est utilisée seule.
@@ -92,10 +93,10 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 
 ## 5. Alimentation, tensions, courant de pointe, autonomie
 - Entrée nominale USB-C 5 V. Détecter ou limiter correctement le courant autorisé par la source USB-C, en tenant compte du chargeur, de la logique, des LED et des charges sur SYS OUT, VBUS et 3V3. Limiter et protéger la sortie VBUS qui contourne le chargeur. Aucun fonctionnement à 1,5 A garanti sur une source insuffisante.
-- La plage 100 mA à 1,5 A est la consigne de charge nominale visée, non une obligation de fournir 1,5 A à toute tension de batterie et température.
+- La consigne maximale nominale vise 1,5 A. Utiliser les limitations du BQ24074 pour respecter ses limites électriques. Plafonner matériellement le courant de charge à 1,5 A, tolérances comprises. Conserver les 15 graduations jusqu’à 1,5 A pour I-REAL.
 - Dimensionner les résistances de programmation, la terminaison, le temporisateur, les alimentations analogiques, les protections, les pistes et les vias selon les datasheets et calculs.
 - Limiter le courant des LED et vérifier le budget de courant dans le pire cas (toutes les LED actives).
-- Sur batterie seule, maintenir en continu le MCU, la mesure de tension, la sélection I-SET / I-REAL, les bargraphes et les voyants d’état, sans bouton de réveil ni extinction temporisée. Respecter la coupure de protection contre la décharge profonde. En A, chiffrer la consommation propre et l’autonomie selon la luminosité et la charge externe. Vérifier les transitions USB dans les deux sens avec les sorties chargées.
+- Sur batterie seule, maintenir en continu le MCU, la mesure de tension, la sélection I-SET / I-REAL, les bargraphes et les voyants d’état, sans bouton de réveil ni extinction temporisée. Respecter la coupure de décharge profonde intégrée à la batterie, sans chemin parasite qui la contourne. En A, chiffrer la consommation propre et l’autonomie selon la luminosité et la charge externe. Vérifier les transitions USB dans les deux sens avec les sorties chargées.
 
 ### Dissipation thermique
 
@@ -107,21 +108,34 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 
 ## 6. Batterie et protections
 
-- Chimie : LiPo ou Li-ion, une seule cellule 1S compatible avec une charge à 4,2 V ; pas de LiHV, LiFePO4 ni de cellules en série/parallèle non prévues.
-- Chargeur générique : aucune identification automatique de la batterie, aucun profil imposé par modèle/capacité et aucune liste de batteries à valider avant la conception. L’utilisateur vérifie la compatibilité et l’état de la cellule avant de la brancher, puis règle le courant selon les indications du fabricant avant d’activer la charge.
-- Si l’utilisateur ne peut pas déterminer les conditions de charge sûres, il ne branche pas la batterie. Même 100 mA peut être excessif.
-- Protection contre l'inversion de polarité ; circuit de protection batterie 1S contre surtension, décharge excessive et surcourant/court-circuit, à vérifier y compris avec une cellule déjà protégée.
-- NTC externe au contact de la cellule. En ON, interdire la charge si la sonde est absente, ouverte, en court-circuit ou hors plage. En OFF, permettre volontairement la charge sans sonde, sans surveillance de température de cellule. Aucun basculement automatique vers OFF. Sélectionner le mode charge coupée. Vérifier que la commutation ou un contact défaillant ne valide pas une température fictive en mode ON. Documenter sonde, seuils et limites de compatibilité des cellules.
-- Maintenir les fonctions de terminaison et temporisation de sécurité. Ne pas utiliser l'affichage comme protection primaire.
-- La plage nominale reste 100 mA à 1,5 A, avec limitation globale liée au BQ24074, à l'entrée USB et à la thermique, sans limitation programmable par profil de batterie. Le chargeur ne détermine pas automatiquement si le courant sélectionné convient à la cellule. Les protections électriques restent actives dans les deux modes NTC.
+**Uniquement une batterie 1S LiPo ou Li-ion 4,2 V avec circuit de protection intégré.** Brancher ses deux fils de sortie protégés directement sur BAT. Marquer « PROTECTED 1S ONLY » près du PH, en plus des polarités et de la consigne de changement en OFF.
 
-### Essais de protection
+### Répartition des protections
 
-- Tester les deux ordres de branchement avec polarité inversée de la batterie (USB en premier, puis batterie en premier).
-- Tester séparément le court-circuit de chaque sortie.
-- Retirer la batterie en cours de charge.
-- Simuler une batterie avec protection interne déclenchée, puis une batterie profondément déchargée ou de tension inconnue.
-- Vérifier les chemins de courant parasites via les circuits de mesure.
+| Fonction | Responsable | Couverture exigée |
+|---|---|---|
+| Charge normale | PCB, BQ24074 | Régulation CC/CV à 4,2 V, limitation matérielle à 1,5 A maximum, terminaison, temporisation de sécurité et régulation thermique du chargeur. |
+| Coupures de secours de la cellule | Batterie | Surtension, décharge profonde, surcourant en charge et en décharge, court-circuit aux bornes protégées. Aucun second protecteur de cellule sur le PCB. |
+| Polarité inversée au PH | PCB | Bloquer le courant dangereux dans les deux ordres de branchement, avec ou sans USB. Le détrompeur et la protection interne de la batterie ne suffisent pas. |
+| Court-circuit sur SYS OUT, VBUS ou 3V3 | PCB | Limiter ou couper chaque sortie indépendamment de la protection de la batterie, y compris sous USB seul. |
+| Arrêt et réarmement | PCB | OFF impose CE inactif même si le MCU se bloque. Conserver les conditions de réarmement et de remise à 100 mA du §2. |
+| Température de la cellule | PCB et sonde externe | En NTC ON, interdire la charge si la sonde est absente, ouverte, en court-circuit ou hors plage. En BYPASS, aucune surveillance de température de la cellule par le PCB. |
+
+Fixer la sonde au contact de la cellule. Choisir le mode NTC en CHARGE OFF. Aucun basculement automatique vers BYPASS. Un contact défaillant ou une commutation ne doit pas simuler une température valide en ON. Documenter la sonde, ses seuils et les cellules compatibles. Les autres protections restent actives dans les deux modes.
+
+### Limites d’utilisation
+
+- Exclure les cellules nues, y compris les 18650 non protégées, les batteries dont la protection est inconnue ou défectueuse, les LiHV, LiFePO4 et assemblages de plusieurs cellules. Un connecteur PH ne prouve pas la présence d’une protection.
+- La carte ne détecte ni la présence ni le bon fonctionnement du protecteur interne. Elle ne garantit aucune coupure de secours si celui-ci manque ou tombe en panne. Ne jamais raccorder directement les bornes brutes de la cellule ni contourner une coupure.
+- L’utilisateur vérifie l’état, la polarité, la protection, les limites de courant et de température du fabricant. Il choisit la consigne avant ON. Aucun profil ni identification automatique. Même 100 mA peut être excessif. En cas de doute, ne pas brancher.
+- Le remplacement en ON est interdit. La détection de présence est indicative et ne garantit ni l’identification d’un échange rapide ni la remise à zéro dans ce cas. L’affichage ne constitue pas une protection.
+
+### Essais sur émulateur limité en courant avant toute cellule réelle
+
+- Vérifier l’inversion en OFF dans les deux ordres de branchement et l’inhibition si ON est demandé avec une polarité incorrecte. Tester séparément le retrait accidentel en ON.
+- Vérifier le retour à 100 mA sur ON → OFF après forte consigne et l’absence de remise à zéro au seul changement d’affichage.
+- Tester chaque sortie en court-circuit pour chaque source applicable. Vérifier la coupure de la batterie en décharge et l’absence de contournement par les mesures.
+- Reproduire une protection interne déclenchée, une tension inconnue et une décharge profonde. Ne pas forcer la réactivation du protecteur. Tester les défauts de sonde et de sélecteur.
 
 ## 7. Dimensions, forme, trous, hauteur, boîtier
 
@@ -146,7 +160,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 
 - 5 PCB identiques, tous destinés au même assemblage complet.
 - Objectif précédemment défini : maximum 2-4 CHF pour le lot de PCB sans prix de livraison, à confirmer par un devis réel.
-- Budget composants : TODO ; privilégier le stock existant et minimiser le coût total, sans sacrifier la sécurité.
+- Aucun plafond de prix pour les composants. Privilégier le stock existant et les références courantes à bas prix, en minimisant le coût total sans sacrifier la sécurité.
 
 ## 10. Montage et décoration
 
