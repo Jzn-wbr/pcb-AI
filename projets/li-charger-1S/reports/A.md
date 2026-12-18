@@ -2,7 +2,7 @@
 
 **Phase A · revue du 18 décembre 2026.** Deux circuits principaux, trois auxiliaires et une protection ESD à diodes. Base de conception à valider pour B. Aucun essai matériel effectué.
 
-Lire [SPEC.md](../SPEC.md), la [BOM conservée](../BOM.csv) et les [48 broches](MCU.csv) avec ce rapport. Les [ADR](../ADR.md) retracent aussi des versions abandonnées. Appliquer ADR-005, 025 à 027, 029 et 030, avec la réaffectation BOOT0 ci-dessous. Les courants de sortie sont des objectifs de prototype.
+Lire [SPEC.md](../SPEC.md), la [BOM](../BOM.csv) et les [48 broches](MCU.csv) avec ce rapport. Les [ADR](../ADR.md) retracent aussi des versions abandonnées. Appliquer ADR-005, 025 à 027, 029, 030 et 032. Les courants de sortie sont des objectifs de prototype.
 
 ## Choix principaux
 
@@ -17,7 +17,7 @@ Lire [SPEC.md](../SPEC.md), la [BOM conservée](../BOM.csv) et les [48 broches](
 ## MCU, programmation et affichage (§2 à 4)
 
 - [WCH §2.5.2 et §2.5.22](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf). VLOG vers VBAT du MCU, VDD, VDD_IO et VDDA, VSSA/VSS à GND. Quatre 100 nF locaux dont VDDA. Horloge interne, remapper PD0/1, réserver PA13/14 au débogage. Alterner ADC et TKEY PA0/1/2/3/5, OPA maintenus. Interpoler le centre de pression selon §2.
-- **Boot.** PB2/BOOT1 à GND, entrée permanente. La voie CAY16 marquée BOOT1 dans la BOM passe à BOOT0. Pour la ROM, USB présent et CHARGE OFF, lever BOOT0 à VLOG au reset. USART1 PA9 TX et PA10 RX croisés, 3,3 V, haute impédance hors tension. VLOG en mesure seule. Sous Debian, [wchisp en série](https://github.com/ch32-rs/wchisp/blob/main/README.md) pour identifier, écrire et vérifier. Relâcher BOOT0 puis reset.
+- **Boot.** BOOT0 (44) vers GND par une 10 kΩ 0603 à ±1 % dédiée pour démarrer sur Flash. PB2/BOOT1 (20) vers GND par une voie 10 kΩ du CAY16 D. PB2 reste disponible après démarrage. Pour la ROM, USB présent et CHARGE OFF, lever BOOT0 à VLOG au reset. USART1 PA9 TX et PA10 RX croisés, 3,3 V, haute impédance hors tension. VLOG en mesure seule. Sous Debian, [wchisp en série](https://github.com/ch32-rs/wchisp/blob/main/README.md) pour identifier, écrire et vérifier. Relâcher BOOT0 puis reset.
 - VLOG vers pilote et anodes, 1 µF + 100 nF locaux, REXT 75 kΩ vers GND. Cathodes OUT1–15 tension croissante, 16–30 courant croissant, 31–34 PWR/CHG/FULL/FAULT, 35–36 libres. SDB rappelé à GND par 100 kΩ. Vérifier la luminosité à 1 mA, surtout bleu et vert, VCC minimum 2,7 V.
 
 ## Charge et commandes (§2, §4 et §6)
@@ -59,7 +59,7 @@ En inversion, OPA2 sature. À PH− = 8,46 V et PA4 maintenue à zéro, PB10 ≈
 - [ST AN5225 fig. 3, tableaux 6–7](https://www.st.com/resource/en/application_note/an5225-usb-typec-and-power-delivery-technology-stmicroelectronics.pdf#page=9). [TPD2E2U06](https://www.ti.com/product/TPD2E2U06) au port sur CC1/2 vers GND. Chaque CC → 5,36 kΩ vers GND et 43 kΩ vers PA6/PB0 puis 100 kΩ à GND. Rd ≈ 5,17 kΩ. ADC ×1,43, seuils 0,66/1,23 V, marge minimale 40 mV. Acquisition longue, calibrer chaque voie. Hors VLOG, moins de 48 µA sous 2,04 V par 43 kΩ.
 - **USB_REQ** (PD1) → EN2 et VBUS externe si PGOOD_N bas et une seule CC qualifiée 1,5 ou 3 A. ILIM 1,8 kΩ à GND, ajouter en parallèle 3,48 kΩ puis AO3400A à GND sur annonce 3 A seulement (PB9 USB_3A). Limites BQ 966/1 465 mA maximum (1 720 A·Ω, −1 %), typique haute 1,36 A avant charges. Ajouter 102 mA hors BQ dont 100 mA VBUS.
 - **Repli.** Annonce ambiguë ou par défaut → USB_REQ, USB_3A et ARM_REQ bas. SYS et 3V3 externes seulement avec batterie utilisable ou USB qualifié. Lire toutes les 5 ms, monter après 100 ms stables, réduire immédiatement. Armer IWDG avant activation, 720 cycles LSI visés (12–28,8 ms), rafraîchir après contrôle. Vérifier [tSinkAdj de 60 ms](https://core-electronics.com.au/attachments/localcontent/USBType-CSpecR2_109804815f5.pdf#page=237).
-- **Quatre CAY16, quatre voies isolées de 10 kΩ chacun.** A vers GND pour ISET0–3. B vers GND pour USB_3A, USB_REQ, LOAD_EN et ARM_REQ. C pour CE vers OUT et PGOOD_N, CHG_N, CHARGE_ON_N vers VLOG. D pour les trois rappels grille-source des PMOS et BOOT0 vers GND. Les deux PMOS VBUS partagent une grille et une source.
+- **Quatre CAY16, quatre voies isolées de 10 kΩ chacun.** A vers GND pour ISET0–3. B vers GND pour USB_3A, USB_REQ, LOAD_EN et ARM_REQ. C pour CE vers OUT et PGOOD_N, CHG_N, CHARGE_ON_N vers VLOG. D pour les trois rappels grille-source des PMOS et BOOT1 vers GND. Les deux PMOS VBUS partagent une grille et une source.
 
 ### Sorties par MOSFET et PTC
 
@@ -106,10 +106,10 @@ PWR fixe sous USB qualifié, clignotant sur batterie seule. Présence indicative
 
 ## Vérifications à transmettre
 
-- **Schéma B.** Mettre à jour uniquement le libellé BOOT1 du CAY16 dans la BOM lors de sa finalisation. Vérifier les fonctions alternatives et états de reset, la séquence CE avant armement, les marges CC, les injections sur PA4/PB10/PB14 et le découplage effectif. Reporter les points de test du §3, PH−, les deux prises Kelvin, PA4, PB1, VDDA, POL_OK et ARM_REQ. Ne pas relier PH− au plan GND. Contrôler les empreintes et la polarité sur les lots PH et MSS22D18.
+- **Schéma B.** Vérifier les fonctions alternatives et états de reset, la séquence CE avant armement, les marges CC, les injections sur PA4/PB10/PB14 et le découplage effectif. Reporter les points de test du §3, PH−, les deux prises Kelvin, PA4, PB1, VDDA, POL_OK et ARM_REQ. Ne pas relier PH− au plan GND. Contrôler les empreintes et la polarité sur les lots PH et MSS22D18.
 - **Limite matérielle du §6.** Les PTC réagissent à l’échauffement. VBUS peut dépasser le budget avant coupure, le LDO commun peut limiter sous 750 mA et faire redémarrer le MCU, SYS peut cycler. Aucune garantie de limitation instantanée ou d’indépendance des rails. Vérifier en B la tenue courant-temps des chemins et les limites des sources. Si la tenue ne peut être assurée, rouvrir A avant de figer le schéma.
 - **Prototype avant cellule réelle.** Sur émulateur isolé et alimentation limitée, appliquer les essais du §6, dont inversion dans les deux ordres, respect des limites BAT, courts-circuits maintenus et retour USB avec MCU bloqué. Vérifier TS et BYPASS, calibration en OFF, affichage à faible tension, tactile avec LED actives et déclassement thermique avant de publier les calibres.
 
 ## Achats et revue
 
-**47 références, 128 pièces dont 34 LED, 7,88 à 35,10 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.
+**47 références, 129 pièces dont 34 LED, 7,89 à 35,15 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.

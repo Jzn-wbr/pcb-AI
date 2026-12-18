@@ -18,7 +18,7 @@ broche,nom,affectation,sens
 17,PA7,TS_ADC7,adc
 18,PB0,CC2_ADC8,adc
 19,PB1,OPA1_OUT1_ADC9,analogique
-20,PB2,BOOT1_GND,strap
+20,PB2,BOOT1_CAY16_10k_GND,strap
 21,PB10,OPA2_CH0N,analogique
 22,PB11,OPA1_CH0N,analogique
 23,VSS_1,GND,alim
@@ -42,7 +42,7 @@ broche,nom,affectation,sens
 41,PB5,POL_OK,in
 42,PB6,I2C_SCL,bidir
 43,PB7,I2C_SDA,bidir
-44,BOOT0,BOOT0_SEL_10k_GND,pogo
+44,BOOT0,BOOT0_SEL_0603_10k_GND,pogo
 45,PB8,LOAD_EN,out
 46,PB9,USB_3A,out
 47,VSS_3,GND,alim

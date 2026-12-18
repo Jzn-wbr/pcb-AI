@@ -1,8 +1,8 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase A · WAITING_APPROVAL.** Revue de conception en attente. Base Git `83ee900`, révision soumise identifiée par le commit de clôture A. Aucun accord de passage en B enregistré.
+**Phase A · WAITING_APPROVAL.** Revue de conception en attente. Correction de la revue `eb70a09` pour les rappels de démarrage (ADR-032). Aucun accord de passage en B enregistré.
 
-**Reprise en contexte vierge.** Lire [SPEC.md](SPEC.md), [rapport A](reports/A.md), [BOM](BOM.csv) et [brochage](reports/MCU.csv). Les [décisions](ADR.md) incluent les anciennes variantes. BOM inchangée, 47 références et 128 pièces par carte. Le rapport réaffecte la voie BOOT1 du CAY16 à BOOT0, PB2 restant à GND.
+**Reprise en contexte vierge.** Lire [SPEC.md](SPEC.md), [rapport A](reports/A.md), [BOM](BOM.csv) et [brochage](reports/MCU.csv). Les [décisions](ADR.md) incluent les anciennes variantes. 47 références et 129 pièces par carte. BOOT0 et PB2/BOOT1 ont chacun un rappel de 10 kΩ à GND.
 
 **Prochaine action.** Présenter la revue A si l’accord manque. Après validation explicite de cette révision et contrôle des écarts Git, consigner l’accord puis ouvrir la phase B selon les consignes de la racine. Vérifier en priorité [les limites électriques et les contrôles transmis](reports/A.md#vérifications-à-transmettre). Les protections en défaut, la tenue thermique et le fonctionnement sur batterie faible restent à qualifier. Offres AliExpress non garanties. Essais sur émulateur limité avant toute batterie 1S protégée. Aucune simulation relancée.
 
@@ -26,3 +26,4 @@
 - 18 décembre 2026, MSS22D18 CMS à levier de 2 mm accepté pour les trois commandes. Plan du lot et essai de coupure avant fermeture en attente (ADR-029).
 - 18 décembre 2026, protection ESD USB-C confirmée sur CC1 et CC2 uniquement (§3). Conserver la BOM, y compris le MOSFET de retour. La graduation 1 500 mA est approximative (ADR-005).
 - 18 décembre 2026, mesure différentielle OPA2 acceptée. Deux 30 kΩ ajoutées par carte, aucune nouvelle référence. Précision et injections à vérifier.
+- 18 décembre 2026, ajout accepté d’une 10 kΩ dédiée à BOOT0, rappel CAY16 conservé sur BOOT1. Revue A en attente.

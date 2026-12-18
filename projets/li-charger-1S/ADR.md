@@ -97,5 +97,8 @@ L’utilisateur retient le MSS22D18 CMS à levier de 2 mm pour les trois command
 ## ADR-030 — Mesure différentielle du connecteur PH (A, principe accepté, remplace ADR-028)
 L’utilisateur retient OPA2 pour mesurer PH+ − PH− même lorsque le retour est bloqué en OFF sous USB. Réaffecter PB14, PB10 et PA4 et ajouter deux 30 kΩ aux deux 10 kΩ existantes. Vérifier la précision après étalonnage et les injections au démarrage et en inversion.
 
-## ADR-031 — Démarrage du CH32 (A, proposé à la revue)
+## ADR-031 — Démarrage du CH32 (A, remplacé par ADR-032)
 Réserver PB2/BOOT1 à la masse et déplacer le rappel 10 kΩ du réseau CAY16 vers BOOT0 pour démarrer sur Flash sans programmateur. Le pogo BOOT0 permet le passage en ROM. Les références et quantités sont conservées, le libellé de la BOM sera aligné en B.
+
+## ADR-032 — Rappels indépendants du CH32 (A, choix accepté, remplace ADR-031)
+Ajouter une résistance 0603 de 10 kΩ à ±1 % entre BOOT0 et GND pour le démarrage autonome. Conserver le rappel 10 kΩ du CAY16 sur PB2/BOOT1 afin de laisser PB2 disponible après démarrage.
