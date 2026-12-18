@@ -72,3 +72,6 @@ Deux Rd et deux entrées ADC remplacent le STUSB4500L, son LDO et le décodeur N
 
 ## ADR-022 — LDO commun (A, principe accepté, remplace ADR-013)
 Le passage au LDO demandé permet d’utiliser l’AP2112K-3.3TRG1 du stock et de supprimer l’inductance. Conserver les limiteurs de sortie et proposer le TPS3808G30 à 2,79 V pour laisser fonctionner la logique pendant la baisse de 3V3. Le démarrage sur batterie faible dépend de la commande autonome du NMOS avant la libération du reset.
+
+## ADR-023 — Quatre simplifications (A, changements acceptés, révise ADR-015, 016, 019 et 021)
+Le 18 décembre 2026, l’utilisateur accepte l’IWDG du CH32 seul et l’entrée USB 5 V directe sans eFuse, avec les trois limiteurs de sortie conservés. L’INA226 mesure aussi VLOG, commun à la sonde et à ses seuils, ce qui supprime la référence externe. Quatre bits ISET suffisent aux 15 graduations. Vérifier le repli sur blocage, l’appel USB et la précision des mesures en B.
