@@ -18,12 +18,12 @@ broche,nom,affectation,sens
 17,PA7,TS_ADC7,adc
 18,PB0,CC2_ADC8,adc
 19,PB1,OPA1_OUT1_ADC9,analogique
-20,PB2,BOOT1_CAY16_10k_GND,strap
+20,PB2,ISET2,out
 21,PB10,OPA2_CH0N,analogique
 22,PB11,OPA1_CH0N,analogique
 23,VSS_1,GND,alim
 24,VDD_IO_1,VLOG,alim
-25,PB12,ISET2,out
+25,PB12,PGOOD_N,in
 26,PB13,ISET3,out
 27,PB14,OPA2_CH0P,analogique
 28,PB15,OPA1_CH0P,analogique
