@@ -1,14 +1,10 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase A · IN_PROGRESS.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
+**Phase A · WAITING_APPROVAL.** Revue de conception en attente. Base Git `83ee900`, révision soumise identifiée par le commit de clôture A. Aucun accord de passage en B enregistré.
 
-[Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
+**Reprise en contexte vierge.** Lire [SPEC.md](SPEC.md), [rapport A](reports/A.md), [BOM](BOM.csv) et [brochage](reports/MCU.csv). Les [décisions](ADR.md) incluent les anciennes variantes. BOM inchangée, 47 références et 128 pièces par carte. Le rapport réaffecte la voie BOOT1 du CAY16 à BOOT0, PB2 restant à GND.
 
-Base de travail `a60bf0f`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). Mesure différentielle par OPA2 sur PA4 (ADR-030). BOM provisoire de 128 pièces et 47 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer la mesure PH en OFF sous USB, TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
-
-Offres AliExpress non garanties. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
-
-Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
+**Prochaine action.** Présenter la revue A si l’accord manque. Après validation explicite de cette révision et contrôle des écarts Git, consigner l’accord puis ouvrir la phase B selon les consignes de la racine. Vérifier en priorité [les limites électriques et les contrôles transmis](reports/A.md#vérifications-à-transmettre). Les protections en défaut, la tenue thermique et le fonctionnement sur batterie faible restent à qualifier. Offres AliExpress non garanties. Essais sur émulateur limité avant toute batterie 1S protégée. Aucune simulation relancée.
 
 ## Accords des 17 et 18 décembre 2026
 
