@@ -1,15 +1,28 @@
 # Phase A — Architecture et composants
 
-## Choix à faire
+**Viser une architecture simple, compréhensible et adaptée à l’usage réel.** Ne pas rechercher une solution théoriquement infaillible. Un cas hypothétique sans conséquence crédible sur la sécurité ou les exigences ne justifie ni un composant supplémentaire, ni une simulation, ni une recherche prolongée.
 
-1. Identifier les circuits indispensables à la fonction du projet. Pour chacun, relever les ressources utiles encore disponibles (ADC, amplificateurs opérationnels, comparateurs, minuteries, sorties de commande). Vérifier que les fonctions envisagées peuvent coexister dans le boîtier choisi.
-2. Construire chaque bloc avec ces ressources et des composants discrets courants. Ne rechercher un circuit intégré auxiliaire qu’après avoir identifié une limite concrète. Choisir alors le circuit le plus simple qui convient.
-3. Dimensionner d’abord avec des résistances à ±1 %. Comparer l’erreur à la précision demandée et aux limites électriques. Une cible interne plus exigeante que `SPEC.md` ne suffit pas à justifier une pièce de précision.
-4. Vérifier faisabilité électrique et mécanique, interfaces, puissance, marges critiques, prix approximatifs et disponibilité AliExpress. Signaler une offre non confirmée.
+## Choisir l’architecture
 
-## Exemple de mesure de courant
+1. **Lire les exigences.** Distinguer les limites impératives, les valeurs nominales ou approximatives et les préférences. Une graduation indicative ne fixe pas une tolérance de régulation. Respecter les limites électriques du fabricant.
+2. **Partir du minimum fonctionnel.** Identifier les circuits principaux et reprendre leurs schémas d’application. Inventorier les ressources disponibles du MCU et des autres circuits (ADC, amplificateurs, comparateurs, minuteries, GPIO, fonctions de protection). Vérifier leur coexistence dans le boîtier retenu, y compris pendant la programmation.
+3. **Regrouper les fonctions compatibles.** Réutiliser les ressources internes et les références courantes. Justifier chaque circuit intégré auxiliaire par une limite concrète. Accepter quelques passifs supplémentaires s’ils rendent le démarrage fiable, préservent une broche ou simplifient le câblage. Éviter de partager un composant si cela couple des fonctions qui doivent rester indépendantes.
+4. **Savoir quand conclure.** Retenir le premier choix économique qui satisfait les exigences et les marges utiles. Vérifier le stock, le prix approximatif et la disponibilité AliExpress. Signaler les offres non confirmées. Poursuivre une comparaison seulement si elle peut changer la décision ou si `SPEC.md` l’exige.
 
-À partir du shunt, calculer la tension correspondant au plus petit pas utile. Étudier la lecture ADC directe avec filtre RC si le signal est exploitable, ou l’amplificateur interne du MCU avec des résistances externes si un gain est nécessaire. Vérifier la plage de tension des entrées, le sens du courant, l’erreur de zéro et la résolution. Retenir un circuit de mesure dédié seulement si ces solutions ne satisfont pas les exigences.
+Si les composants ou les variantes s’accumulent pour une seule fonction, interrompre cette recherche et réexaminer l’architecture. Si la complexité persiste, présenter à l’utilisateur l’exigence en cause, le coût en composants et la simplification possible avec ses conséquences. Obtenir son accord avant de modifier l’exigence.
+
+## Vérifier ce qui peut changer le choix
+
+- **Mesures analogiques.** Partir de la résolution utile. Examiner la lecture ADC directe ou par diviseur, puis l’amplification interne si nécessaire. Vérifier la référence de masse, le signe, la plage et l’erreur après calibration réaliste avant de retenir un circuit dédié. Commencer à ±1 % pour les résistances. Justifier toute précision supérieure par un calcul lié à l’exigence.
+- **Alimentations.** Suivre le courant aller et retour pour chaque source et mode utile, au démarrage, hors tension et lors des transitions. Vérifier ce qui alimente les commandes avant leur activation, les états par défaut, les chutes de tension, la dissipation et les éventuels retours de courant.
+- **Protections.** Pour chaque défaut demandé, préciser qui intervient, dans quelles conditions, avec quels composants et quelles limites. Si un risque concret impose une protection absente de `SPEC.md`, appliquer la règle d’accord préalable du fichier racine.
+- **Effort proportionné.** Privilégier la fiche fabricant et un calcul de marge ciblé. Avant d’approfondir, identifier la décision que le résultat pourrait modifier. Arrêter dès que cette décision est étayée. Réserver les simulations aux exceptions définies à la racine.
+
+## Revue avant validation
+
+1. **Simplifier.** Repasser sur chaque bloc pour éliminer les doublons, les précisions inutiles et les circuits auxiliaires évitables. Préserver les composants qui rendent le fonctionnement robuste.
+2. **Contrôler la couverture.** Confronter chaque exigence à la solution retenue. Résoudre en A ce qui conditionne la faisabilité électrique ou mécanique, la sécurité et le choix des composants. Réserver à B le détail du schéma et au prototype les mesures physiques. Pour chaque essai restant, préciser ce qu’il doit confirmer. Signaler tout écart bloquant.
+3. **Relire sans la conversation.** Croiser les références, quantités, affectations, noms de signaux et décisions entre la BOM, le rapport, les éventuels tableaux de broches et les ADR. Retirer des instructions de câblage les solutions abandonnées. Intégrer ces conclusions au rapport existant sans créer de rapport supplémentaire.
 
 ## Transmission au schéma de phase B
 
