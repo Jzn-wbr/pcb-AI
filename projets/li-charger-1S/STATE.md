@@ -1,12 +1,12 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase A · BLOCKED.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
+**Phase A · IN_PROGRESS.** Aucune phase validée. Dernière base Git des spécifications approuvées, `1ef5e5d`. Les propositions ultérieures restent à examiner.
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Révision `593b8d1` non validée le 18 décembre 2026. Phase A en pause. L’utilisateur juge les résistances à ±0,1 % trop fréquentes et les circuits intégrés auxiliaires trop nombreux. À la reprise, repartir des circuits principaux et de résistances à ±1 %, étudier la mesure du courant par ADC ou amplificateur interne et justifier les exceptions. Soumettre une nouvelle revue A avant B. La BOM reste à 125 pièces et 56 références (ADR-023).
+Révision `593b8d1` non validée. Accord limité à la mesure du courant par OPA1 et à sa calibration UART (ADR-024). BOM provisoire de 127 pièces et 57 références. Vérifier la dérive du zéro et de VREFINT, puis poursuivre la réduction des circuits auxiliaires et le passage à ±1 % sur les autres blocs. Revoir la phase A avant tout passage en B.
 
-Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VLOG. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VDDA. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
@@ -23,3 +23,4 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - 18 décembre 2026, détection CC par ADC et démarrage limité demandés. Nouvelle revue A requise.
 - 18 décembre 2026, passage au LDO demandé. Seuil de reset proposé à 2,79 V sur VLOG. Nouvelle revue A requise.
 - 18 décembre 2026, accord sur les quatre simplifications de la revue e01221c. Aucun accord de fin de phase.
+- 18 décembre 2026, accord sur la mesure du courant et la calibration uniquement.

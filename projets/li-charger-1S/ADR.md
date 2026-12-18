@@ -75,3 +75,6 @@ Le passage au LDO demandé permet d’utiliser l’AP2112K-3.3TRG1 du stock et d
 
 ## ADR-023 — Quatre simplifications (A, changements acceptés, révise ADR-015, 016, 019 et 021)
 Le 18 décembre 2026, l’utilisateur accepte l’IWDG du CH32 seul et l’entrée USB 5 V directe sans eFuse, avec les trois limiteurs de sortie conservés. L’INA226 mesure aussi VLOG, commun à la sonde et à ses seuils, ce qui supprime la référence externe. Quatre bits ISET suffisent aux 15 graduations. Vérifier le repli sur blocage, l’appel USB et la précision des mesures en B.
+
+## ADR-024 — Mesure interne du courant (A, principe accepté, révise ADR-002 et 023)
+Le 18 décembre 2026, l’utilisateur valide la mesure par OPA interne et la calibration logicielle en deux points par UART. L’OPA1 du CH32 reprend la mesure signée avec un shunt de 20 mΩ sur le retour commun du NMOS et de sa diode d’amorçage. La suppression de l’INA226 impose d’étalonner VREFINT et de vérifier la précision sur toute la plage de VDDA. Le TLV9004 reste provisoire pour la tension.
