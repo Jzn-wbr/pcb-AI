@@ -78,3 +78,12 @@ Le 18 décembre 2026, l’utilisateur accepte l’IWDG du CH32 seul et l’entr�
 
 ## ADR-024 — Mesure interne du courant (A, principe accepté, révise ADR-002 et 023)
 Le 18 décembre 2026, l’utilisateur valide la mesure par OPA interne et la calibration logicielle en deux points par UART. L’OPA1 du CH32 reprend la mesure signée avec un shunt de 20 mΩ sur le retour commun du NMOS et de sa diode d’amorçage. La suppression de l’INA226 impose d’étalonner VREFINT et de vérifier la précision sur toute la plage de VDDA. Le TLV9004 reste provisoire pour la tension.
+
+## ADR-025 — Commande directe et alimentation (A, principe accepté, révise ADR-006, 021, 022 et 023)
+Le CH32 commande quatre NMOS ISET et reprend le verrouillage logiciel, avec coupure physique de CE en OFF. Suppression du 74HC273, des 74HC08 et 74HC14, du TMUX1511 et du TPS3808. Le PVD interne avertit le firmware mais la coupure du pack ne garantit pas 3 V sur VLOG. Vérifier les transitions USB et l’entrée CC hors tension.
+
+## ADR-026 — Mesures et sonde (A, principe accepté, révise ADR-019 et 024)
+OPA2 reprend la tension PH, ce qui libère le TLV9004 et laisse cinq électrodes tactiles. La sonde passe sur TS du BQ avec lecture PA7 pour signaler les défauts et resserrer la plage de charge sans TLV3704. Conserver le TLV7011 qui doit fonctionner avant le démarrage du MCU et le pilote des 34 LED.
+
+## ADR-027 — Sorties discrètes (A, principe accepté, révise ADR-022)
+Remplacer les deux TPS2553 et le TPS22950C par des commutateurs MOSFET et trois PTC. Les limites d’usage ne sont plus des limites électroniques de courant. La conformité aux §5 et §6 reste à démontrer sous surcharge et court-circuit.

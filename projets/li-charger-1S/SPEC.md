@@ -69,7 +69,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 
 - Sortie SYS OUT + GND : sortie Power Path du BQ24074, accessible sur un connecteur, non régulée à 3,3 V. Indiquer sur la sérigraphie sa tension variable ; documenter la plage réelle.
 - Sortie 3V3 + GND : régulée à 3,3 V à partir de SYS OUT, fonctionnelle depuis l'USB ou la batterie dans sa plage d'utilisation normale.
-- Utiliser un LDO pour la logique et la sortie 3V3. Sans USB, en dessous de la marge de régulation, une baisse de 3V3 est admissible. En batterie faible, le superviseur peut maintenir la carte en reset avant la coupure du pack. Documenter tension minimale, courant continu et pointes admissibles selon la source et la dissipation.
+- Utiliser un LDO pour la logique et la sortie 3V3. Sans USB, en dessous de la marge de régulation, une baisse de 3V3 est admissible. Sans superviseur externe, exploiter le détecteur de tension et le reset internes du MCU. La tension logique peut descendre sous 3 V avant la coupure du pack. Documenter tension minimale, courant continu et pointes admissibles selon la source et la dissipation.
 - Sortie VBUS 5V + GND alimentée uniquement par l’USB. Sur batterie seule, maintenir SYS OUT et 3V3 dans leurs plages spécifiées, même en CHARGE OFF. Ne pas réinjecter de courant vers VBUS. Aucun convertisseur élévateur 5 V prévu.
 - Les sorties et le chargeur doivent pouvoir fonctionner ensemble dans les limites de courant et de dissipation du système. Vérifier stabilité, comportement au branchement/débranchement de l'USB, et protection de la batterie en décharge.
 - Pas de sortie de décharge de test ou de fonctions réseau pour cette révision.
@@ -117,9 +117,9 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 | Charge normale | PCB, BQ24074 | Régulation CC/CV à 4,2 V, limitation matérielle à 1,5 A maximum, terminaison, temporisation de sécurité et régulation thermique du chargeur. |
 | Coupures de secours de la cellule | Batterie | Surtension, décharge profonde, surcourant en charge et en décharge, court-circuit aux bornes protégées. Aucun second protecteur de cellule sur le PCB. |
 | Polarité inversée au PH | PCB | Bloquer le courant dangereux dans les deux ordres de branchement, avec ou sans USB. Le détrompeur et la protection interne de la batterie ne suffisent pas. |
-| Court-circuit sur SYS OUT, VBUS ou 3V3 | PCB | Limiter ou couper chaque sortie indépendamment de la protection de la batterie, y compris sous USB seul. |
+| Court-circuit sur SYS OUT, VBUS ou 3V3 | PCB | Limiter ou couper chaque sortie indépendamment de la protection de la batterie, y compris sous USB seul. Utiliser MOSFET et fusible réarmable PTC sur chaque sortie. Vérifier les pointes et la tenue pendant le délai de déclenchement. |
 | Arrêt et réarmement | PCB | OFF impose CE inactif même si le MCU se bloque. Conserver les conditions de réarmement et de remise à 100 mA du §2. |
-| Température de la cellule | PCB et sonde externe | En NTC ON, interdire la charge si la sonde est absente, ouverte, en court-circuit ou hors plage. En BYPASS, aucune surveillance de température de la cellule par le PCB. |
+| Température de la cellule | PCB et sonde externe | Utiliser l’entrée TS du BQ24074. En NTC ON, interdire la charge si la sonde est absente, ouverte, en court-circuit ou hors plage. En BYPASS, aucune surveillance de température de la cellule par le PCB. |
 
 Fixer la sonde au contact de la cellule. Choisir le mode NTC en CHARGE OFF. Aucun basculement automatique vers BYPASS. Un contact défaillant ou une commutation ne doit pas simuler une température valide en ON. Documenter la sonde, ses seuils et les cellules compatibles. Les autres protections restent actives dans les deux modes.
 

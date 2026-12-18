@@ -4,9 +4,9 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Révision `593b8d1` non validée. Accord limité à la mesure du courant par OPA1 et à sa calibration UART (ADR-024). BOM provisoire de 127 pièces et 57 références. Vérifier la dérive du zéro et de VREFINT, puis poursuivre la réduction des circuits auxiliaires et le passage à ±1 % sur les autres blocs. Compléter les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b) et vérifier la correspondance entre exigences, BOM et câblage avant une nouvelle revue A. Aucun passage en B sans validation.
+Base de travail `3456575`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). BOM provisoire de 126 pièces et 49 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
 
-Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VDDA. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Offres AliExpress non garanties. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
@@ -24,3 +24,4 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - 18 décembre 2026, passage au LDO demandé. Seuil de reset proposé à 2,79 V sur VLOG. Nouvelle revue A requise.
 - 18 décembre 2026, accord sur les quatre simplifications de la revue e01221c. Aucun accord de fin de phase.
 - 18 décembre 2026, accord sur la mesure du courant et la calibration uniquement.
+- 18 décembre 2026, suppression de dix circuits intégrés, commande directe, surveillance TS et sorties MOSFET avec PTC. Pilote LED et comparateur de polarité conservés.
