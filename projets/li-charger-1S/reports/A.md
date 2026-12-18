@@ -9,8 +9,8 @@
 | Fonction | Proposition et limite |
 |---|---|
 | Charge | [BQ24074RGTR](../sources/bq24074.pdf) 1S à 4,2 V avec Power Path. Cinq pièces BZF commandées, lot à contrôler. Fig. 10-12, ITERM et TMR ouverts pour 10 % et 30 min / 5 h typiques. |
-| Commande | [CH32V203C8T6](https://datasheet.lcsc.com/datasheet/pdf/f35dfe12b06bb4ec437509801418cffd.pdf) avec cinq [entrées tactiles WCH](https://github.com/openwch/ch32v20x/blob/b375bbbc7dfe8642d6fb7c17e6d3207ee1c3c9c1/EVT/EXAM/TOUCHKEY/TKEY/User/main.c) et programmation UART. Prix de départ relevés chez LCSC de [0,46 USD](https://www.lcsc.com/product-image/C3001172.html) contre [3,75 USD](https://www.lcsc.com/product-image/C46046.html) pour le STM32F072RBT6. PA0 à PA3 et PA5 pour le curseur, PA4 pour le pont de tension. Vérifier sensibilité et démarrage UART. |
-| Mesure | Courant net par OPA1 du CH32 et shunt Kelvin 20 mΩ. Tension PH+ divisée par deux sur ADC4, correction du retour à qualifier. Objectifs après calibration ±20 mV et ±30 mA, hystérésis 10 mV et 10 mA. |
+| Commande | [CH32V203C8T6](https://datasheet.lcsc.com/datasheet/pdf/f35dfe12b06bb4ec437509801418cffd.pdf) avec cinq [entrées tactiles WCH](https://github.com/openwch/ch32v20x/blob/b375bbbc7dfe8642d6fb7c17e6d3207ee1c3c9c1/EVT/EXAM/TOUCHKEY/TKEY/User/main.c) et programmation UART. Prix de départ relevés chez LCSC de [0,46 USD](https://www.lcsc.com/product-image/C3001172.html) contre [3,75 USD](https://www.lcsc.com/product-image/C46046.html) pour le STM32F072RBT6. PA0 à PA3 et PA5 pour le curseur, PA4 pour OPA2 et ADC4. Vérifier sensibilité et démarrage UART. |
+| Mesure | Courant net par OPA1 du CH32 et shunt Kelvin 20 mΩ. Tension différentielle PH+ − PH− par OPA2 et ADC4. Objectifs après calibration ±20 mV et ±30 mA, hystérésis 10 mV et 10 mA. |
 | Affichage | [IS31FL3236A](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf) fig. 1 à 36 canaux, adresse I²C 0x3C avec AD à GND. PB6/PB7 avec 4,7 kΩ vers VLOG, PA15 vers SDB rappelé bas. Les 34 LED utilisent un seul pilote et deux voies restent libres. |
 | Mécanique | Essayer 95 × 85 mm, deux couches, quatre M3, refusion dessus. Réserver 60 × 12 mm au curseur sur les deux faces, loin de la puissance. Pogo au pas de 1,27 mm dans l’ordre GND, VLOG en mesure, TX, RX, BOOT0, NRST. |
 
@@ -39,9 +39,15 @@
 2. Avec un émulateur de batterie limité en courant et isolé, mesurer un courant de charge proche de 1 A au multimètre. Moyenner 1 000 lectures au même régime. Utiliser le courant mesuré et calculer le gain signé par différence des deux points à VDDA stable.
 3. Enregistrer zéro, gain, VDDA et référence en Flash, puis relire. I = gain × (code − zéro) à VDDA constant. Contrôler la dérive du zéro (offset initial équivalent à 300 mA), la compensation de VDDA et le signe en décharge.
 
-**Tension batterie (§2).** [TI SLAA980, fig. 1](https://www.ti.com/lit/ab/slaa980/slaa980.pdf#page=1) adaptée au CH32. PH+ → 10 kΩ → PA4 (ADC4) → 10 kΩ → GND. Deux résistances à ±1 %, distinctes du pont du comparateur pour ne pas perturber POL_OK. PB10 et PB14 libres. À 4,5 V, 2,25 V nominaux sur PA4 (maximum 2,273 V), impédance de source 5 kΩ. Consommation 210 µA à 4,2 V. À VDDA 3,3 V, 1,61 mV par point ramené à PH+. Le rapport peut décaler la mesure de ±45 mV à 4,5 V. Étalonner la pente et le zéro sur émulateur avec deux tensions mesurées entre PH+ et GND. Vérifier l’injection au démarrage.
+**Tension batterie (§2).** Soustracteur [TI SBOA092B, schéma « Difference Amplifier », p. 74](https://www.ti.com/lit/an/sboa092b/sboa092b.pdf#page=74) avec [OPA2 du CH32V203, table 4-31 et brochage](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf). Prendre les deux tensions au connecteur PH, avant les chutes du retour. Quatre résistances 0603 à ±1 %.
 
-**Correction du retour.** Le pont seul mesure PH+ par rapport à GND. Pour retrouver PH+ − PH− avec le NMOS passant, retrancher I-REAL signé (positif en charge) × (20 mΩ + résistance du NMOS et des pistes relevée au banc). À 1,5 A, le shunt et 48 mΩ de canal donnent déjà 102 mV. Sous USB en OFF, NMOS bloqué, caractériser séparément la chute de la SS14 en décharge selon courant et température. Ne pas utiliser la correction résistive dans cet état. Si PH− flotte, la tension du pack ne peut pas être déduite du pont seul.
+- PH+ → 30 kΩ → PB14 (OPA2_CH0P) → 10 kΩ → GND.
+- PH− → 30 kΩ → PB10 (OPA2_CH0N). Contre-réaction de PA4 (OPA2_OUT1 et ADC4) vers PB10 par 10 kΩ. Laisser PA4 en mode analogique.
+- PA4 ≈ (PH+ − PH−) / 3, soit 1 à 1,50 V pour 3 à 4,5 V. À VDDA 3,3 V, une graduation de 100 mV vaut environ 41 points ADC. Ne plus corriger par I-REAL ou la chute de la SS14. OPA1 reste dédié au courant.
+
+**Étalonnage.** Suivre VDDA et ajuster pente et offset par carte à 3,2 et 4,2 V sur émulateur, au voltmètre entre PH+ et PH−. L’offset OPA de 6 mV peut représenter 24 mV côté batterie avant étalonnage. Le désaccord des rapports résistifs peut encore introduire environ 30 mV par volt de déplacement commun des bornes après étalonnage à PH− fixe. Vérifier la cible ±20 mV en OFF sous USB.
+
+**Inversion.** OPA2 sature au lieu de mesurer une tension négative. Garder le TLV7011 pour POL_OK. Pour PH− à 8,46 V et PA4 forcée à 0 V, PB10 vaut environ 2,12 V et le courant vers PA4 environ 212 µA. Cette estimation ne vaut plus si PA4 est en haute impédance au reset ou hors alimentation. Vérifier les tensions et injections dans ces états avant validation.
 
 ## USB et alimentation (§3 et §5)
 
@@ -89,11 +95,11 @@ PGOOD et annonce valide commandent PWR fixe. Sur batterie seule, PWR clignote. F
 
 ## Points ouverts avant transmission à la phase B
 
-- Comparer la tension corrigée au voltmètre entre PH+ et PH− en charge, décharge et OFF sous USB, notamment à courant presque nul. Le respect des graduations de 100 mV en OFF reste à démontrer. Si le retour est indéterminé, revoir la mesure avant validation.
+- Contrôler OPA2 et ADC4 avec OPA1 et le tactile actifs. Vérifier sur émulateur la mesure différentielle en charge, décharge et OFF sous USB, ainsi que les entrées au reset, hors tension et en inversion.
 - Qualifier la lecture TS avant CE et OPA1 et ADC4 avec les cinq électrodes. Confirmer les marges CC hors tension et sous alimentation.
 - Vérifier les états des GPIO lors des baisses de tension et des échanges USB. Tester l’inversion et le réarmement sur émulateur avant toute cellule.
 - Démontrer la protection des sorties sous chaque source. Le LDO peut limiter sous le seuil du PTC 3V3 et le BQ peut cycler sur défaut SYS. Mesurer les pointes VBUS avant échauffement du PTC. Ne pas considérer le §6 validé.
 
 ## Achats et revue
 
-**47 références, 126 pièces dont 34 LED, 7,86 à 35,00 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.
+**47 références, 128 pièces dont 34 LED, 7,88 à 35,10 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.

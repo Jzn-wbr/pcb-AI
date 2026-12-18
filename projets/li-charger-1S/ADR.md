@@ -88,8 +88,11 @@ OPA2 reprend la tension PH, ce qui libère le TLV9004 et laisse cinq électrodes
 ## ADR-027 — Sorties discrètes (A, principe accepté, révise ADR-022)
 Remplacer les trois interrupteurs de charge intégrés par des commutateurs MOSFET et trois PTC. Les limites d’usage ne sont plus des limites électroniques de courant. La conformité aux §5 et §6 reste à démontrer sous surcharge et court-circuit.
 
-## ADR-028 — Pont de tension sur PA4 (A, principe accepté, révise ADR-026)
+## ADR-028 — Pont de tension sur PA4 (A, remplacé par ADR-030)
 Deux résistances de 10 kΩ à 1 % remplacent le soustracteur OPA2. PB10 et PB14 sont libérées, OPA1 conserve la mesure signée. La mesure référencée à GND exige de qualifier la correction de PH−, notamment sous USB en OFF quand le transistor de retour est bloqué.
 
 ## ADR-029 — Trois interrupteurs identiques (A, choix accepté)
 L’utilisateur retient le MSS22D18 CMS à levier de 2 mm pour les trois commandes, soit 15 pièces pour cinq cartes. Le second pôle de CHARGE utilise son rappel existant en ON pour éviter une liaison directe VBUS–GND. L’utilisateur prévoit de vérifier la coupure avant fermeture, notamment pour NTC.
+
+## ADR-030 — Mesure différentielle du connecteur PH (A, principe accepté, remplace ADR-028)
+L’utilisateur retient OPA2 pour mesurer PH+ − PH− même lorsque le retour est bloqué en OFF sous USB. Réaffecter PB14, PB10 et PA4 et ajouter deux 30 kΩ aux deux 10 kΩ existantes. Vérifier la précision après étalonnage et les injections au démarrage et en inversion.
