@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — Architecture pour le schéma
 
-> **Mise à jour B2.** Pour la révision de prototype en revue, voir [rapport B](B.md) et [brochage actualisé](MCU.csv). Les valeurs de découplage, J1, la commande TIM1, ISET2 et le réseau OPA2 ci-dessous décrivent la base A initiale.
+> **Mise à jour B3.** Pour la révision de prototype en revue, voir [rapport B](B.md) et [brochage actualisé](MCU.csv). Les valeurs de découplage, J1, la commande TIM1, ISET2 et le réseau OPA2 ci-dessous décrivent la base A initiale.
 
 **Phase A · revue du 18 décembre 2026.** Deux circuits principaux, trois auxiliaires et une protection ESD à diodes. Base de conception à valider pour B. Aucun essai matériel effectué.
 
