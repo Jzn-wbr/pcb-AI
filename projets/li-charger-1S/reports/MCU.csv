@@ -2,9 +2,9 @@ broche,nom,affectation,sens
 1,VBAT,VLOG,alim
 2,PC13,PGOOD_N,in
 3,PC14,CHG_N,in
-4,PC15,PRESENCE_INDICATIVE,in
+4,PC15,USB_3A_N,out_od
 5,PD0,CLK_273,out
-6,PD1,OSC_OUT_reserve,reserve
+6,PD1,USB_REQ,out
 7,NRST,RESET_N,pogo
 8,VSSA,AGND,alim
 9,VDDA,VLOG_filtre,alim
@@ -14,9 +14,9 @@ broche,nom,affectation,sens
 13,PA3,TKEY3,tactile
 14,PA4,TKEY4,tactile
 15,PA5,TKEY5,tactile
-16,PA6,CTN_BUFFER,adc
+16,PA6,CC1_ADC6,adc
 17,PA7,VBAT_DIFF,adc
-18,PB0,ISET_BUFFER,adc
+18,PB0,CC2_ADC8,adc
 19,PB1,VREF_EXT,adc
 20,PB2,BOOT1_bas,strap
 21,PB10,ISET0,out

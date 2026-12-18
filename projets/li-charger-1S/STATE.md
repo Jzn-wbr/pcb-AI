@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Revue A du 18 décembre 2026, 145 pièces. Révision identifiée par le commit de cette revue. Attendre l’accord explicite avant B. Propositions ADR-019 et 020. Offres AliExpress non garanties. En B, contrôler la séquence de grille, les fuites en inversion, les contacts NTC, le repli USB et les broches. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Revue A du 18 décembre 2026, 138 pièces. La lecture CC par ADC remplace la proposition 6884e85. Attendre l’accord explicite avant B. Propositions ADR-019 et 021. Offres AliExpress non garanties. En B, contrôler la séquence de grille, les fuites en inversion, les contacts NTC, le démarrage à 100 mA, le repli USB sous 60 ms et le remappage GPIO. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
@@ -17,3 +17,5 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - Format commun BOM et stock, règles de concision, simulations exceptionnelles et tri des fichiers demandés. Aucun passage au schéma.
 - Simplification acceptée pour les batteries protégées uniquement. Le PCB conserve la protection contre l’inversion et les courts-circuits des sorties. Aucun accord de fin de phase.
 - Choix demandé du comparateur et du NMOS sur le retour. Aucun accord de fin de phase.
+
+- 18 décembre 2026, détection CC par ADC et démarrage limité demandés. Nouvelle revue A requise.

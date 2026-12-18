@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — Architecture proposée
 
-**Phase A à valider · 18 décembre 2026.** Proposition simplifiée de 145 pièces au lieu de 215, avec les 34 LED et les trois sorties. Protection inverse proposée, à qualifier. Aucun essai matériel.
+**Phase A à valider · 18 décembre 2026.** Proposition simplifiée de 138 pièces au lieu de 145, avec les 34 LED et les trois sorties. Protection inverse proposée, à qualifier. Aucun essai matériel.
 
 [Spécification](../SPEC.md) · [BOM provisoire](../BOM.csv) · [Broches du MCU](MCU.csv) · [Décisions](../ADR.md)
 
@@ -18,17 +18,23 @@
 
 **Consigne.** Le 74HC273 mémorise le code et le bit d’armement. Retour asynchrone à zéro sur défaut, perte USB ou passage sur OFF. Charger le registre en OFF après validation du code, avec impulsion dédiée sur PD0 (horloge interne). Interdire l’écriture en ON. Garder contact CE indépendant, superviseur et watchdog. Valider l’ordre des signaux et les niveaux hors tension en B.
 
-ISET permanent de 8,87 kΩ. Un [TMUX1511](https://www.ti.com/lit/ds/symlink/tmux1511.pdf) commande 19,6 / 9,76 / 4,87 / 2,49 kΩ et un AO3400A commute 1,24 kΩ. Avec 890 / R en ampères et 2 Ω typiques par voie du TMUX, 32 codes donnent environ 100 à 1 494 mA. Avec ±0,1 %, R équivalente reste entre 594,7 et 8 879 Ω, dans les 590–8 900 Ω TI. Le calcul haut avant ILIM atteint 1 640 mA. Conserver ILIM et contrôler les transitoires contre la limite de 1,5 A.
+ISET permanent de 8,87 kΩ. Un [TMUX1511](https://www.ti.com/lit/ds/symlink/tmux1511.pdf) commande 19,6 et 9,76 kΩ. Trois AO3400A commutent 4,87 / 2,49 / 1,24 kΩ. Avec 890 / R en ampères et 2 Ω typiques par voie du TMUX, 32 codes donnent environ 100 à 1 495 mA. Avec ±0,1 %, R équivalente reste entre 594,7 et 8 879 Ω, dans les 590–8 900 Ω TI. Le calcul haut avant ILIM atteint 1 640 mA. Conserver ILIM et contrôler les transitoires contre la limite de 1,5 A.
 
-**USB-C 5 V.** Reprendre [STUSB4500L fig. 9 et table 4](../sources/stusb4500l.pdf), CCxDB reliés aux CCx. Rappels des trois signaux actifs bas sur 3,3 V auxiliaire. Quatre NOR décodent Rp et VBUS_EN_SNK. [eFuse fig. 58](https://www.ti.com/lit/ds/symlink/tps2595.pdf) à 1 kΩ, environ 2 A, rampe 22 nF. Le budget permanent repose sur ILIM du BQ et le limiteur VBUS.
+**USB-C 5 V par ADC.** [ST AN5225, fig. 3 et tableaux 6–7](https://www.st.com/resource/en/application_note/an5225-usb-typec-and-power-delivery-technology-stmicroelectronics.pdf#page=9). Une Rd de 5,1 kΩ ±1 % par CC vers GND, ESD conservée. Relier séparément CC1 à PA6 et CC2 à PB0 via deux voies du TMUX1511 (fig. 8-1, protection hors tension jusqu’à 3,6 V). Ouvrir ces voies jusqu’à stabilisation de VLOG. Garder PB1 pour la référence. La fenêtre CTN matérielle alimente SAFE_OK et l’INA226 mesure I-REAL. Les mesures ADC de CTN et ISET disparaissent, les points de test restent. Déduire la présence de la tension différentielle et du courant.
 
-| Annonce | ILIM, EN2 haut et EN1 bas | Total permanent estimé au maximum |
+**Démarrage sans batterie.** [eFuse fig. 58](https://www.ti.com/lit/ds/symlink/tps2595.pdf) activée par l’entrée 5 V, rampe 22 nF. Elle alimente le BQ, puis OUT démarre le convertisseur et le MCU. EN1 fixé à GND, EN2 rappelé bas par 10 kΩ ([TI, tableau 7-2](../sources/bq24074.pdf)). CE rappelé haut depuis OUT avec commande à drain ouvert compatible OUT, LED et sorties externes bloquées au démarrage. À 4,3 V et 80 % de rendement, 24 mA sous 3,3 V demandent environ 23 mA sur OUT, sous les 90 mA minimum disponibles. Vérifier les pointes en B.
+
+| Annonce sur une seule CC, PGOOD actif | Commande du BQ | Courant USB estimé en régime établi |
 |---|---|---|
-| Défaut ou annonce absente | eFuse coupée, 5 V externe coupé | Auxiliaire seul, enveloppe 20 mA. Batterie autonome si présente |
-| 1,5 A | 1,50 kΩ | 1 159 + 155 + 20 = 1 334 mA |
-| 3 A | 1,50 kΩ en parallèle avec 5,62 kΩ | 1 468 + 155 + 20 = 1 643 mA |
+| Démarrage, défaut ou mesure incertaine | EN2 bas, charge et VBUS externe coupées | BQ limité à 90–100 mA, auxiliaires en plus |
+| 1,5 A | EN2 haut, ILIM 1,50 kΩ | ≤ 1 159 + 155 + 2 = 1 316 mA |
+| 3 A | EN2 haut, ajouter 5,62 kΩ en parallèle | ≤ 1 468 + 155 + 2 = 1 625 mA |
 
-Calcul avec 1 720 A·Ω, résistances à −1 %, VBUS arrondi avec marge. SYS, convertisseur et charge partagent déjà ILIM. Au déclassement, retirer directement la branche 5,62 kΩ, couper l’entrée si annonce insuffisante et réinitialiser l’armement à la perte USB. En B vérifier les délais, l’appel initial, les retours et le découplage avant eFuse. Alimentation conforme 5 V uniquement, l’écrêtage typique à 5,7 V ne garantit pas les 5,5 V de fonctionnement du TPS2553.
+Calcul avec 1 720 A·Ω, résistances à −1 %, 155 mA réservés pour VBUS et 2 mA pour les circuits hors BQ. SYS et 3V3 partagent ILIM. Sans annonce suffisante, limiter la logique et garder les sorties coupées sans batterie. Sur batterie seule ou en appoint avec annonce insuffisante, réactiver SYS, 3V3 et l’affichage après démarrage.
+
+**Commande.** PD1 en GPIO après remappage, USB_REQ rappelé bas. Qualifier EN2 et EN du TPS2553 VBUS par USB_REQ, PGOOD et reset libéré. PC15 en drain ouvert, USB_3A_N rappelé haut puis inversé pour la branche 3 A. N’activer cette branche qu’après validation de 3 A. Exiger en plus l’armement et les sécurités pour CE. Toute perte USB efface l’armement et impose une nouvelle qualification.
+
+Lire les deux CC toutes les 5 ms. Plages attendues 0,70–1,16 V et 1,31–2,04 V. Seuils 0,66 et 1,23 V, budget d’erreur cible ±30 mV. Accepter une hausse après 100 ms stables dans la plage attendue, revenir immédiatement au niveau sûr si doute, perte ou baisse. Viser un repli sous [60 ms, tSinkAdj](https://core-electronics.com.au/attachments/localcontent/USBType-CSpecR2_109804815f5.pdf#page=237). Prévoir le watchdog interne indépendant, délai maximal visé 30 ms, alimenté après acquisition valide ou repli effectué. Le TPS3431 à 200 ms typiques ne suffit pas seul. En B vérifier délais cumulés, réinsertion rapide, état des GPIO en ROM, erreurs ADC, appel initial et retours. La détection dépend du firmware. Alimentation 5 V uniquement, l’écrêtage à 5,7 V typique ne garantit pas les 5,5 V de fonctionnement du TPS2553.
 
 **Sorties continues visées, sans surintensité autorisée.** SYS variable, environ 4,4 V sous USB et tension pack moins pertes sur batterie, 350 mA ([TPS22950C fig. 10-1](https://www.ti.com/lit/ds/symlink/tps22950.pdf), 2,21 kΩ, seuil 380–620 mA). VBUS USB seul et 3V3 chacun 100 mA ([TPS2553 fig. 9-6](https://www.ti.com/lit/ds/symlink/tps2553.pdf), 210 kΩ, seuil 110–150 mA à valeur exacte). En B vérifier le maintien logique en court-circuit.
 
@@ -43,7 +49,7 @@ Calcul avec 1 720 A·Ω, résistances à −1 %, VBUS arrondi avec marge. SYS, c
 - **Retour commuté.** [Maxim APP 4572 fig. 1](https://www.analog.com/en/resources/design-notes/reverse-battery-charger-protection.html) adapté au Power Path. PH+ rejoint BAT par 10 mΩ. [AO3400A](../sources/AO3400A.pdf) source GND, drain PH− isolé, chute à 1,5 A de 72 mV à 48 mΩ et 25 °C. Deux [SS14](../sources/ss12.pdf) anodes GND, cathodes respectives PH− pour l’amorçage et PH+ pour limiter les excursions négatives.
 - **Démarrage sans USB.** Garder sorties et LED désactivées jusqu’à stabilisation. À 3 V, budget de 0,50 V pour la Schottky à 25 °C, 0,01 V pour le shunt et 0,10 V pour le BQ, soit 2,39 V contre 2,0 V requis au démarrage du [TPS63031 fig. 6](../sources/tps63031.pdf). Estimation conditionnelle, la chute BQ est spécifiée au-dessus de 3 V sur BAT. Vérifier à froid et sous charge.
 - **Polarité.** [TLV7011](../sources/tlv7011.pdf) sur VLOG, IN+ à PH+/2 par deux 100 kΩ. IN− reliée à PH−, PH+, GND et VLOG par 100 kΩ, 30 kΩ, 31,6 kΩ et 1 MΩ respectivement. À PH+ de 4,23 V, marge théorique ≥47 mV avec pack 3 V et ≤−885 mV en inversion à 4,23 V, hors fuites. PH− peut atteindre 8,46 V. Prévoir mesure différentielle atténuée. Décharger BAT par 1 kΩ pour limiter aussi sa tension négative. Exiger moins de 250 µA de retour parasite total en inversion hors USB pour rester au-dessus de −0,3 V. Qualifier les fuites à chaud avant de retenir les SS14 du stock.
-- **Retrait.** Sous USB valide, OFF force matériellement CE inactif et la grille basse, même si POL_OK reste haut. La Schottky permet encore l’appoint. Commander la grille via 150 Ω et rappel 100 kΩ seulement si POL_OK et (USB invalide ou CHARGE ON autorisé). Exiger POL_OK avant CE. Vérifier sur émulateur les deux ordres, la disparition USB, la grille après retrait et BAT entre −0,3 et 5 V. Aucun échange rapide garanti. Attendre l’extinction hors USB avant remplacement. Le [banc historique](../simulations/inversion.cir) concerne un autre circuit.
+- **Retrait.** Dès PGOOD actif, même en attente de qualification CC, OFF force matériellement CE inactif et la grille basse, même si POL_OK reste haut. La Schottky permet encore l’appoint. Commander la grille via 150 Ω et rappel 100 kΩ seulement si POL_OK et (PGOOD inactif ou CHARGE ON autorisé). Exiger POL_OK avant CE. Vérifier sur émulateur les deux ordres, la disparition USB, la grille après retrait et BAT entre −0,3 et 5 V. Aucun échange rapide garanti. Attendre l’extinction hors USB avant remplacement. Le [banc historique](../simulations/inversion.cir) concerne un autre circuit.
 
 ## Sonde et signalisation
 
@@ -55,4 +61,4 @@ PGOOD et annonce valide commandent PWR fixe. Sur batterie seule, PWR clignote. F
 
 ## Achats et revue
 
-**65 références, 145 pièces dont 34 LED, 17,69 à 72,05 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html), [INA226](https://www.aliexpress.com/item/1005013754658470.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). Aucune offre garantie, notamment STUSB4500LQTR et TMUX1511PWR sans résultat exact confirmé. Passifs secondaires provisoires. Revue d’architecture uniquement, avec vérification électrique en B et essais sur émulateur avant toute batterie.
+**62 références, 138 pièces dont 34 LED, 15,07 à 65,35 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html), [INA226](https://www.aliexpress.com/item/1005013754658470.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). Aucune offre garantie, notamment TMUX1511PWR sans résultat exact confirmé. Passifs secondaires provisoires. Revue d’architecture uniquement, avec vérification électrique en B et essais sur émulateur avant toute batterie.

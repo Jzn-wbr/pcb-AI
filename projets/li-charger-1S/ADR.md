@@ -66,3 +66,6 @@ TS seul dépasse la plage 0–45 °C visée. Reprendre la fenêtre indépendante
 
 ## ADR-020 — USB-C (A, proposé)
 Réserver l’entrée principale aux sources annonçant 1,5 A ou 3 A. La limitation matérielle inclut une marge pour VBUS et l’auxiliaire. Une annonce par défaut laisse la carte sur batterie si disponible.
+
+## ADR-021 — Lecture USB-C par le CH32 (A, principe accepté, remplace ADR-020 et la partie USB d’ADR-016)
+Deux Rd et deux entrées ADC remplacent le STUSB4500L, son LDO et le décodeur NOR. EN1 à la masse et EN2 rappelé bas limitent le BQ à 100 mA au démarrage. Deux voies du TMUX isolent les ADC hors tension et deux NMOS reprennent leurs fonctions ISET. Le repli sur baisse d’annonce dépend désormais du firmware et du watchdog interne.
