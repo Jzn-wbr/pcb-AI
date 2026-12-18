@@ -21,3 +21,7 @@ Contrôler alimentation, protections, tensions, GPIO, reset et boot. Selon le pr
 ## Livrables
 
 Exporter le PDF et les images, puis les inspecter si possible. Livrer le schéma éditable, le projet, `reports/B.md`, les résultats ERC et les rendus.
+
+## Après validation de la phase B
+
+Dès que l’utilisateur valide la phase B, copier les symboles et empreintes vérifiés du projet dans la bibliothèque commune [libraries/](../libraries/) à la racine du dépôt. Réutiliser les entrées identiques et vérifier toute différence avant de remplacer une entrée existante. Conserver les copies locales et les chemins relatifs du projet pour qu’il reste autonome.
