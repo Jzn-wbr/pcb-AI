@@ -90,3 +90,6 @@ Remplacer les deux TPS2553 et le TPS22950C par des commutateurs MOSFET et trois 
 
 ## ADR-028 — Pont de tension sur PA4 (A, principe accepté, révise ADR-026)
 Deux résistances de 10 kΩ à 1 % remplacent le soustracteur OPA2. PB10 et PB14 sont libérées, OPA1 conserve la mesure signée. La mesure référencée à GND exige de qualifier la correction de PH−, notamment sous USB en OFF quand le transistor de retour est bloqué.
+
+## ADR-029 — Trois interrupteurs identiques (A, choix accepté)
+L’utilisateur retient le MSS22D18 CMS à levier de 2 mm pour les trois commandes, soit 15 pièces pour cinq cartes. Le second pôle de CHARGE utilise son rappel existant en ON pour éviter une liaison directe VBUS–GND. L’utilisateur prévoit de vérifier la coupure avant fermeture, notamment pour NTC.

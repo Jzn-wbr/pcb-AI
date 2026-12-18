@@ -12,7 +12,7 @@ Chargeur de laboratoire autonome pour batteries LiPo ou Li-ion 1S protégées un
 ### Charge
 
 - Charge CC/CV gérée par le BQ24074 pour une cellule compatible 4,2 V.
-Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fonctions dans le sens réel du déplacement.
+Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm, deux positions stables et six contacts (DPDT). Vérifier la coupure avant fermeture sur le lot retenu. Repérer les fonctions dans le sens réel du déplacement.
 
 | Commande | Fonction |
 |---|---|
