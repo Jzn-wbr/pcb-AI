@@ -76,7 +76,8 @@ Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm,
 
 ## 3. Entrées/sorties, communications, connecteurs
 
-- USB-C SMD, entrée 5 V uniquement ; pas de communication USB nécessaire.
+- USB-C SMD, entrée 5 V uniquement, sans communication USB.
+- Protéger les lignes utilisées du port USB-C (VBUS 5 V, CC1 et CC2) contre les décharges électrostatiques (ESD) au plus près de l’embase. Préserver la détection du courant annoncé sur CC1 et CC2.
 - Batterie 1S protégée branchée directement sur une embase JST-PH détrompée à deux contacts au pas de 2,00 mm sur le PCB, sans pièce mécanique supplémentaire pour détecter le retrait. Convention de câblage selon la [photo fournie](images/PH-reference.png), vue de droite avec les contacts métalliques visibles et les fils vers la gauche, rouge (+) en haut et noir (−) en bas. Vérifier la polarité réelle avant branchement.
 - Connecteur NTC externe pour une sonde placée au contact de la cellule.
 - Trois connecteurs de sortie distincts et clairement identifiés : SYS OUT / GND (Power Path), 5V / GND (VBUS) et 3V3 / GND (régulée). Références et courant admissible à définir.

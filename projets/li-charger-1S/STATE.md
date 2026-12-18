@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Base de travail `dbf1186`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). Pont de tension sur PA4 (ADR-028). BOM provisoire de 126 pièces et 47 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer la mesure PH en OFF sous USB, TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
+Base de travail `d938430`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). Pont de tension sur PA4 (ADR-028). BOM provisoire de 126 pièces et 47 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer la mesure PH en OFF sous USB, TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
 
 Offres AliExpress non garanties. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
@@ -28,3 +28,4 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - 18 décembre 2026, pont diviseur demandé pour la tension batterie. Phase A non validée.
 - 18 décembre 2026, condensateurs BAT et OUT en 0603 demandés. Deux 10 µF par rail, capacité effective et équivalence du kit à confirmer.
 - 18 décembre 2026, MSS22D18 CMS à levier de 2 mm accepté pour les trois commandes. Plan du lot et essai de coupure avant fermeture en attente (ADR-029).
+- 18 décembre 2026, protection ESD USB-C demandée (§3). CC1 et CC2 couvertes dans la BOM, VBUS à traiter en phase A.
