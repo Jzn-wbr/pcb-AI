@@ -11,9 +11,16 @@
 
 À partir du shunt, calculer la tension correspondant au plus petit pas utile. Étudier la lecture ADC directe avec filtre RC si le signal est exploitable, ou l’amplificateur interne du MCU avec des résistances externes si un gain est nécessaire. Vérifier la plage de tension des entrées, le sens du courant, l’erreur de zéro et la résolution. Retenir un circuit de mesure dédié seulement si ces solutions ne satisfont pas les exigences.
 
-## Niveau de détail
+## Transmission au schéma de phase B
 
-Les passifs secondaires et quantités peuvent rester provisoires. Reporter le détail des broches et empreintes en B, les recherches STEP en C.
+Avec `SPEC.md`, `BOM.csv` et `reports/A.md`, un agent sans historique doit pouvoir tracer les liaisons fonctionnelles et expliquer le rôle de chaque composant. Organiser le rapport par bloc. Utiliser un tableau de connexions, un schéma de principe ou des équations logiques quand ils sont plus lisibles que du texte.
+
+- **Rôle.** Relier chaque bloc à l’exigence de `SPEC.md` qu’il satisfait. Identifier les composants par leur référence de BOM et leur fonction. Si une référence sert plusieurs fois, distinguer ses usages et leurs quantités. Regrouper les passifs identiques si leur affectation reste claire.
+- **Câblage.** Indiquer les alimentations, masses, chemins de courant et signaux entre blocs. Pour chaque liaison, préciser la source, la destination et les composants intermédiaires. Reprendre les mêmes noms de signaux dans la BOM, le rapport et les éventuels tableaux de broches.
+- **Commandes.** Préciser les niveaux actifs, les rappels, les états au démarrage et au reset, les conditions d’autorisation et la répartition entre matériel et firmware. Pour la logique, donner les conditions ou la table de vérité et affecter les voies utilisées. Vérifier que les ressources prévues suffisent.
+- **Reprise.** Donner les valeurs critiques et leur justification, le schéma de référence et les écarts retenus. Signaler ce qui reste à dimensionner en B. Si une incertitude remet en cause la faisabilité ou le choix d’un circuit, la traiter en A avant validation.
+
+Les passifs secondaires et quantités peuvent rester provisoires. Réserver à B la vérification détaillée des numéros de broches, symboles et empreintes, et à C les recherches STEP.
 
 ## Livrables
 

@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Révision `593b8d1` non validée. Accord limité à la mesure du courant par OPA1 et à sa calibration UART (ADR-024). BOM provisoire de 127 pièces et 57 références. Vérifier la dérive du zéro et de VREFINT, puis poursuivre la réduction des circuits auxiliaires et le passage à ±1 % sur les autres blocs. Revoir la phase A avant tout passage en B.
+Révision `593b8d1` non validée. Accord limité à la mesure du courant par OPA1 et à sa calibration UART (ADR-024). BOM provisoire de 127 pièces et 57 références. Vérifier la dérive du zéro et de VREFINT, puis poursuivre la réduction des circuits auxiliaires et le passage à ±1 % sur les autres blocs. Compléter les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b) et vérifier la correspondance entre exigences, BOM et câblage avant une nouvelle revue A. Aucun passage en B sans validation.
 
 Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VDDA. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 

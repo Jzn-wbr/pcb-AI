@@ -23,8 +23,14 @@ Les règles communes restent applicables à chaque phase. Les fiches précisent 
 - Préférer le stock, les composants courants, les fonctions intégrées et les montages recommandés par les fabricants. Retenir le premier choix adapté aux exigences, au coût et à la disponibilité. Comparer seulement si la décision en dépend ou si la spécification le demande. Regrouper les recherches par famille.
 - N’ajouter que les fonctions de sécurité explicitement demandées dans `SPEC.md`. Si une protection absente paraît indispensable, expliquer brièvement le risque et proposer son ajout à `SPEC.md`. Attendre l’accord de l’utilisateur et mettre à jour `SPEC.md` avant d’intégrer cette protection. Les listes de contrôles des phases suivantes ne justifient pas à elles seules l’ajout d’un circuit.
 - Écrire en français. Dans le chat, donner le résultat, les écarts importants et la décision attendue en quelques lignes. Éviter les récits d’exécution, répétitions et sorties brutes. Détailler sur demande.
-- Un seul rapport par phase, `reports/A.md` à `reports/E.md`, mis à jour sur place. Viser 2 à 5 minutes de lecture. Regrouper décisions, calculs critiques, contrôles, limites et liens. Ne pas recopier la spécification ni créer un rapport par révision.
 - Utiliser un répertoire temporaire sous `/tmp` pour les essais, scripts ponctuels, téléchargements de travail et sorties intermédiaires. Inscrire les calculs simples dans le rapport. Garder les livrables exigés, les sources critiques et le minimum nécessaire pour reproduire une vérification importante.
+
+### Transmettre le projet à la phase suivante
+
+- Écrire chaque rapport pour l’agent qui reprendra le projet dans une session vierge, sans accès à la conversation. À la reprise, lire le rapport de la phase précédente et les livrables utiles indiqués dans `STATE.md`. Pour une phase déjà commencée, consulter aussi son rapport en cours.
+- Tenir un seul rapport par phase, de `reports/A.md` à `reports/E.md`, mis à jour sur place. Viser 2 à 5 minutes de lecture. Relier les choix aux sections de `SPEC.md` et aux fichiers du projet par des liens relatifs. Résumer les calculs critiques, les contrôles effectués et leurs limites. Éviter de recopier les livrables.
+- Distinguer les décisions validées, les hypothèses et les points ouverts. Préciser ce que la phase suivante doit préserver, décider et vérifier. Consigner dans le dépôt toute décision de la conversation nécessaire à la suite du travail.
+- Avant chaque revue, vérifier qu’avec les seuls fichiers du projet, un nouvel agent peut reprendre sans deviner une décision ni refaire une recherche déjà tranchée. Corriger les contradictions, les références obsolètes et les liens manquants.
 
 ### Priorité de conception en A et B
 
