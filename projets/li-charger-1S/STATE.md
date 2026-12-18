@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Révision `593b8d1` non validée le 18 décembre 2026. Phase A en pause dans l’attente des motifs de l’utilisateur. Reprendre avec ses retours et soumettre une nouvelle revue A avant tout passage en B. Les quatre simplifications de `e01221c` restent intégrées (ADR-023, 125 pièces, 56 références).
+Révision `593b8d1` non validée le 18 décembre 2026. Phase A en pause. L’utilisateur juge les résistances à ±0,1 % trop fréquentes et les circuits intégrés auxiliaires trop nombreux. À la reprise, repartir des circuits principaux et de résistances à ±1 %, étudier la mesure du courant par ADC ou amplificateur interne et justifier les exceptions. Soumettre une nouvelle revue A avant B. La BOM reste à 125 pièces et 56 références (ADR-023).
 
 Offres AliExpress non garanties. En B, contrôler le démarrage et la grille sur batterie faible, la coupure de CE sur reset, le repli USB sous 60 ms, l’appel USB et la mesure de VLOG. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 

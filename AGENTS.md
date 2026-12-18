@@ -22,11 +22,17 @@ Les règles communes restent applicables à chaque phase. Les fiches précisent 
 - Pour chaque bloc, toujours partir d’un schéma d’application de la fiche fabricant, d’une note d’application ou d’un schéma de référence éprouvé. Citer le lien et la figure dans le rapport. Vérifier les conditions réelles du projet et justifier brièvement les écarts. Concevoir sur mesure uniquement si aucune référence adaptée ne convient, en expliquant pourquoi.
 - Préférer le stock, les composants courants, les fonctions intégrées et les montages recommandés par les fabricants. Retenir le premier choix adapté aux exigences, au coût et à la disponibilité. Comparer seulement si la décision en dépend ou si la spécification le demande. Regrouper les recherches par famille.
 - N’ajouter que les fonctions de sécurité explicitement demandées dans `SPEC.md`. Si une protection absente paraît indispensable, expliquer brièvement le risque et proposer son ajout à `SPEC.md`. Attendre l’accord de l’utilisateur et mettre à jour `SPEC.md` avant d’intégrer cette protection. Les listes de contrôles des phases suivantes ne justifient pas à elles seules l’ajout d’un circuit.
-- Avant d’ajouter un composant, chercher à réutiliser les ressources déjà disponibles (périphériques du MCU, voies libres, fonctions intégrées). Regrouper les fonctions compatibles dans un même composant et mutualiser les circuits entre blocs, en respectant les exigences de fonctionnement simultané et d’indépendance de `SPEC.md`.
-- Justifier tout circuit supplémentaire par l’exigence qu’il satisfait et la limite des composants déjà retenus. Si les variantes se multiplient, reprendre l’architecture et chercher ce qui peut être simplifié. Distinguer les blocages actuels des contrôles prévus plus tard.
 - Écrire en français. Dans le chat, donner le résultat, les écarts importants et la décision attendue en quelques lignes. Éviter les récits d’exécution, répétitions et sorties brutes. Détailler sur demande.
 - Un seul rapport par phase, `reports/A.md` à `reports/E.md`, mis à jour sur place. Viser 2 à 5 minutes de lecture. Regrouper décisions, calculs critiques, contrôles, limites et liens. Ne pas recopier la spécification ni créer un rapport par révision.
 - Utiliser un répertoire temporaire sous `/tmp` pour les essais, scripts ponctuels, téléchargements de travail et sorties intermédiaires. Inscrire les calculs simples dans le rapport. Garder les livrables exigés, les sources critiques et le minimum nécessaire pour reproduire une vérification importante.
+
+### Priorité de conception en A et B
+
+- **Minimiser le nombre de circuits intégrés auxiliaires.** Partir des circuits principaux indispensables. Exploiter leurs périphériques, leurs voies libres et les fonctions déjà disponibles. Regrouper les fonctions compatibles en respectant les besoins de fonctionnement simultané et d’indépendance de `SPEC.md`.
+- Préférer quelques composants discrets courants à un circuit intégré dédié si les exigences restent satisfaites. Compter séparément les circuits intégrés principaux et auxiliaires par boîtier monté. Les résistances, condensateurs, inductances, thermistances, diodes, transistors discrets, connecteurs et accessoires restent dans la BOM et le coût total.
+- Justifier chaque circuit auxiliaire par une exigence précise et la limite concrète des ressources existantes. Viser la précision utile au projet. Si les ajouts se multiplient, revoir l’architecture.
+- **Résistances à ±1 % par défaut.** Pour les autres composants, utiliser les tolérances courantes de leur famille. Avant de resserrer une tolérance, essayer une autre valeur standard, un rapport différent ou une calibration adaptée. Réserver le ±0,1 % et les autres tolérances serrées aux exceptions justifiées par un calcul bref montrant quelle limite serait dépassée.
+- Distinguer les blocages actuels des contrôles prévus plus tard.
 
 ### Simulations exceptionnelles
 

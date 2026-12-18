@@ -4,6 +4,12 @@
 
 Finaliser les passifs et la BOM. Vérifier broches, symboles, empreintes, pads exposés et découplages. Générer .kicad_sch et .kicad_pro éditables avec blocs lisibles, nets clairs, courants et justifications des valeurs critiques près des composants.
 
+## Vérifier la simplicité du schéma
+
+- Avant d’ajouter un circuit intégré, vérifier les broches, les fonctions alternatives et les voies libres des circuits déjà retenus. Pour une mesure analogique, vérifier le trajet réel jusqu’à l’ADC, le gain, la plage d’entrée et la précision après calibration éventuelle.
+- Finaliser les valeurs avec des résistances standard à ±1 %. Pour chaque tolérance plus serrée, vérifier que le calcul de phase A reste valable avec les valeurs réelles. Utiliser la tolérance courante dès qu’elle suffit. Une calibration ne remplace pas une limite matérielle exigée.
+- Comparer les circuits intégrés auxiliaires du schéma à ceux validés en A. Justifier brièvement les écarts et les exceptions de tolérance dans `reports/B.md`. Si l’architecture validée change, appliquer la règle commune de nouvelle revue.
+
 ## Symboles et empreintes
 
 Rechercher les symboles et empreintes selon l’ordre commun. Importer dans un dossier temporaire. Vérifier référence, broches, correspondance symbole/empreinte, dimensions, orientation, pas, pad thermique, masque, pâte, sérigraphie et courtyard. Tester les nouvelles empreintes sur PCB temporaire avec le profil du fabricant.
