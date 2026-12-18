@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Base de travail `3456575`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). BOM provisoire de 126 pièces et 49 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
+Base de travail `cd4cf16`. Révision `593b8d1` non validée. Simplifications demandées intégrées (ADR-025 à 027). Pont de tension sur PA4 (ADR-028). BOM provisoire de 124 pièces et 48 références. Voir les [points ouverts du rapport A](reports/A.md#points-ouverts-avant-transmission-à-la-phase-b). Avant la revue A, confirmer la mesure PH en OFF sous USB, TS avec CE inactif, le comportement des sorties en défaut, les entrées CC hors tension et la commande à tension basse. Aucun passage en B sans validation.
 
 Offres AliExpress non garanties. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
@@ -25,3 +25,4 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - 18 décembre 2026, accord sur les quatre simplifications de la revue e01221c. Aucun accord de fin de phase.
 - 18 décembre 2026, accord sur la mesure du courant et la calibration uniquement.
 - 18 décembre 2026, suppression de dix circuits intégrés, commande directe, surveillance TS et sorties MOSFET avec PTC. Pilote LED et comparateur de polarité conservés.
+- 18 décembre 2026, pont diviseur demandé pour la tension batterie. Phase A non validée.

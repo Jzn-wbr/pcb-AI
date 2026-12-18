@@ -87,3 +87,6 @@ OPA2 reprend la tension PH, ce qui libère le TLV9004 et laisse cinq électrodes
 
 ## ADR-027 — Sorties discrètes (A, principe accepté, révise ADR-022)
 Remplacer les deux TPS2553 et le TPS22950C par des commutateurs MOSFET et trois PTC. Les limites d’usage ne sont plus des limites électroniques de courant. La conformité aux §5 et §6 reste à démontrer sous surcharge et court-circuit.
+
+## ADR-028 — Pont de tension sur PA4 (A, principe accepté, révise ADR-026)
+Deux résistances de 10 kΩ à 1 % remplacent le soustracteur OPA2. PB10 et PB14 sont libérées, OPA1 conserve la mesure signée. La mesure référencée à GND exige de qualifier la correction de PH−, notamment sous USB en OFF quand le transistor de retour est bloqué.
