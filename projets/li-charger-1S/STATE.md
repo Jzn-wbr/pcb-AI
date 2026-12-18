@@ -1,12 +1,12 @@
-# Li-CHARGER 1S — 18 décembre 2026
+# Li-CHARGER 1S — 19 décembre 2026
 
-**Phase B · WAITING_APPROVAL.** Révision B3 du 18 décembre 2026, basée sur B2 `7ade5ee` validée hors J1. Choix de J1 accepté, schéma modifié à présenter. Référence [SPEC](SPEC.md) `da2bb06`. Phase A validée sur `9cac176`. Revue du schéma de prototype uniquement, aucun essai physique effectué.
+**Phase B · BLOCKED.** B4 du 19 décembre 2026, réorganisation de B3 `6c8ad91` en neuf feuilles à câblage et BOM constants. A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Aucun essai physique. Revue B3 remplacée par la présente correction.
 
 **Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv), [brochage](reports/MCU.csv), [plan MSS22D18](images/MSS22D18.avif). 49 références, 131 pièces montées et une sonde. Lire le [rapport A](reports/A.md) avec les mises à jour B3 de [ADR-033 à 038](ADR.md).
 
-**Prochaine action.** Présenter B3 et attendre l’accord sur le schéma révisé. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
+**Prochaine action.** Résoudre l’exposition de PA6 et PB0 aux CC avant VLOG et vérifier PA7 au démarrage. Voir les calculs B4 du [rapport B](reports/B.md). Obtenir l’accord explicite sur les changements de BOM avant toute modification, refaire les contrôles puis présenter B pour validation. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
 
-## Accords des 17 et 18 décembre 2026
+## Accords des 17 au 19 décembre 2026
 
 
 - Spécifications initiales et signalisation acceptées, démarrage de la phase A autorisé.
@@ -36,5 +36,7 @@
 - 18 décembre 2026, modifications B2 de `7ade5ee` acceptées sauf le changement de connecteur USB-C J1. La phase B reste en attente.
 
 - 18 décembre 2026, choix du HRO TYPE-C-31-M-12 et mise à jour de la BOM et du schéma autorisés. Lot de 20 repéré, aucune commande.
+
+- 19 décembre 2026, règles permanentes de schéma hiérarchique, vérification, dimensionnement et sécurité demandées et appliquées à la revue B4. Aucun changement électrique autorisé.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.

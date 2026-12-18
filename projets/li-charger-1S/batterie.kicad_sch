@@ -1,0 +1,1064 @@
+(kicad_sch(version 20250114)(generator "eeschema")(uuid "5abf3b34-0ab2-5a3b-a941-03ab30bf5237")(paper "A3")
+(title_block(title "Batterie et détection de polarité")(date "2026-12-19")(rev "B4")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
+(lib_symbols (symbol "Li:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Li:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Li:GND"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Li:PH2"(pin_names(offset 0.8))(in_bom yes)(on_board yes)(property "Reference" "J" (at 0 8 0)(effects(font(size 1.27 1.27))))(property "Value" "PH2" (at 0 5 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(symbol "PH2_1_1"(rectangle(start -8.89 15.24)(end 8.89 -15.24)(stroke(width 0.254)(type default))(fill(type background)))(pin passive line(at 12.7 10.16 180)(length 3.81)(name "+" (effects(font(size 1.27 1.27))))(number "2" (effects(font(size 1.12 1.12)))))(pin passive line(at 12.7 0.0 180)(length 3.81)(name "−" (effects(font(size 1.27 1.27))))(number "1" (effects(font(size 1.12 1.12)))))(pin passive line(at 12.7 -10.16 180)(length 3.81)(name "MP" (effects(font(size 1.27 1.27))))(number "MP" (effects(font(size 1.12 1.12)))))))
+(symbol "Li:Pad"(pin_names(offset 0.8)(hide yes))(in_bom yes)(on_board yes)(property "Reference" "TP" (at 0 8 0)(effects(font(size 1.27 1.27))))(property "Value" "Pad" (at 0 5 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(symbol "Pad_1_1"(circle(center 0.0 2.54)(radius 0.889)(stroke(width 0.254)(type default))(fill(type none)))(pin passive line(at 0.0 0.0 90)(length 1.651)(name "~" (effects(font(size 1.27 1.27))))(number "1" (effects(font(size 1.12 1.12)))))))
+(symbol "Li:Q_NMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Q_NMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Li:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Li:TLV7011"(pin_names(offset 0.8))(in_bom yes)(on_board yes)(property "Reference" "U" (at 0 8 0)(effects(font(size 1.27 1.27))))(property "Value" "TLV7011" (at 0 5 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 0 0 0)(effects(font(size 1.27 1.27))(hide yes)))(symbol "TLV7011_1_1"(polyline(pts(xy -11.43 12.7)(xy -11.43 -12.7)(xy 12.7 0.0)(xy -11.43 12.7))(stroke(width 0.254)(type default))(fill(type background)))(pin input line(at -15.24 6.35 0)(length 3.81)(name "+" (effects(font(size 1.27 1.27))))(number "3" (effects(font(size 1.12 1.12)))))(pin input line(at -15.24 -6.35 0)(length 3.81)(name "−" (effects(font(size 1.27 1.27))))(number "4" (effects(font(size 1.12 1.12)))))(pin output line(at 16.51 0.0 180)(length 3.81)(name "~" (effects(font(size 1.27 1.27))))(number "1" (effects(font(size 1.12 1.12)))))(pin power_in line(at -2.54 13.97 270)(length 5.9436)(name "~" (effects(font(size 1.27 1.27))))(number "5" (effects(font(size 1.12 1.12)))))(pin power_in line(at -2.54 -13.97 90)(length 5.9436)(name "~" (effects(font(size 1.27 1.27))))(number "2" (effects(font(size 1.12 1.12)))))))
+(symbol "Li:VLOG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VLOG"
+			(at 0 3.556 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VLOG\""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "VLOG_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "VLOG_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(rectangle(start 17.78 17.78)(end 398.78 246.38)(stroke(width 0.25)(type default)(color 34 95 115 1))(fill(type none))(uuid "c3a731aa-c612-5044-8cad-6d53a85a6bb4"))
+(text "01   /   Connecteur PH  •  coupure du retour et mesure sur shunt"(exclude_from_sim no)(at 22.86 25.4 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "a04c6125-49c0-5980-a529-0d2ce4e03961"))
+(no_connect(at 64.77 72.39)(uuid "f2adf736-bc22-5e2b-9c22-2a7bb7dc8bda"))
+(symbol(lib_id "Li:PH2")(at 52.07 62.23 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "4390b90e-e166-59de-b320-2ece39596bb0")(property "Reference" "J5" (at 52.07 41.529 0)(effects(font(size 1.27 1.27))))(property "Value" "S2B-PH-SM4-TB" (at 52.07 44.45 0)(effects(font(size 1.27 1.27))))(property "Footprint" "Li:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal" (at 52.07 44.45 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 52.07 44.45 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "2"(uuid "969033f6-1366-5ceb-95d9-c7681e000325"))(pin "1"(uuid "d8c5a291-ae8d-5d66-b715-2baa11dc8b22"))(pin "MP"(uuid "192dcf85-9d77-5578-a112-19a2022cfdf9"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "J5")(unit 1)))))
+(symbol(lib_id "Li:D_Schottky")(at 107.95 60.96 270)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "b34516ef-02f1-53f7-9fae-58169b7cce8f")(property "Reference" "D3" (at 111.76 59.309 270)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "SS14" (at 111.76 62.23 270)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:D_SMA" (at 111.76 62.23 270)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 111.76 62.23 270)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "f461cd3a-4e79-5641-8787-abb1017c4730"))(pin "2"(uuid "831b1436-2916-5304-9883-b22b3042a8e4"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "D3")(unit 1)))))
+(symbol(lib_id "Li:R")(at 149.86 60.96 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "bdfda945-36fc-58a3-9a37-77851fb7147c")(property "Reference" "R10" (at 153.035 59.309 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "1k" (at 153.035 62.23 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 153.035 62.23 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 153.035 62.23 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "67f061be-55cd-53a2-9abe-66d43e782213"))(pin "2"(uuid "17e087e2-470c-5f69-9dc8-3c2184d3cdfc"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R10")(unit 1)))))
+(hierarchical_label "BAT"(shape input)(at 39.37 36.83 180)(effects(font(size 1.27 1.27))(justify right))(uuid "c1f74018-5166-53fd-8755-3598647ee282"))
+(symbol(lib_id "Li:GND")(at 107.95 69.85 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "5efb1362-053a-5e47-98c7-1b1ea7021e9f")(property "Reference" "#PWR040" (at 107.95 72.009 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 107.95 74.93 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 107.95 74.93 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 107.95 74.93 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "8164325b-438b-57a2-ab80-91bd1d0b219b"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR040")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 149.86 69.85 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "2d0e3d85-5da5-5baf-8647-7eef00fc4e99")(property "Reference" "#PWR041" (at 149.86 72.009 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 149.86 74.93 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 149.86 74.93 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 149.86 74.93 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "40b6329f-676e-5697-9bc0-c886ae6fd70e"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR041")(unit 1)))))
+(symbol(lib_id "Li:Q_NMOS_GSD")(at 293.37 144.78 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "380da7b6-274d-5f1a-b0d7-a25f4945a28b")(property "Reference" "Q9" (at 299.72 143.129 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "AO3400A" (at 299.72 146.05 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:SOT-23" (at 299.72 146.05 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 299.72 146.05 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "79f8af7b-4d4d-554b-b3fd-af443efb7773"))(pin "3"(uuid "dcac8228-618e-5bb5-9dee-2524c9e25080"))(pin "2"(uuid "348646c2-ba46-56f5-9d14-ee40ba0d89d3"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "Q9")(unit 1)))))
+(symbol(lib_id "Li:D_Schottky")(at 332.74 144.78 270)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "28802fbd-4a86-5874-a56d-44b856ec3270")(property "Reference" "D2" (at 336.55 143.129 270)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "SS14" (at 336.55 146.05 270)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:D_SMA" (at 336.55 146.05 270)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 336.55 146.05 270)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "0db09f5d-0c0b-55a0-b004-3311e05766c6"))(pin "2"(uuid "f2ce9158-aab1-5663-b84f-2342c3055394"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "D2")(unit 1)))))
+(symbol(lib_id "Li:R")(at 295.91 200.66 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "d3838776-70e9-5845-ac8d-56d0ca54e5f4")(property "Reference" "R9" (at 299.085 199.009 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "20m / 1 W" (at 299.085 201.93 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_2512_6332Metric" (at 299.085 201.93 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 299.085 201.93 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "ec7a975d-ed68-5302-8177-ce2eb783cdd0"))(pin "2"(uuid "54649e0c-cb8c-55e4-b538-2471a14954aa"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R9")(unit 1)))))
+(symbol(lib_id "Li:Pad")(at 254.0 85.09 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "093e5e9e-74ef-5477-93de-225e87eee930")(property "Reference" "TP4" (at 254.0 77.089 0)(effects(font(size 1.27 1.27))))(property "Value" "PH_N" (at 254.0 80.01 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Footprint" "Li:TestPoint_Pad_D1.5mm" (at 254.0 80.01 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 254.0 80.01 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "cf5e7714-e776-502c-962f-cc5292f92ebe"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "TP4")(unit 1)))))
+(hierarchical_label "PH_N"(shape output)(at 360.68 85.09 0)(effects(font(size 1.27 1.27))(justify left))(uuid "b66cab2d-ab82-55a9-b861-e1577a979be1"))
+(symbol(lib_id "Li:GND")(at 295.91 209.55 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "4f660ca9-12d8-5e1a-9aba-cd5249cf580c")(property "Reference" "#PWR042" (at 295.91 211.709 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 295.91 214.63 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 295.91 214.63 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 295.91 214.63 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "12ed04bf-0735-58bc-a35f-7a39f10b265e"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR042")(unit 1)))))
+(symbol(lib_id "Li:Pad")(at 350.52 175.26 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "65948777-51dd-5041-ae02-96cc0e674b8d")(property "Reference" "TP6" (at 350.52 167.259 0)(effects(font(size 1.27 1.27))))(property "Value" "KELVIN" (at 350.52 170.18 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Footprint" "Li:TestPoint_Pad_D1.5mm" (at 350.52 170.18 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 350.52 170.18 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "1582c590-c28e-5503-bba9-a499e7bbb911"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "TP6")(unit 1)))))
+(hierarchical_label "KELVIN"(shape output)(at 360.68 175.26 0)(effects(font(size 1.27 1.27))(justify left))(uuid "6e01724a-1257-572b-b206-2312c1c81144"))
+(symbol(lib_id "Li:TLV7011")(at 181.61 144.78 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "fd6ac2a4-a80f-5652-9945-f90ea3e1f265")(property "Reference" "U3" (at 184.15 130.429 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "TLV7011DBVR" (at 184.15 133.35 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:SOT-23-5" (at 184.15 133.35 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 184.15 133.35 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "3"(uuid "5f4bdb9b-34f1-5c8e-a1b7-efa74a680f02"))(pin "4"(uuid "a0400ae4-827e-56d2-be45-91e145d8998f"))(pin "1"(uuid "71f949d0-4919-53e0-8d75-a379798a55c0"))(pin "5"(uuid "de0d0448-0cb4-538f-82d7-38590ccec33c"))(pin "2"(uuid "87f6179f-557b-5868-acd5-8a4ce11374f3"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "U3")(unit 1)))))
+(symbol(lib_id "Li:VLOG")(at 179.07 118.11 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "63285be2-1bf4-5cc1-b25f-8d7e3f61f905")(property "Reference" "#PWR043" (at 179.07 110.109 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "VLOG" (at 179.07 113.03 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 179.07 113.03 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 179.07 113.03 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "6f054524-247e-5ddd-862d-bfe5eecf2429"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR043")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 179.07 171.45 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "8966cf9c-8e79-5f16-868e-4b84ada6933d")(property "Reference" "#PWR044" (at 179.07 173.609 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 179.07 176.53 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 179.07 176.53 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 179.07 176.53 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "3d4cae6a-0c08-5648-811e-645668887499"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR044")(unit 1)))))
+(symbol(lib_id "Li:C")(at 199.39 127.0 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "a7eb6304-60d2-5b7a-baac-2aba1db5c68b")(property "Reference" "C10" (at 202.565 125.349 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "100n" (at 202.565 128.27 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:C_0603_1608Metric" (at 202.565 128.27 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 202.565 128.27 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "fd31978f-5570-577f-b0a6-ce19c68bf2df"))(pin "2"(uuid "b10fdb61-51d3-5af3-982e-639a62dfab0a"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "C10")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 199.39 135.89 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "80bcf60c-a691-57a6-9349-ff61d5da2744")(property "Reference" "#PWR045" (at 199.39 138.049 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 199.39 140.97 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 199.39 140.97 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 199.39 140.97 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "702dc601-3078-504c-a55b-8ba115c84c3b"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR045")(unit 1)))))
+(symbol(lib_id "Li:R")(at 68.58 118.11 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "b0456718-fa5b-5501-82a3-d74198e20cd2")(property "Reference" "R11" (at 71.755 116.459 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "100k" (at 71.755 119.38 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 71.755 119.38 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 71.755 119.38 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "5cfd1464-3583-5775-b3bf-a8f7210e5f33"))(pin "2"(uuid "fb45f8c3-b3a8-5887-99a2-5372119b4198"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R11")(unit 1)))))
+(symbol(lib_id "Li:R")(at 68.58 176.53 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "85e154c4-e12b-5ee0-8b3d-912af8b2ebb9")(property "Reference" "R12" (at 71.755 174.879 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "100k" (at 71.755 177.8 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 71.755 177.8 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 71.755 177.8 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "fad53878-a2dd-5311-a34b-ad45be5454a6"))(pin "2"(uuid "fb789d5c-0fe2-55e6-a18e-11e56fcc23a3"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R12")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 68.58 185.42 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "c4dbeaac-7db0-5f83-80ec-cff0c94220ad")(property "Reference" "#PWR046" (at 68.58 187.579 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 68.58 190.5 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 68.58 190.5 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 68.58 190.5 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "3edf02cd-a271-5ad2-b228-95f20fcac7a6"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR046")(unit 1)))))
+(symbol(lib_id "Li:R")(at 96.52 123.19 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "20e172ec-567e-52d3-9ff4-6e225ae51d57")(property "Reference" "R16" (at 99.695 121.539 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "30k" (at 99.695 124.46 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 99.695 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 99.695 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "07edef12-226d-5ee1-99e8-d917ab50cb5a"))(pin "2"(uuid "838c9306-412e-5820-a714-6ede4d1812d0"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R16")(unit 1)))))
+(symbol(lib_id "Li:R")(at 120.65 123.19 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "e3f1cb28-50da-5abc-9ac4-86ac3ae41d87")(property "Reference" "R15" (at 123.825 121.539 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "82k" (at 123.825 124.46 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 123.825 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 123.825 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "0e44f693-05dc-55a4-ab04-6e7ce03831c8"))(pin "2"(uuid "22e98184-bd4e-584f-992c-12741d37043e"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R15")(unit 1)))))
+(symbol(lib_id "Li:R")(at 143.51 123.19 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "4b4e2814-a693-50df-a6ad-4c8da0789dec")(property "Reference" "R18" (at 146.685 121.539 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "1M" (at 146.685 124.46 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 146.685 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 146.685 124.46 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "1f5afe5c-09c7-55a0-9025-831bd6704a83"))(pin "2"(uuid "8dc87b57-af3f-5984-ab3c-5f7b8ed383ca"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R18")(unit 1)))))
+(symbol(lib_id "Li:VLOG")(at 143.51 99.06 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "fe4629e8-505d-587b-a010-e3e88dcb47ee")(property "Reference" "#PWR047" (at 143.51 91.059 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "VLOG" (at 143.51 93.98 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 143.51 93.98 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 143.51 93.98 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "dde6472d-4c0a-5bce-a364-5bb358c79b19"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR047")(unit 1)))))
+(symbol(lib_id "Li:R")(at 120.65 176.53 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "db7d1bae-6130-52f1-9bac-6df9fe4884af")(property "Reference" "R17" (at 123.825 174.879 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "30k9" (at 123.825 177.8 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 123.825 177.8 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 123.825 177.8 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "3e1c9dd7-4026-5bd9-a702-6582d7fe71e0"))(pin "2"(uuid "e9aa05d4-3dc0-54d2-bcf9-b8732420e232"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R17")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 120.65 185.42 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "76d2af99-2953-5e5d-9f34-0bb965154d7f")(property "Reference" "#PWR048" (at 120.65 187.579 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 120.65 190.5 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 120.65 190.5 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 120.65 190.5 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "40b0433f-087e-548d-9066-a8ce8cdbf2f1"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR048")(unit 1)))))
+(symbol(lib_id "Li:R")(at 237.49 144.78 90)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "81edbe2b-e3c9-5856-8fab-6975230f5ed5")(property "Reference" "R13" (at 237.49 138.684 90)(effects(font(size 1.27 1.27))))(property "Value" "4k7" (at 237.49 141.605 90)(effects(font(size 1.27 1.27))))(property "Footprint" "Li:R_0603_1608Metric" (at 237.49 141.605 90)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 237.49 141.605 90)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "af54ef60-1ed7-5180-a571-c700851dedbf"))(pin "2"(uuid "a10e5953-1e54-5c71-8407-3a8e8c906d79"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R13")(unit 1)))))
+(symbol(lib_id "Li:Pad")(at 219.71 144.78 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "0778afdf-1c41-55ce-b835-5018852ddc76")(property "Reference" "TP15" (at 219.71 136.779 0)(effects(font(size 1.27 1.27))))(property "Value" "POL_OK" (at 219.71 139.7 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Footprint" "Li:TestPoint_Pad_D1.5mm" (at 219.71 139.7 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 219.71 139.7 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "bee45f6a-7918-5492-95d0-fd413a2bbed3"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "TP15")(unit 1)))))
+(hierarchical_label "POL_OK"(shape output)(at 361.95 105.41 0)(effects(font(size 1.27 1.27))(justify left))(uuid "5915e2c3-3c66-54f6-b5e8-b33781790e22"))
+(symbol(lib_id "Li:R")(at 251.46 162.56 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "494653a4-cdd2-503d-8fca-68dd9f1df58a")(property "Reference" "R14" (at 254.635 160.909 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "100k" (at 254.635 163.83 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 254.635 163.83 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 254.635 163.83 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "bdd4305f-e7b4-5d26-8f5c-7a5992e73cc7"))(pin "2"(uuid "9c1a3810-4ef2-51c9-82ff-51a4a999081f"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R14")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 251.46 171.45 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "bedb3fb5-92c2-55b2-aca6-2b2ee8662264")(property "Reference" "#PWR049" (at 251.46 173.609 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 251.46 176.53 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 251.46 176.53 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 251.46 176.53 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "ed027bff-72d1-58dd-aa6d-9674f9bc6aa0"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR049")(unit 1)))))
+(symbol(lib_id "Li:Q_NMOS_GSD")(at 275.59 196.85 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "3ebe4ca8-5544-553c-bc24-558867bbc331")(property "Reference" "Q10" (at 281.94 195.199 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "AO3400A" (at 281.94 198.12 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:SOT-23" (at 281.94 198.12 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 281.94 198.12 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "5c520f05-39a7-569c-bd64-6957d825d3aa"))(pin "3"(uuid "b7a70217-27b2-543b-8560-1e997d6b346e"))(pin "2"(uuid "a5319f0c-47e4-5ad4-84aa-1e0c5580b3d6"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "Q10")(unit 1)))))
+(symbol(lib_id "Li:GND")(at 278.13 207.01 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "3bab5d84-fdb5-50f4-9158-72b94910bd75")(property "Reference" "#PWR050" (at 278.13 209.169 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 278.13 212.09 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 278.13 212.09 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 278.13 212.09 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "04b72d51-6d9f-5dc6-9236-deca00aaa6e8"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR050")(unit 1)))))
+(symbol(lib_id "Li:R")(at 238.76 212.09 0)(unit 1)(exclude_from_sim no)(in_bom yes)(on_board yes)(dnp no)(uuid "d4687bbf-b8c6-5cca-b3ae-3f833be4d5b9")(property "Reference" "R19" (at 241.935 210.439 0)(effects(font(size 1.27 1.27))(justify left)))(property "Value" "100k" (at 241.935 213.36 0)(effects(font(size 1.27 1.27))(justify left)))(property "Footprint" "Li:R_0603_1608Metric" (at 241.935 213.36 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(property "Datasheet" "" (at 241.935 213.36 0)(effects(font(size 1.27 1.27))(justify left)(hide yes)))(pin "1"(uuid "16a48fff-bf73-5001-b0d7-16db3be6f7b8"))(pin "2"(uuid "9a040202-ae46-56d6-a126-a1349f3426ff"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "R19")(unit 1)))))
+(hierarchical_label "INHIB"(shape input)(at 199.39 196.85 180)(effects(font(size 1.27 1.27))(justify right))(uuid "88f4c187-79d8-5641-a7a9-5b08daceadef"))
+(symbol(lib_id "Li:GND")(at 238.76 220.98 0)(unit 1)(exclude_from_sim no)(in_bom no)(on_board yes)(dnp no)(uuid "16b3252d-01fd-591b-ac32-caff0b2fcd91")(property "Reference" "#PWR051" (at 238.76 223.139 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Value" "GND" (at 238.76 226.06 0)(effects(font(size 1.27 1.27))))(property "Footprint" "" (at 238.76 226.06 0)(effects(font(size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 238.76 226.06 0)(effects(font(size 1.27 1.27))(hide yes)))(pin "1"(uuid "deae88f2-600e-5b6d-9934-d0b25a22c8d6"))(instances(project "li-charger-1S"(path "/61ecc7eb-3f6c-5504-b5a5-c4241293b4ed/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d"(reference "#PWR051")(unit 1)))))
+(text "POL_OK   /   BAT et PH_N sont comparés avant la fermeture de Q9."(exclude_from_sim no)(at 39.37 205.74 0)(effects(font(size 2 2))(justify left bottom))(uuid "1e91d0db-ae5e-5ea9-85d6-742e40af57cc"))
+(text "PH_N est le retour de la cellule. Toute liaison directe à GND contourne la coupure."(exclude_from_sim no)(at 39.37 215.9 0)(effects(font(size 1.65 1.65))(justify left bottom))(uuid "a765c552-f0ac-5eb5-ad04-6c82ee0e0573"))
+(text "Essais avec émulateur limité en courant. Contrôler D2 et la diode intrinsèque de Q9."(exclude_from_sim no)(at 39.37 226.06 0)(effects(font(size 1.65 1.65))(justify left bottom))(uuid "ccb001c7-f50d-58b6-9c15-64aa33025ca7"))
+(text "D3 et R10 restent sur BAT, côté chargeur."(exclude_from_sim no)(at 226.06 40.64 0)(effects(font(size 2 2))(justify left bottom))(uuid "a55827eb-e191-5e64-a964-a1d94f3aeddf"))
+(text "Repérer séparément PH_N, KELVIN et GND au placement."(exclude_from_sim no)(at 226.06 52.07 0)(effects(font(size 1.65 1.65))(justify left bottom))(uuid "a70b7d51-6570-5f9c-8b10-b9208f867778"))
+(wire(pts(xy 27.94 29.21)(xy 27.94 102.87))(stroke(width 0)(type default))(uuid "c7f49068-2a63-503e-88a0-5c3f22a8d8f1"))
+(wire(pts(xy 27.94 29.21)(xy 68.58 29.21))(stroke(width 0)(type default))(uuid "979f3980-e3f0-571e-9b62-2f2199d6d12c"))
+(wire(pts(xy 27.94 102.87)(xy 68.58 102.87))(stroke(width 0)(type default))(uuid "58dd0088-bc88-5bb6-9366-8e209c882f67"))
+(wire(pts(xy 39.37 36.83)(xy 68.58 36.83))(stroke(width 0)(type default))(uuid "ccd90ae7-37ce-5abf-8612-5933e7356eef"))
+(wire(pts(xy 64.77 52.07)(xy 81.28 52.07))(stroke(width 0)(type default))(uuid "7adba220-c9ad-5c50-8c62-0058fe533dd8"))
+(wire(pts(xy 64.77 62.23)(xy 87.63 62.23))(stroke(width 0)(type default))(uuid "039a872d-1ee9-5f6d-9d32-4e1ec3a05999"))
+(wire(pts(xy 68.58 29.21)(xy 68.58 36.83))(stroke(width 0)(type default))(uuid "8ad62f67-269e-5ff0-abb9-fb81fd0af1dc"))
+(wire(pts(xy 68.58 36.83)(xy 81.28 36.83))(stroke(width 0)(type default))(uuid "5dd00057-c7ac-5079-83e3-0ccdbcbd9daf"))
+(wire(pts(xy 68.58 102.87)(xy 68.58 114.3))(stroke(width 0)(type default))(uuid "ebe1c71f-5bbe-55ce-bcbb-f1ccea364696"))
+(wire(pts(xy 68.58 102.87)(xy 96.52 102.87))(stroke(width 0)(type default))(uuid "0de9fbaa-b41b-5101-bc2c-476f3cff5a0e"))
+(wire(pts(xy 68.58 121.92)(xy 68.58 138.43))(stroke(width 0)(type default))(uuid "537a936a-9d45-51b2-a584-4f160e6f3f93"))
+(wire(pts(xy 68.58 138.43)(xy 68.58 172.72))(stroke(width 0)(type default))(uuid "895f81e2-f163-5f3d-aeb1-447f1f0ceb8b"))
+(wire(pts(xy 68.58 138.43)(xy 166.37 138.43))(stroke(width 0)(type default))(uuid "b4fd1d3f-e4a6-5bf9-8f20-fd944c99a43c"))
+(wire(pts(xy 68.58 180.34)(xy 68.58 185.42))(stroke(width 0)(type default))(uuid "0327fb3a-e2d0-510d-b81b-5e715d815e39"))
+(wire(pts(xy 81.28 36.83)(xy 81.28 52.07))(stroke(width 0)(type default))(uuid "76f62700-310e-510d-a904-b4119519007d"))
+(wire(pts(xy 81.28 36.83)(xy 107.95 36.83))(stroke(width 0)(type default))(uuid "5b880de0-0d39-58fc-8f53-a2c6f1a02a1c"))
+(wire(pts(xy 87.63 62.23)(xy 87.63 85.09))(stroke(width 0)(type default))(uuid "512a8bd0-01a8-5e0e-905f-f6287bd5b5b5"))
+(wire(pts(xy 87.63 85.09)(xy 120.65 85.09))(stroke(width 0)(type default))(uuid "3cac7e2b-c0f4-5d63-a2a4-ca1e7c1004de"))
+(wire(pts(xy 96.52 102.87)(xy 96.52 119.38))(stroke(width 0)(type default))(uuid "e2123bda-907e-59dc-a364-74bbaae5ee45"))
+(wire(pts(xy 96.52 127.0)(xy 96.52 151.13))(stroke(width 0)(type default))(uuid "17ff4cef-01a9-55ad-8a89-95eab4e68948"))
+(wire(pts(xy 96.52 151.13)(xy 120.65 151.13))(stroke(width 0)(type default))(uuid "7a028616-a55e-5d1d-801d-fe467fa28eee"))
+(wire(pts(xy 107.95 36.83)(xy 107.95 57.15))(stroke(width 0)(type default))(uuid "2b52aec5-a10f-5747-a1fd-1de77571e935"))
+(wire(pts(xy 107.95 36.83)(xy 149.86 36.83))(stroke(width 0)(type default))(uuid "d8cfc2f2-b231-5dce-98f7-4215202eb918"))
+(wire(pts(xy 107.95 64.77)(xy 107.95 69.85))(stroke(width 0)(type default))(uuid "423707a7-24a7-5f4c-82ad-f29053db2920"))
+(wire(pts(xy 120.65 85.09)(xy 120.65 119.38))(stroke(width 0)(type default))(uuid "81cb97bd-e07e-5cb4-983c-f7c182219891"))
+(wire(pts(xy 120.65 85.09)(xy 254.0 85.09))(stroke(width 0)(type default))(uuid "43734095-26ba-5af0-96ec-f69d2afa905e"))
+(wire(pts(xy 120.65 127.0)(xy 120.65 151.13))(stroke(width 0)(type default))(uuid "f51e96a5-80e3-5e9b-8528-2da55a8a35d5"))
+(wire(pts(xy 120.65 151.13)(xy 120.65 172.72))(stroke(width 0)(type default))(uuid "9e07a96f-f2f5-5187-bea9-af64312cc812"))
+(wire(pts(xy 120.65 151.13)(xy 143.51 151.13))(stroke(width 0)(type default))(uuid "0ba96a2a-78b7-52b9-8150-2d7737e32eb9"))
+(wire(pts(xy 120.65 180.34)(xy 120.65 185.42))(stroke(width 0)(type default))(uuid "91717ed1-407a-55b0-bf6a-34787a3cc9c4"))
+(wire(pts(xy 143.51 99.06)(xy 143.51 105.41))(stroke(width 0)(type default))(uuid "e9a76e3f-d682-56e0-bd12-9ca56e456de9"))
+(wire(pts(xy 143.51 105.41)(xy 143.51 119.38))(stroke(width 0)(type default))(uuid "f2a0b370-83d4-5a37-9183-8a5f5c5fb2d3"))
+(wire(pts(xy 143.51 127.0)(xy 143.51 151.13))(stroke(width 0)(type default))(uuid "794379f9-312b-51b3-9125-e89d6d49616e"))
+(wire(pts(xy 143.51 151.13)(xy 166.37 151.13))(stroke(width 0)(type default))(uuid "69dadde2-dd8c-5f4e-a525-384eb16bcede"))
+(wire(pts(xy 149.86 36.83)(xy 149.86 57.15))(stroke(width 0)(type default))(uuid "538b2399-f140-584a-824f-2ede5559f1dc"))
+(wire(pts(xy 149.86 64.77)(xy 149.86 69.85))(stroke(width 0)(type default))(uuid "9fdc7483-54df-5525-b68b-851189559db1"))
+(wire(pts(xy 179.07 118.11)(xy 179.07 123.19))(stroke(width 0)(type default))(uuid "3fb09c89-f199-5988-b0bd-f60b9c1bf1b1"))
+(wire(pts(xy 179.07 123.19)(xy 179.07 130.81))(stroke(width 0)(type default))(uuid "1de18516-4a89-54d1-8ba8-ed76a818a88c"))
+(wire(pts(xy 179.07 123.19)(xy 199.39 123.19))(stroke(width 0)(type default))(uuid "f886c19f-c168-501c-8cf6-f628009ef101"))
+(wire(pts(xy 179.07 158.75)(xy 179.07 171.45))(stroke(width 0)(type default))(uuid "d40a6747-5909-5e8e-a04f-af66058c1904"))
+(wire(pts(xy 198.12 144.78)(xy 219.71 144.78))(stroke(width 0)(type default))(uuid "37aeb217-2cca-5dd7-9782-fbfc6d9ea7a4"))
+(wire(pts(xy 199.39 130.81)(xy 199.39 135.89))(stroke(width 0)(type default))(uuid "8ca0bbf7-683c-5572-955f-d9a153591789"))
+(wire(pts(xy 199.39 196.85)(xy 238.76 196.85))(stroke(width 0)(type default))(uuid "2d2a1355-31b2-59a4-9395-f26117a4df75"))
+(wire(pts(xy 219.71 105.41)(xy 219.71 144.78))(stroke(width 0)(type default))(uuid "4925a90b-27d7-57eb-bef2-2860026edf97"))
+(wire(pts(xy 219.71 105.41)(xy 361.95 105.41))(stroke(width 0)(type default))(uuid "e60b68b8-4c1c-56b1-a75b-e9efdc158906"))
+(wire(pts(xy 219.71 144.78)(xy 233.68 144.78))(stroke(width 0)(type default))(uuid "a808baa5-1d69-5344-863b-ae2e7f7cde97"))
+(wire(pts(xy 238.76 196.85)(xy 238.76 208.28))(stroke(width 0)(type default))(uuid "b6e4adf3-0eb7-59f8-b735-45d3118c77e6"))
+(wire(pts(xy 238.76 196.85)(xy 270.51 196.85))(stroke(width 0)(type default))(uuid "1d135ac2-bc2c-5d72-ae0c-dd20d11018a7"))
+(wire(pts(xy 238.76 215.9)(xy 238.76 220.98))(stroke(width 0)(type default))(uuid "f8c5f098-97ae-53d9-a364-db2d5d47aa8a"))
+(wire(pts(xy 241.3 144.78)(xy 251.46 144.78))(stroke(width 0)(type default))(uuid "fa744313-53d7-54b9-9113-1b256c8b9ddc"))
+(wire(pts(xy 251.46 144.78)(xy 251.46 158.75))(stroke(width 0)(type default))(uuid "b23b7c94-1d83-53be-8c03-db496989ddf8"))
+(wire(pts(xy 251.46 144.78)(xy 278.13 144.78))(stroke(width 0)(type default))(uuid "68132586-7055-53f7-851b-58d467d1fa66"))
+(wire(pts(xy 251.46 166.37)(xy 251.46 171.45))(stroke(width 0)(type default))(uuid "6bb8f7f0-0035-5209-81e2-fe3a2fb0e9af"))
+(wire(pts(xy 254.0 85.09)(xy 295.91 85.09))(stroke(width 0)(type default))(uuid "fa881816-af10-5a9d-ae6e-c6288e34d2e3"))
+(wire(pts(xy 278.13 144.78)(xy 278.13 191.77))(stroke(width 0)(type default))(uuid "aa6959d7-f0a2-5afd-a826-99a1f1b5d19f"))
+(wire(pts(xy 278.13 144.78)(xy 288.29 144.78))(stroke(width 0)(type default))(uuid "494f256c-c21a-58a3-bd22-d16bdb99557b"))
+(wire(pts(xy 278.13 201.93)(xy 278.13 207.01))(stroke(width 0)(type default))(uuid "278a7dc6-3522-505b-ac75-91ba36d6e08b"))
+(wire(pts(xy 295.91 85.09)(xy 295.91 139.7))(stroke(width 0)(type default))(uuid "314c1448-a79d-5a5b-877d-68afaf66d6c0"))
+(wire(pts(xy 295.91 85.09)(xy 332.74 85.09))(stroke(width 0)(type default))(uuid "8e1ae464-ca58-5e9a-8c57-4fc635c7a845"))
+(wire(pts(xy 295.91 149.86)(xy 295.91 175.26))(stroke(width 0)(type default))(uuid "0533b644-792a-5324-be46-85f340ca0c91"))
+(wire(pts(xy 295.91 175.26)(xy 295.91 196.85))(stroke(width 0)(type default))(uuid "6f2f3caf-2473-5b4f-bf18-3a898b69e592"))
+(wire(pts(xy 295.91 175.26)(xy 332.74 175.26))(stroke(width 0)(type default))(uuid "07d76be4-8dbc-559d-8d41-016b586001c4"))
+(wire(pts(xy 295.91 204.47)(xy 295.91 209.55))(stroke(width 0)(type default))(uuid "8b6d456d-ce70-5eb3-83af-ca5a79d7db2c"))
+(wire(pts(xy 332.74 85.09)(xy 332.74 140.97))(stroke(width 0)(type default))(uuid "e79e1a36-abe0-598d-bd47-4d02cfc05374"))
+(wire(pts(xy 332.74 85.09)(xy 360.68 85.09))(stroke(width 0)(type default))(uuid "2244c7cb-cc4c-5f5e-bced-f424880375f2"))
+(wire(pts(xy 332.74 148.59)(xy 332.74 175.26))(stroke(width 0)(type default))(uuid "7917548c-3f16-53bd-a7e2-6181748b0f2d"))
+(wire(pts(xy 332.74 175.26)(xy 350.52 175.26))(stroke(width 0)(type default))(uuid "5efb736e-7151-5632-b0ff-ba728f362e21"))
+(wire(pts(xy 350.52 175.26)(xy 360.68 175.26))(stroke(width 0)(type default))(uuid "ab7892cd-057b-5cff-952c-25681cd1a1fd"))
+(junction(at 254.0 85.09)(diameter 0)(color 0 0 0 0)(uuid "59c38200-4d15-5f7a-a907-02fc130eb669"))
+(junction(at 350.52 175.26)(diameter 0)(color 0 0 0 0)(uuid "7fca229f-08b9-58d3-9eb1-db939956b721"))
+(junction(at 219.71 144.78)(diameter 0)(color 0 0 0 0)(uuid "a1bf5c8c-eaca-59ef-b50e-490acc32991f"))
+(junction(at 68.58 102.87)(diameter 0)(color 0 0 0 0)(uuid "102a0ce2-9a96-5b22-beca-27bdd74f7973"))
+(junction(at 68.58 36.83)(diameter 0)(color 0 0 0 0)(uuid "a32b2aa6-26b9-520f-9145-5b3daeb679e6"))
+(junction(at 81.28 36.83)(diameter 0)(color 0 0 0 0)(uuid "e34ec9d6-718f-5201-90d1-e055f3b1bbc5"))
+(junction(at 68.58 138.43)(diameter 0)(color 0 0 0 0)(uuid "6b2e3388-6056-5c64-be04-7544e0233454"))
+(junction(at 107.95 36.83)(diameter 0)(color 0 0 0 0)(uuid "85517797-b584-5bdd-a6a8-9ab55d1a6f79"))
+(junction(at 120.65 85.09)(diameter 0)(color 0 0 0 0)(uuid "5bc18313-205b-57b0-9c8e-d786f4b59f8f"))
+(junction(at 120.65 151.13)(diameter 0)(color 0 0 0 0)(uuid "8c31115c-654b-5ebd-b64d-d4965d811f04"))
+(junction(at 143.51 151.13)(diameter 0)(color 0 0 0 0)(uuid "e2be1ea5-e192-5b62-8292-ef44caaf59a4"))
+(junction(at 179.07 123.19)(diameter 0)(color 0 0 0 0)(uuid "bd97f16d-96ed-568d-928c-5fe20d85afa4"))
+(junction(at 238.76 196.85)(diameter 0)(color 0 0 0 0)(uuid "8225924b-6d53-5b51-8201-b6f1c456daba"))
+(junction(at 251.46 144.78)(diameter 0)(color 0 0 0 0)(uuid "b96d082f-2e4a-53dc-98ad-9387cea86b6f"))
+(junction(at 278.13 144.78)(diameter 0)(color 0 0 0 0)(uuid "4b655362-8da9-515a-8b88-2069d43ff3a4"))
+(junction(at 295.91 85.09)(diameter 0)(color 0 0 0 0)(uuid "b79b419b-c8c9-5f51-b3b4-45978e2f2f68"))
+(junction(at 332.74 85.09)(diameter 0)(color 0 0 0 0)(uuid "a3162c6f-b244-5386-a512-423ac4ae1b16"))
+(junction(at 295.91 175.26)(diameter 0)(color 0 0 0 0)(uuid "2b8f781c-fbd2-55d0-9cc1-d5dd2b5628a2"))
+(junction(at 332.74 175.26)(diameter 0)(color 0 0 0 0)(uuid "ec308163-30a9-521f-a62a-d991e8e063c2")))
