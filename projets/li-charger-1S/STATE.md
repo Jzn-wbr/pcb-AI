@@ -4,7 +4,7 @@
 
 [Rapport](reports/A.md) · [BOM](BOM.csv) · [Décisions](ADR.md)
 
-Revue A du 18 décembre 2026, 138 pièces. La lecture CC par ADC remplace la proposition 6884e85. Attendre l’accord explicite avant B. Propositions ADR-019 et 021. Offres AliExpress non garanties. En B, contrôler la séquence de grille, les fuites en inversion, les contacts NTC, le démarrage à 100 mA, le repli USB sous 60 ms et le remappage GPIO. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
+Revue A du 18 décembre 2026, 136 pièces. Le LDO AP2112K remplace le convertisseur de la révision c10a41d. Attendre l’accord explicite avant B. Propositions ADR-019, 021 et 022. Offres AliExpress non garanties. En B, contrôler le démarrage sur batterie faible, le seuil de reset, la séquence de grille, les fuites en inversion, les contacts NTC, le démarrage à 100 mA, le repli USB sous 60 ms et le remappage GPIO. Essais sur émulateur avant toute batterie. Aucune simulation relancée.
 
 Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test historique précède cette modification.
 
@@ -19,3 +19,4 @@ Batteries 1S protégées obligatoires selon SPEC.md §6. Le circuit de test hist
 - Choix demandé du comparateur et du NMOS sur le retour. Aucun accord de fin de phase.
 
 - 18 décembre 2026, détection CC par ADC et démarrage limité demandés. Nouvelle revue A requise.
+- 18 décembre 2026, passage au LDO demandé. Seuil de reset proposé à 2,79 V sur VLOG. Nouvelle revue A requise.

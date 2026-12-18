@@ -69,3 +69,6 @@ Réserver l’entrée principale aux sources annonçant 1,5 A ou 3 A. La limitat
 
 ## ADR-021 — Lecture USB-C par le CH32 (A, principe accepté, remplace ADR-020 et la partie USB d’ADR-016)
 Deux Rd et deux entrées ADC remplacent le STUSB4500L, son LDO et le décodeur NOR. EN1 à la masse et EN2 rappelé bas limitent le BQ à 100 mA au démarrage. Deux voies du TMUX isolent les ADC hors tension et deux NMOS reprennent leurs fonctions ISET. Le repli sur baisse d’annonce dépend désormais du firmware et du watchdog interne.
+
+## ADR-022 — LDO commun (A, principe accepté, remplace ADR-013)
+Le passage au LDO demandé permet d’utiliser l’AP2112K-3.3TRG1 du stock et de supprimer l’inductance. Conserver les limiteurs de sortie et proposer le TPS3808G30 à 2,79 V pour laisser fonctionner la logique pendant la baisse de 3V3. Le démarrage sur batterie faible dépend de la commande autonome du NMOS avant la libération du reset.

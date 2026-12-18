@@ -69,7 +69,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 
 - Sortie SYS OUT + GND : sortie Power Path du BQ24074, accessible sur un connecteur, non régulée à 3,3 V. Indiquer sur la sérigraphie sa tension variable ; documenter la plage réelle.
 - Sortie 3V3 + GND : régulée à 3,3 V à partir de SYS OUT, fonctionnelle depuis l'USB ou la batterie dans sa plage d'utilisation normale.
-- LDO accepté. En dessous de la marge de régulation, une baisse de 3V3 est admissible. Documenter tension minimale, courant continu et pointes admissibles selon la source et la dissipation.
+- Utiliser un LDO pour la logique et la sortie 3V3. Sans USB, en dessous de la marge de régulation, une baisse de 3V3 est admissible. En batterie faible, le superviseur peut maintenir la carte en reset avant la coupure du pack. Documenter tension minimale, courant continu et pointes admissibles selon la source et la dissipation.
 - Sortie VBUS 5V + GND alimentée uniquement par l’USB. Sur batterie seule, maintenir SYS OUT et 3V3 dans leurs plages spécifiées, même en CHARGE OFF. Ne pas réinjecter de courant vers VBUS. Aucun convertisseur élévateur 5 V prévu.
 - Les sorties et le chargeur doivent pouvoir fonctionner ensemble dans les limites de courant et de dissipation du système. Vérifier stabilité, comportement au branchement/débranchement de l'USB, et protection de la batterie en décharge.
 - Pas de sortie de décharge de test ou de fonctions réseau pour cette révision.
@@ -96,7 +96,7 @@ Trois interrupteurs à glissière CMS à deux positions stables. Repérer les fo
 - La consigne maximale nominale vise 1,5 A. Utiliser les limitations du BQ24074 pour respecter ses limites électriques. Plafonner matériellement le courant de charge à 1,5 A, tolérances comprises. Conserver les 15 graduations jusqu’à 1,5 A pour I-REAL.
 - Dimensionner les résistances de programmation, la terminaison, le temporisateur, les alimentations analogiques, les protections, les pistes et les vias selon les datasheets et calculs.
 - Limiter le courant des LED et vérifier le budget de courant dans le pire cas (toutes les LED actives).
-- Sur batterie seule, maintenir en continu le MCU, la mesure de tension, la sélection I-SET / I-REAL, les bargraphes et les voyants d’état, sans bouton de réveil ni extinction temporisée. Respecter la coupure de décharge profonde intégrée à la batterie, sans chemin parasite qui la contourne. En A, chiffrer la consommation propre et l’autonomie selon la luminosité et la charge externe. Vérifier les transitions USB dans les deux sens avec les sorties chargées.
+- Sur batterie seule, tant que la tension logique reste dans sa plage de fonctionnement, maintenir en continu le MCU, la mesure de tension, la sélection I-SET / I-REAL, les bargraphes et les voyants d’état, sans bouton de réveil ni extinction temporisée. Respecter la coupure de décharge profonde intégrée à la batterie, sans chemin parasite qui la contourne. En A, chiffrer la consommation propre et l’autonomie selon la luminosité et la charge externe. Vérifier les transitions USB dans les deux sens avec les sorties chargées.
 
 ### Dissipation thermique
 
