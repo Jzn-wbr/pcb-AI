@@ -103,16 +103,16 @@ Réserver PB2/BOOT1 à la masse et déplacer le rappel 10 kΩ du réseau CAY16 v
 ## ADR-032 — Rappels indépendants du CH32 (A, choix accepté, remplace ADR-031)
 Ajouter une résistance 0603 de 10 kΩ à ±1 % entre BOOT0 et GND pour le démarrage autonome. Conserver le rappel 10 kΩ du CAY16 sur PB2/BOOT1 afin de laisser PB2 disponible après démarrage.
 
-## ADR-033 — Schéma sur architecture A et découplage (B, proposé)
+## ADR-033 — Schéma sur architecture A et découplage (B, accepté)
 Après discussion de la pointe SYS, l’utilisateur demande le schéma sur la base existante. La tenue en défaut reste ouverte sans nouveau limiteur. Trois 10 µF par rail BAT et OUT et quatre 2,2 µF 0805 remplacent les paires de 10 µF et les quatre 1 µF pour garder une marge sous polarisation, à vérifier sur lot.
 
-## ADR-034 — Embases et commandes (B2, proposé, précise ADR-029)
-Le [plan fourni](images/MSS22D18.avif) fixe le motif des trois MSS22D18 CMS, communs centraux et pas de 2,5 mm. Remplacer J1 USB4105 par USB4135-GF-A à six contacts pour la seule alimentation, avec quatre ancrages CMS et sans pions aux dégagements critiques. Vérifier la résistance mécanique du montage et la course des interrupteurs sur lot.
+## ADR-034 — Embase et commandes (B2, MSS22D18 accepté, J1 en attente, précise ADR-029)
+Le [plan fourni](images/MSS22D18.avif) fixe le motif des trois MSS22D18 CMS, communs centraux et pas de 2,5 mm. La proposition de remplacer J1 USB4105 par USB4135-GF-A à six contacts pour la seule alimentation, avec quatre ancrages CMS et sans pions aux dégagements critiques, reste en attente d’accord. Vérifier la résistance mécanique du montage et la course des interrupteurs sur lot.
 
-## ADR-035 — Réarmement par TIM1 (B2, proposé, précise ADR-025 et 032)
+## ADR-035 — Réarmement par TIM1 (B2, accepté, précise ADR-025 et 032)
 Conserver le pilotage par le CH32 et câbler PGOOD_N également sur PB12, entrée de coupure asynchrone de TIM1. PA8 commande ARM_REQ via CH1 sans réarmement automatique, PB2 reprend ISET2 après lecture de BOOT1. Appliquer les conditions de réarmement du [rapport B](reports/B.md) dans le firmware.
 
-## ADR-036 — PA4 à haute impédance (B2, proposé, précise ADR-030)
+## ADR-036 — PA4 à haute impédance (B2, accepté, précise ADR-030)
 Conserver OPA2 et remplacer ses deux couples de résistances par 120 kΩ et 40,2 kΩ avec 4,7 kΩ de PA4 à GND. Le diviseur limite la tension en inversion même si la sortie de l’amplificateur flotte. Le gain nominal devient 0,335 et la sensibilité aux courants de fuite augmente.
 
 ## ADR-037 — Maintien de SYS jusqu’aux essais (B, accepté le 18 décembre 2026)

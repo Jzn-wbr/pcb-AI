@@ -2,6 +2,8 @@
 
 ## Schéma et composants
 
+**Accord préalable sur la BOM.** Ne jamais modifier `BOM.csv` sans l’accord explicite de l’utilisateur. Avant toute modification, présenter les changements proposés (ajouts, retraits, substitutions, valeurs, quantités ou autres champs), leur motif et leurs conséquences. Attendre l’accord avant de les appliquer à la BOM et au schéma. Une demande de poursuivre la phase B ne vaut pas accord sur ces changements.
+
 Finaliser les passifs et la BOM. Vérifier broches, symboles, empreintes, pads exposés et découplages. Générer .kicad_sch et .kicad_pro éditables avec blocs lisibles, nets clairs, courants et justifications des valeurs critiques près des composants.
 
 ## Vérifier la simplicité du schéma

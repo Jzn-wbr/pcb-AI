@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 18 décembre 2026
 
-**Phase B · WAITING_APPROVAL.** Révision B2 du 18 décembre 2026, basée sur `1ee6b54` et [SPEC](SPEC.md) `da2bb06`. Phase A validée sur `9cac176`. Revue du schéma de prototype uniquement, aucun essai physique effectué.
+**Phase B · WAITING_APPROVAL.** Révision B2 `7ade5ee` du 18 décembre 2026, accord partiel hors J1, basée sur `1ee6b54` et [SPEC](SPEC.md) `da2bb06`. Phase A validée sur `9cac176`. Revue du schéma de prototype uniquement, aucun essai physique effectué.
 
 **Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv), [brochage](reports/MCU.csv), [plan MSS22D18](images/MSS22D18.avif). 49 références, 131 pièces montées et une sonde. Lire le [rapport A](reports/A.md) avec les mises à jour B2 de [ADR-033 à 037](ADR.md).
 
-**Prochaine action.** Présenter B2 et attendre l’accord. Retrouver le commit présenté par `git log -1 -- projets/li-charger-1S/li-charger-1S.kicad_sch` depuis la racine. Vérifier les écarts avant d’enregistrer l’accord. Après validation, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages CMS J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
+**Prochaine action.** Attendre la décision sur J1. Le schéma et la BOM de B2 contiennent encore le USB4135-GF-A proposé, le choix validé en A reste USB4105-GF-A. Aucun changement de BOM sans accord explicite. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages CMS J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
 
 ## Accords des 17 et 18 décembre 2026
 
@@ -32,5 +32,7 @@
 
 - 18 décembre 2026, pause pour revoir le calcul SYS puis demande explicite de réaliser le schéma B. Aucun changement d’architecture ni acceptation des risques.
 - 18 décembre 2026, plan coté du MSS22D18 fourni. Maintien explicite du montage SYS 350 mA jusqu’aux essais, sans garantie de tenue en défaut.
+
+- 18 décembre 2026, modifications B2 de `7ade5ee` acceptées sauf le changement de connecteur USB-C J1. La phase B reste en attente.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
