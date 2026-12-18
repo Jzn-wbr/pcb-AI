@@ -16,6 +16,8 @@
 
 ## Charge et commandes (§2, §4 et §6)
 
+**Découplage BQ24074.** Placer deux 10 µF 0603 en parallèle de BAT à VSS et deux de OUT à VSS, près des broches ([TI, §7 et fig. 10-12](../sources/bq24074.pdf)). La [courbe TDK C1608X5R1A106K080AC](https://media.distrelec.com/Web/Downloads/_t/ds/C1608X5R1A106K080AC_eng_tds.pdf) donne environ 5,6 µF par paire à 4,5 V. Valeur typique. Confirmer en B les 4,7 à 47 µF effectifs par rail avec tolérance, température et polarisation. Pour cinq cartes, 20 pièces. Vérifier la référence du kit avant emploi.
+
 **CE actif bas.** Rappel de 10 kΩ à OUT. De CE vers GND, deux AO3400A en série (drains côté CE, grilles POL_OK et ARM_REQ), puis le contact ON du premier pôle CHARGE. OFF ouvre physiquement ce trajet. PC15 lit le contact côté source avec rappel à VLOG, niveau bas en ON. N’activer PA8 ARM_REQ que si USB, polarité, température, présence et réarmement sont validés. Le second pôle bloque le retour en OFF sous USB.
 
 **Consigne en RAM.** Initialiser au code 0 (100 mA) au démarrage, sur perte USB et sur le front ON → OFF uniquement. Écrire en OFF et I-SET après retrait du doigt. Geler en ON. Sur perte USB, défaut ou absence détectée, retirer ARM_REQ avant toute écriture. Exiger OFF observé sous USB valide puis ON. Un redémarrage IWDG réinitialise le code. Contrôler le retour USB rapide pendant un blocage du MCU, le verrouillage dépend désormais du logiciel.
@@ -92,4 +94,4 @@ PGOOD et annonce valide commandent PWR fixe. Sur batterie seule, PWR clignote. F
 
 ## Achats et revue
 
-**48 références, 124 pièces dont 34 LED, 8,28 à 39,20 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.
+**48 références, 126 pièces dont 34 LED, 8,36 à 39,70 CHF par carte.** Estimation partielle des fourchettes de la BOM au 18 décembre 2026, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Résistances individuelles à ±1 %, réseaux de rappel à ±5 %.
