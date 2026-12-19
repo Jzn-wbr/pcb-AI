@@ -22,6 +22,7 @@ Montrer l’architecture complète. Favoriser sources à gauche, conversions et 
 
 ### B3 — Dessin des circuits
 
+- **Compacité fonctionnelle.** Dessiner chaque circuit de manière compacte avant de dimensionner son cadre et de choisir le format de la feuille. Rapprocher les composants d’une même fonction et minimiser la longueur des fils, tout en respectant les dégagements, les alignements et la lisibilité. Réserver les espaces importants à la séparation des fonctions distinctes. Ne jamais étirer un circuit pour remplir une feuille ou un cadre. Adapter le contenant au circuit.
 - Symboles normalisés, blocs titrés, entrées à gauche, sorties à droite, alimentations positives en haut et masses en bas lorsque possible. Aligner broches, composants, références et valeurs. Répéter la même disposition pour des circuits semblables.
 - Grille de connexion par défaut de 1,27 mm. Fils horizontaux ou verticaux. Préférer les jonctions en T. Distinguer sans ambiguïté connexion et croisement. Éviter boucles graphiques, croisements inutiles et traversées de blocs étrangers.
 - Câbler directement les fonctions locales. Réserver les labels aux interfaces, réseaux distribués et liaisons dont le dessin nuirait réellement à la lecture. Proscrire les collections de composants isolés reliés seulement par labels.
@@ -88,6 +89,7 @@ Grouper programmation et débogage. Donner ordre physique, directions, tension d
 2. Contrôler intersections textes, fils, symboles et cadres, extrémités, jonctions, croisements, orientations et régularité des circuits répétés.
 3. Lire références, valeurs, polarités et numéros. Confronter annotations et câblage.
 4. Automatiser les contrôles géométriques possibles et conserver l’inspection visuelle. Corriger, réexporter et réinspecter. Documenter contrôles, limites et inspections impossibles qui restent ouvertes avant validation.
+5. Vérifier chaque bloc en recherchant les espacements excessifs et les fils inutilement longs. Si sa largeur ou sa hauteur peut être sensiblement réduite sans dégrader la lisibilité ni les dégagements, le compacter. Réévaluer ensuite les dimensions des cadres et le format de la feuille.
 
 ### B12 — Revue finale indépendante
 

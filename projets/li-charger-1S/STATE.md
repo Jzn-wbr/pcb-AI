@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase B · BLOCKED.** B5 du 19 décembre 2026 sur B4 `40c7195`. Neuf feuilles A2, interfaces renommées, contraintes de placement et tables de fonctionnement. Connectivité, empreintes et BOM conservées. A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Aucun essai physique. Aucune validation de fin de B.
+**Phase B · BLOCKED.** B6 du 19 décembre 2026 sur B5 `2d71026`. Neuf feuilles compactées au format A3, avec contraintes de placement et tables de fonctionnement. Connectivité, empreintes et BOM conservées. A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Aucun essai physique. Aucune validation de fin de B.
 
 **Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv), [brochage](reports/MCU.csv), [plan MSS22D18](images/MSS22D18.avif). 49 références, 131 pièces montées et une sonde. Lire le [rapport A](reports/A.md) avec les mises à jour B3 de [ADR-033 à 038](ADR.md).
 
-**Prochaine action.** Résoudre l’exposition de PA6 et PB0 aux CC avant VLOG et vérifier PA7 au démarrage. Contrôler aussi PC15 en entrée et le maintien de CE en OFF. Voir la matrice B5 et les calculs du [rapport B](reports/B.md). Obtenir l’accord explicite sur les changements de BOM avant toute modification, refaire les contrôles puis présenter B pour validation. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
+**Prochaine action.** Résoudre l’exposition de PA6 et PB0 aux CC avant VLOG et vérifier PA7 au démarrage. Contrôler aussi PC15 en entrée et le maintien de CE en OFF. Voir la matrice B6 et les calculs du [rapport B](reports/B.md). Obtenir l’accord explicite sur les changements de BOM avant toute modification, refaire les contrôles puis présenter B pour validation. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -40,5 +40,7 @@
 - 19 décembre 2026, règles permanentes de schéma hiérarchique, vérification, dimensionnement et sécurité demandées et appliquées à la revue B4. Aucun changement électrique autorisé.
 
 - 19 décembre 2026, application de la revue experte de B4 au schéma et aux douze sections de la fiche B. Les blocages électriques restent ouverts.
+
+- 19 décembre 2026, compacité fonctionnelle demandée en B3 et revue des espacements en B11. Application graphique à B6 sans nouvelle décision électrique.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
