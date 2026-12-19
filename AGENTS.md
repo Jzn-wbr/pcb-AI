@@ -46,6 +46,16 @@ Par défaut, aucune simulation, y compris en recherche de composants. Utiliser e
 
 Avant une exception, préciser en une phrase le risque, la décision et le critère d’arrêt. Isoler le plus petit circuit utile. Arrêter dès que la décision est possible ou que les limites du modèle empêchent de conclure. Aucun balayage systématique, rejeu automatique ou simulation de variantes par précaution. Résumer résultat et limites dans le rapport. Maintenir ERC, DRC, inspections et essais matériels prévus. Ne jamais présenter une simulation comme une validation physique.
 
+### Revue critique de conception
+
+Avant chaque validation, examiner le résultat comme un ingénieur indépendant. Chercher les causes physiques de panne, de dégradation des performances et de difficulté de fabrication qui échappent aux ERC, DRC et contrôles géométriques.
+
+Pour chaque risque important, évaluer les conséquences sur SPEC.md, chercher une réduction possible dans la phase active et corriger les défauts qui en relèvent avant la revue. Consigner les risques résiduels et les vérifications ultérieures. La mention d’une exigence dans un rapport ou sa transmission à la phase suivante ne démontre pas sa satisfaction. Privilégier les contrôles quantitatifs pertinents. Justifier tout seuil par la physique, une exigence du projet ou une recommandation du fabricant.
+
+### Points de mesure au multimètre
+
+Par défaut, utiliser pour les pointes de multimètre une pastille circulaire traversante métallisée de diamètre 0,9 mm, percée à 0,3 mm, inspirée de l’empreinte Altium TPICTTH09N. Ouvrir le masque sur les deux faces, sans pâte ni cercle sérigraphié supplémentaire. Le trou sert à centrer la pointe et à réduire le risque de glissement. Vérifier la compatibilité du perçage avec la finition et les pointes réelles. Identifier chaque point par le nom court du signal, le placer au plus près du réseau, si possible sur le trajet de la piste pour éviter les dérivations. Exclure ces empreintes de la BOM et du fichier de placement machine. Traiter les contacts pogo selon leur interface propre.
+
 ## Validation et historique
 
 - Codex tient STATE.md à jour avant arrêt ou changement de session. Garder phase, statut, date, commit de référence, liens, blocage et prochaine action. Conserver un journal bref des accords. Utiliser une session neuve par phase et sauvegarder avant compaction.

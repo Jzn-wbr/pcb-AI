@@ -4,6 +4,73 @@
 
 Créer le PCB natif, son contour et son stackup. Respecter le schéma. Prioriser découplage, puissance, RF et connecteurs. Vérifier fixations, hauteurs, accès pogo, brasage, thermique et dégagement antenne toutes couches.
 
+## Méthode de placement
+
+Le placement prépare le fonctionnement électrique, la thermique, la mécanique et le routage. Sous réserve de SPEC.md, privilégier dans l’ordre suivant les critères de conception.
+
+1. Sécurité et contraintes mécaniques impératives.
+2. Fonctionnement électrique et intégrité des signaux.
+3. Dissipation thermique et chemins de puissance.
+4. Routabilité et continuité des retours de courant.
+5. Fabricabilité, assemblage, test et maintenance.
+6. Compacité, ergonomie et esthétique.
+
+Conserver les alignements et regroupements visuels compatibles avec les performances électriques.
+
+## Analyse préalable
+
+- Lire les contraintes de B, y compris les champs d’implantation. Identifier les interfaces imposées, les composants dissipatifs et les boucles critiques.
+- Classer les réseaux selon la sensibilité, le courant, la fréquence, la vitesse de commutation et les besoins de retour. Étudier les recommandations de placement des fabricants et les cartes d’évaluation pertinentes.
+- Estimer les surfaces de cuivre, passages de pistes, vias et espaces libres nécessaires. Définir une organisation compatible avec l’empilage. En cas de conflit important, comparer quelques organisations générales avant de détailler le placement.
+
+## Ordre de placement
+
+1. Contour, fixations, connecteurs et interfaces imposées.
+2. Zones interdites, isolation et dégagements mécaniques.
+3. Puissance et composants dissipatifs.
+4. Analogique sensible, références et capteurs.
+5. Numérique, horloges et communications.
+6. Découplages et composants associés à chaque circuit.
+7. Composants secondaires, points de test et sérigraphie.
+
+Adapter cet ordre aux dépendances. Placer ensemble les composants critiques d’un bloc avant de poursuivre.
+
+## Placement électrique
+
+Partir des broches et des chemins de courant réels de chaque bloc. Orienter chaque composant pour raccourcir ses liaisons, limiter les croisements et dégager les départs. Rapprocher les composants associés des broches concernées. Minimiser la surface des boucles, préserver les retours et éviter les détours. Réserver les largeurs de cuivre et les changements de couche avant d’occuper les espaces libres. Éviter les regroupements par type qui éloignent les composants de leur fonction. Justifier les écarts importants au placement du fabricant.
+
+## Découplage
+
+Pour chaque paire alimentation et masse, repérer les broches, orienter les pastilles réelles du condensateur et minimiser la boucle complète de la broche alimentée au retour du circuit par les deux plages. Prévoir les vias, vérifier les obstacles, donner la priorité au condensateur haute fréquence selon le fabricant. Mesurer entre pastilles critiques et inspecter visuellement la boucle envisageable. Les centres des composants seuls ne suffisent pas.
+
+## Puissance et thermique
+
+- Reprendre courants continus, transitoires et pertes critiques de A et B. Réduire les boucles de puissance et de commutation. Écarter les composants sensibles des sources chaudes.
+- Réserver les surfaces sur chaque couche et vérifier les dégagements réels des vias thermiques et de puissance. Contrôler les pads exposés et le procédé de brasage. Éviter les étranglements et protéger la dissipation des pistes, découpes et décorations incompatibles.
+- Documenter les surfaces disponibles et leurs limites. Distinguer la faisabilité géométrique de la validation thermique.
+
+## Analogique, mesure et intégrité des signaux
+
+Regrouper capteurs, amplificateurs, références, filtres et composants selon leur chaîne fonctionnelle. Réduire les liaisons à haute impédance ou faible amplitude. Prévoir les départs Kelvin sur les pastilles, indépendants de la puissance. Conserver un cheminement cohérent des paires différentielles. Écarter horloges, PWM, convertisseurs, commandes de grille et autres perturbateurs. Placer les filtres près de la broche protégée selon le fabricant. Assurer un retour continu sans fractionnement arbitraire des masses. Vérifier toutes les couches, y compris sous les zones sensibles, et identifier les conflits avant validation.
+
+## Points de test et programmation
+
+Appliquer les règles communes des points de mesure. Privilégier le chemin naturel, surtout pour les mesures analogiques, références, réglages, horloges et communications rapides. Regrouper uniquement si le banc ou la mécanique le justifie. Prévoir les accès de masse adaptés. Contrôler le dégagement des sondes, pogo et connecteurs de programmation après montage. Identifier clairement signaux et polarités.
+
+## Routabilité avant validation
+
+- Examiner le chevelu global puis les réseaux critiques séparément. Réduire croisements et détours par rotation ou déplacement. Vérifier les sorties des boîtiers denses. Estimer les passages avec les largeurs, espacements et vias applicables.
+- Réserver les passages de puissance et de mesure. Vérifier la continuité envisageable des plans de référence et les risques de fragmentation.
+- En cas d’incertitude sur une liaison critique, essayer un routage local sur copie temporaire. Ne pas commencer le routage complet de D. Reprendre le placement si un déplacement ou une rotation résout une difficulté majeure.
+
+## Fabricabilité, assemblage et maintenance
+
+Contrôler courtyards, corps réels, hauteurs, tolérances, accès de pose, brasage, inspection et reprise. Vérifier le procédé d’assemblage. Contrôler les connecteurs accouplés, câbles, débattements et sens d’insertion, ainsi que têtes de vis, rondelles, entretoises et accès des outils. Harmoniser les orientations polarisées lorsque compatible avec les contraintes électriques. Préserver les repères de polarité et de broche 1. Sérigraphier les références lorsque possible et fournir un plan d’assemblage complet.
+
+## Ergonomie et esthétique
+
+Regrouper commandes et indicateurs par fonction. Vérifier leur visibilité et leur accès en utilisation, les alignements, espacements et orientations. Contrôler les textes à taille réelle et après montage. Optimiser la surface en préservant les contraintes électriques, thermiques et d’assemblage.
+
 ## Profil DRC JLCPCB obligatoire
 
 - Vérifier les [capacités officielles](https://jlcpcb.com/capabilities/pcb-capabilities) du procédé choisi, couches, cuivre, épaisseur, finition, perçages, masque et surcoûts. Préférer un profil officiel importable, sinon comparer [kicad-druid](https://github.com/Cimos/kicad-druid) aux capacités officielles. Ce profil communautaire est non officiel et incomplet.
@@ -18,3 +85,9 @@ Rechercher et vérifier les modèles STEP selon l’ordre commun. Importer dans 
 ## Livrables
 
 Livrer le PCB placé avec le profil vérifié, les vues dessus, dessous et 3D et `reports/C.md`. Indiquer les connexions restantes et les modèles absents ou approximatifs.
+
+Ajouter une vue avec références, le chevelu général, une vue des réseaux critiques, les réservations thermiques et un plan d’assemblage PDF complet. Regrouper ces vues dans un même PDF si utile. Inclure dans le rapport un tableau des contraintes critiques précisant critère, contrôle, résultat et marge quantifiable.
+
+## Critères de fin de phase
+
+Avant revue, contrôler la parité schéma-PCB, les exigences de B, le profil DRC et les violations géométriques. Inspecter les deux faces, la 3D et le chevelu. Vérifier boucles, découplages, retours, surfaces et vias thermiques, distances sensibles et dérivations de test, routabilité sur les couches prévues, fabrication, assemblage et ergonomie. Distinguer les contrôles dépendant du routage final des problèmes de placement encore corrigeables. Corriger ces derniers avant la revue. Un DRC géométrique vierge ne suffit pas pour valider C.
