@@ -1,5 +1,5 @@
 (kicad_sch(version 20250114)(generator "eeschema")(uuid "15142056-77c6-5d6c-8b8b-dbd1b93f76c8")(paper "A3")
-(title_block(title "Microcontrôleur et interfaces")(date "2026-12-19")(rev "B8")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
+(title_block(title "Microcontrôleur et interfaces")(date "2026-12-19")(rev "B9")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
 (lib_symbols (symbol "Li:C"
 		(pin_numbers
 			(hide yes)
@@ -567,7 +567,7 @@
 (text "36 et 35"(exclude_from_sim no)(at 57.15 40.64 0)(effects(font(size 1.5 1.5))(justify left bottom))(uuid "5509c027-809a-587b-95f1-c44964d53092"))
 (text "48 et 47"(exclude_from_sim no)(at 73.66 40.64 0)(effects(font(size 1.5 1.5))(justify left bottom))(uuid "0b9352e5-efd3-5498-8f26-57d86a242e6f"))
 (text "07   /   Microcontrôleur et interfaces"(exclude_from_sim no)(at 15.24 22.86 0)(effects(font(size 3.5 3.5))(justify left bottom))(uuid "33b0bab7-2629-5012-92ff-a0b5f59c00de"))
-(text "Li-CHARGER   /   B8      •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "eaad8302-610c-517a-99de-b55634e4fe91"))
+(text "Li-CHARGER   /   B9      •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "eaad8302-610c-517a-99de-b55634e4fe91"))
 (polyline(pts(xy 274.32 29.21)(xy 403.86 29.21))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "73555021-bb3d-5bd5-b372-46d5e1b47a10"))
 (polyline(pts(xy 274.32 83.82)(xy 403.86 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "199f4ebe-f246-5e12-90e3-16b9400cbfe9"))
 (polyline(pts(xy 274.32 29.21)(xy 274.32 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "0495615c-2b35-5a3b-925b-6deaaa5c5c1d"))

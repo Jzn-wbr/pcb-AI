@@ -142,5 +142,5 @@ L’utilisateur n’a pas validé C1 à cause des sondes éloignées et des mesu
 ## ADR-045 — Puissance et références locales (C3, proposé)
 C3 conserve la répartition C2 sur 98 × 96 mm, élargit les passages de puissance et rapproche les vias de masse du BQ24074. Les [14 contacts supplémentaires](reports/C.pdf#page=8) sont des pastilles propres au PCB sur des réseaux existants, exclues de la BOM et de la pose. Réserver TG2 au retour R9.2 et TG3 à celui de C11.2. Contrôler la continuité du plan et la dissipation réelle avant usage.
 
-## ADR-046 — Correspondance des 34 sorties LED (option distincte, proposée et non appliquée)
-La [permutation proposée](reports/C.pdf#page=9) réduit les croisements entre cathodes et conserve les positions et couleurs des voyants. C3 conserve la table de A et B8. Adopter cette option demanderait une revue de la correspondance validée en A et B, la mise à jour du schéma et de la commande logicielle puis une nouvelle revue du placement.
+## ADR-046 — Correspondance des 34 sorties LED (choix demandé le 19 décembre 2026, réalisation B9/C4 en revue)
+L’utilisateur demande la [permutation présentée en C3](reports/C.pdf#page=9) afin de réduire les croisements sans modifier le placement. La nouvelle affectation de 26 cathodes remplace la correspondance séquentielle de A et B8. Le logiciel devra suivre [LED.csv](reports/LED.csv) pour les deux barres, les voyants restant inchangés. Cet accord sur la permutation ne vaut pas validation du placement.

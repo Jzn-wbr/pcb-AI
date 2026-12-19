@@ -20,7 +20,7 @@ Lire [SPEC.md](../SPEC.md), la [BOM](../BOM.csv) et les [48 broches](MCU.csv) av
 
 - [WCH §2.5.2 et §2.5.22](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf). VLOG vers VBAT du MCU, VDD, VDD_IO et VDDA, VSSA/VSS à GND. Quatre 100 nF locaux dont VDDA. Horloge interne, remapper PD0/1, réserver PA13/14 au débogage. Alterner ADC et TKEY PA0/1/2/3/5, OPA maintenus. Interpoler le centre de pression selon §2.
 - **Boot.** BOOT0 (44) vers GND par une 10 kΩ 0603 à ±1 % dédiée pour démarrer sur Flash. PB2/BOOT1 (20) vers GND par une voie 10 kΩ du CAY16 D. PB2 reste disponible après démarrage. Pour la ROM, USB présent et CHARGE OFF, lever BOOT0 à VLOG au reset. USART1 PA9 TX et PA10 RX croisés, 3,3 V, haute impédance hors tension. VLOG en mesure seule. Sous Debian, [wchisp en série](https://github.com/ch32-rs/wchisp/blob/main/README.md) pour identifier, écrire et vérifier. Relâcher BOOT0 puis reset.
-- VLOG vers pilote et anodes, 1 µF + 100 nF locaux, REXT 75 kΩ vers GND. Cathodes OUT1–15 tension croissante, 16–30 courant croissant, 31–34 PWR/CHG/FULL/FAULT, 35–36 libres. SDB rappelé à GND par 100 kΩ. Vérifier la luminosité à 1 mA, surtout bleu et vert, VCC minimum 2,7 V.
+- VLOG vers pilote et anodes, 1 µF + 100 nF locaux, REXT 75 kΩ vers GND. Avec la permutation demandée en [ADR-046](../ADR.md), utiliser [LED.csv](LED.csv) pour activer D4–18 par tension croissante et D19–33 par courant croissant. Les sorties OUT1–30 alternent entre les deux barres. OUT31–34 conservent PWR/CHG/FULL/FAULT et 35–36 restent libres. SDB rappelé à GND par 100 kΩ. Vérifier la luminosité à 1 mA, surtout bleu et vert, VCC minimum 2,7 V.
 
 ## Charge et commandes (§2, §4 et §6)
 

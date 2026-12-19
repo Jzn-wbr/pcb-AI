@@ -1,16 +1,16 @@
-# C3 — Placement du 19 décembre 2026
+# C4 — Placement du 19 décembre 2026
 
 [Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 10 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 046](../ADR.md)
 
-**En revue, après C2 `504a810` non validée.** C3 conserve le schéma, les 128 réseaux, la [BOM](../BOM.csv), les 25 consignes de B et les adaptations mécaniques acceptées. Les 14 contacts supplémentaires appartiennent au PCB seul. La permutation LED reste une proposition indépendante. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** contre 348. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
+**Revue ciblée A/B9 et placement C4.** Sur demande de l’utilisateur après C3 `c884662`, permutation des LED de la [feuille 8](B.pdf#page=8). Seuls 26 raccordements de U5 changent. Les 184 empreintes, leurs coordonnées, angles, valeurs et pastilles restent identiques. Les 14 contacts supplémentaires appartiennent au PCB seul. [BOM](../BOM.csv) et 25 consignes de placement préservées. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C3. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
 
 ## Puissance et retour (§2, §3, §5)
 
 C1 `ca4d933` regroupait J1, U1 et J5 mais interposait les LED entre le shunt et le MCU. R9.1 → R28.1 mesurait 47,4 mm. C2 a séparé les ports pour ramener cette mesure à 5,3 mm et dégager le tactile. C3 garde cette organisation sur 98 × 96 mm. Un décalage de U1 de 10 mm vers l’USB ramènerait J1.A9 → IN de 27,6 à 17,7 mm en ligne droite mais allongerait BAT2 → J5.2 de 55,0 à 64,8 mm. Vers la batterie, ces valeurs deviendraient 37,5 et 45,3 mm et OUT11 → Q6.2 passerait de 22,4 à 29,6 mm. Ces variantes géométriques reportent les pertes d’un rail sur l’autre.
 
-**Choix C3.** Rotation et déplacement de D3, dégagement par R13/14 et R19, décalage de Q1, R7/8 et Q3/4 pour élargir VBUS. [Essai local simultané](C.pdf#page=3) sur copie, 264 segments et 40 vias. Le tableau compare des chemins sur les deux copies, en comptant les sorties étroites des boîtiers. Cuivre nominal 35 µm à 20 °C, R ≈ 0,493 mΩ × somme des longueurs divisées par leurs largeurs. Un seul départ compté par rail pour comparer à géométrie équivalente, A9, BAT2 et OUT10. L’essai C3 relie aussi A4, BAT3 et OUT11.
+**Choix C3 maintenus en C4.** Rotation et déplacement de D3, dégagement par R13/14 et R19, décalage de Q1, R7/8 et Q3/4 pour élargir VBUS. [Essai local simultané](C.pdf#page=3) sur copie, 264 segments et 40 vias. Le tableau compare des chemins sur les deux copies, en comptant les sorties étroites des boîtiers. Cuivre nominal 35 µm à 20 °C, R ≈ 0,493 mΩ × somme des longueurs divisées par leurs largeurs. Un seul départ compté par rail pour comparer à géométrie équivalente, A9, BAT2 et OUT10. L’essai C3 relie aussi A4, BAT3 et OUT11.
 
-| Trajet cuivre | Longueur C2 → C3, mm | Résistance C2 → C3, mΩ | Chute C2 → C3 à 1,5 A |
+| Trajet cuivre | Longueur C2 → C4, mm | Résistance C2 → C4, mΩ | Chute C2 → C4 à 1,5 A |
 |---|---:|---:|---:|
 | J1.A9 → C1 → IN13 | 36,5 → 36,3 | 22,2 → 14,4 | 33,3 → 21,7 mV |
 | BAT2 → C2–4 → D3 → J5.2 | 62,3 → 61,1 | 26,4 → 17,9 | 39,6 → 26,8 mV |
@@ -32,16 +32,16 @@ Le remplissage recto passe de 106,9 à 103,4 mm² dans 16 × 11 mm. Seuls 75,8 m
 
 ## Mesures et routabilité (§2, §3 et §7)
 
-| Critère | Contrôle C2 → C3 et marge |
+| Critère | Contrôle C2 → C4 et marge |
 |---|---|
 | [Kelvin, page 5](C.pdf#page=5) | R9 vers R28 et R31 inchangés à 5,3 et 2,8 mm. Départs recto indépendants de Q9 et des vias de puissance. R9.2 → VSSA reste à 12,5 mm. 1 mV parasite représente 50 mA. |
 | Batterie et réglages | J5 vers R32 et R34, 16,4 et 23,1 mm, groupés au verso. TP6, 9, 10 et 11 à 2,9, 1,8, 1,8 et 3,3 mm. TP2 passe de 7,5 à 10,8 mm de A4 pour tomber sur la bande VBUS. TP3 sur BAT. |
 | [27 paires, page 8](C.pdf#page=8) | TG2 marqué G et TG3 rejoignent uniquement R9.2 et C11.2 au recto. Reproduire les exclusions de remplissage au verso, carrés de 1,46 mm centrés sur ces deux prises. Vérifier TG2–TG3 à pleine charge. Ne pas prendre le retour de puissance sur ces contacts. |
 | Programmation et dynamique | TG5 près de IO et CLK. Pour le contrôle simultané de POL et VGS, utiliser TP15–TG4 et TM1–TM2 avec voies différentielles isolées. G9 et S9 à 1,94 et 3,76 mm des plages de Q9. S9, SH+ et BAT− ne sont pas des masses. |
-| [Chevelu page 2](C.pdf#page=2) | Arbres couvrants minimaux euclidiens, croisements stricts entre réseaux. 3 277 → 3 321 mm, 689 → 697 croisements. À périmètre constant, 3 276 mm et 690 croisements en C3. |
+| [Chevelu page 2](C.pdf#page=2) | Arbres couvrants minimaux euclidiens, croisements stricts entre réseaux. De C3 à C4, 3 321 → 3 281 mm et 697 → 547 croisements à périmètre constant. |
 | [Deux couches page 6](C.pdf#page=6) | Copie avec zones remplies, 0 violation et 230 connexions ouvertes. Autre copie sans remplissage, 61 sorties supplémentaires à 0,12 mm et trois vias sous U4. 61 extrémités et 31 vias en attente, 265 connexions ouvertes, aucun conflit d’isolement. Jeu QFN de 0,15 mm. Routage global encore à démontrer. |
 
-**[Option LED page 9](C.pdf#page=9).** Les quatre rotations de U5 à centre fixe donnent 148, 198, 203 ou 141 croisements directs entre cathodes. La dernière allonge les liaisons de 6,1 mm et déplace les alimentations. Garder la rotation C2. L’appariement de longueur minimale des 34 sorties actives ramène 762,8 à 722,8 mm, 148 à 0 croisements entre cathodes et 697 à 547 sur toute la carte. Les segments ignorent les obstacles. Aucun gain en vias garanti. [Lumissil, tables 2 à 5](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=8) permet une commande individuelle. Conserver REXT, SDB rappelé bas au reset, OUT35/36 libres et les quatre états. Si retenu, revalider A et B sur la correspondance, adapter la feuille 8 et la table PWM/activation par couleur et graduation, puis revérifier C. Aucun GPIO ni canal réaffecté ici.
+**[Permutation LED appliquée, page 9](C.pdf#page=9).** U5 conserve son orientation. Les quatre rotations en B8 donnaient 148, 198, 203 ou 141 croisements entre cathodes. La permutation demandée ramène les segments directs à 722,8 mm contre 762,8 et à 0 croisement mutuel contre 148. Les obstacles, anodes et sorties du QFN imposeront des détours. Aucun gain en vias garanti. Après synchronisation, comparer les 34 sorties à [LED.csv](LED.csv) et conserver les contacts TG et TM. Les essais locaux de puissance et de sortie des boîtiers ont été rejoués. Les contrôles STEP de C3 restent applicables à géométrie identique.
 
 - **Tactile.** [WCH p. 2](https://www.wch.cn/uploads/file/20181221/1545374322193831.pdf#page=2) et [SinOne p. 13](https://www.socmcu.com/upfile/SinOne%20TouchKey%20MCU%20Hardware%20Development%20Note%20V1.0.pdf#page=13). E1–5 sous masque, 59,2 × 10 mm, pas 11,6 mm et entrefer oblique ≈1,02 mm. Essai PA0–3/5 à 0,14 mm, au recto, sans croisement des touches. TKEY réserve le corps sur les deux faces, entrée par 0,5 mm en haut. Exclure les autres réseaux de cette bande et des départs, écarter la masse de plus de 1 mm dès que possible et retirer le remplissage d’essai au voisinage des entrées tactiles. Vérifier sensibilité, parasites, humidité, usure et ESD avant usage.
 ## Annexes de contrôle et de reprise

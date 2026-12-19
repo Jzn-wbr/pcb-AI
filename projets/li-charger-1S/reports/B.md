@@ -2,11 +2,21 @@
 
 [Projet KiCad](../li-charger-1S.kicad_pro) · [Schéma éditable](../li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
-**B8 — Schéma validé le 19 décembre 2026 sur `68f2c05`.** Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. Le placement peut commencer en phase C. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
+**B9 — Révision ciblée en revue.** B8 validé le 19 décembre 2026 sur `68f2c05`. Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. Le changement de correspondance des LED entraîne une nouvelle revue ciblée de A et B avec C4. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
 
 **Décisions de conception.** PC15 lit SW1A en entrée (ADR-040). Le montage U3/Q9/Q10 est conservé dans les deux ordres de branchement (ADR-041). Voir les [décisions](../ADR.md), la matrice et le plan de mesure. Ne modifier ni le schéma électrique ni la BOM sans accord.
 
 **Suivi C1 à C3.** Le 19 décembre 2026, les 36 affectations mécaniques de C1 ont été acceptées et appliquées au schéma. Depuis C2 (`504a810`), la demande de points traversants remplace les seules empreintes de TP1 à TP24 (ADR-043). Les contrôles de B8 ci-dessous décrivent la révision historique. Les 128 réseaux et la BOM restent identiques. Les [contacts complémentaires de C3](C.pdf#page=8) sont propres au PCB. Ils permettent notamment de reprendre R9.2 et VSSA sans sonder U4.
+
+## B9 — Correspondance de l’affichage
+
+[Feuille 8](B.pdf#page=8) · [Table de commande dans l’ordre physique](LED.csv) · [Comparaison des affectations](C.pdf#page=9)
+
+Les réseaux de 26 cathodes changent de sortie de U5 par rapport à C3 `c884662`. Les symboles gardent leurs références, couleurs et graduations. Les quatre voyants restent sur OUT31–34, OUT35/36 libres et désactivées. REXT, SDB, adresse, anodes et budget de courant inchangés. Les autres feuilles changent uniquement de cartouche et de bandeau.
+
+Pour une barre de k segments, activer les k premières lignes du groupe D4–18 ou D19–33 de la table. Pour OUTn, PWM à l’adresse n et commande à 0x25 + n. Charger les deux groupes et les états avant l’actualisation via 0x25 selon [Lumissil, tables 2, 4 et 5](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=8). La table concerne le futur firmware. Vérifier canal par canal puis en mode cumulatif sur émulateur.
+
+Vérifications B9 sous KiCad 9.0.2, ERC vierge, 128 réseaux. Les 34 couples broche–cathode correspondent à la proposition de C3 et à la carte. Les 94 autres réseaux sont identiques à C3 par comparaison XML des broches. Relecture de la feuille 8 et des graduations. Les contrôles historiques de B8 restent datés de cette révision.
 
 ## Lecture et modifications
 
