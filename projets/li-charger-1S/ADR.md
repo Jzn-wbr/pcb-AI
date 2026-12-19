@@ -120,3 +120,6 @@ Après examen du risque de pointe, l’utilisateur conserve le PMOS et le 1206L0
 
 ## ADR-038 — Connecteur USB-C réutilisable (B3, accepté le 18 décembre 2026, remplace le choix J1 d’ADR-034)
 L’utilisateur retient le HRO TYPE-C-31-M-12 et le lot AliExpress de 20 comme piste d’achat. Les quatre ancrages traversants et les lignes USB 2.0 répondent au souhait de réutilisation sur d’autres cartes. Sur ce chargeur, conserver CC1 et CC2 indépendants et laisser les données libres. Vérifier le lot contre le [plan HRO](sources/TYPE-C-31-M-12.pdf).
+
+## ADR-039 — Maintien des diviseurs CC et TS (B7, accepté le 19 décembre 2026)
+L’utilisateur valide le maintien de R1/R4 à 5,36 kΩ, de R2/R5 à 43 kΩ et de R3/R6 à 100 kΩ pour CC1/CC2, ainsi que de R26 à 47 kΩ et R27 à 39 kΩ pour TS. Ces valeurs limitent le courant et préservent les rapports de mesure existants sans ajout de composant. Le calcul 2,04 V / 43 kΩ donne environ 47 µA pour une entrée à zéro aux valeurs nominales, sans établir le courant réellement injecté ni garantir le respect de VDD + 0,3 V. La décision porte sur les valeurs des résistances et laisse la qualification des séquences d’alimentation au [plan de vérification B](reports/B.md).
