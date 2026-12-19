@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase B · BLOCKED.** B8 du 19 décembre 2026 sur le schéma B7 `97072a5`. Diviseurs CC/TS, PC15 et circuit de polarité acceptés (ADR-039 à 041). Qualification électrique incomplète. Neuf feuilles compactées au format A3, avec contraintes de placement et tables de fonctionnement. Connectivité, empreintes et BOM conservées. A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Aucun essai physique. Aucune validation de fin de B.
+**Phase B · WAITING_APPROVAL.** B8 du 19 décembre 2026 au commit schéma `633508d`. Diviseurs CC/TS, PC15 et circuit de polarité acceptés (ADR-039 à 041). Revue du schéma prête pour accord humain. Les essais électriques restent au plan de mise en service. Neuf feuilles compactées au format A3, avec contraintes de placement et tables de fonctionnement. Connectivité, empreintes et BOM conservées. A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Aucun essai physique. Aucune validation de fin de B.
 
 **Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv), [brochage](reports/MCU.csv), [plan MSS22D18](images/MSS22D18.avif). 49 références, 131 pièces montées et une sonde. Lire le [rapport A](reports/A.md) avec les décisions [ADR-033 à 041](ADR.md).
 
-**Prochaine action.** Documenter la tenue des entrées ADC hors alimentation en conservant les valeurs acceptées. Les contrôles de CE et de Q9 sur émulateur relèvent des essais avant cellule. Voir la matrice B8 et les calculs du [rapport B](reports/B.md). Obtenir l’accord explicite sur les changements de BOM avant toute modification, refaire les contrôles puis présenter B pour validation. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
+**Prochaine action.** Attendre la validation explicite de B8 avant le placement. Contrôler les entrées ADC, CE et Q9 sur émulateur avant cellule réelle. Voir la matrice B8 et les calculs du [rapport B](reports/B.md). Obtenir l’accord explicite sur les changements de BOM avant toute modification, refaire les contrôles puis présenter B pour validation. J1 est désormais le [HRO TYPE-C-31-M-12](sources/TYPE-C-31-M-12.pdf). Vérifier les changements depuis la révision présentée avant de consigner la validation. Après validation complète de B, appliquer la [fin de B](../../agents/B.md) pour les bibliothèques vérifiées, puis reprendre C en session neuve. Réserver les électrodes, contrôler les ancrages de J1, le sens des commandes et la polarité du PH. Conserver les essais bloquants de B avant cellule réelle, notamment les pointes SYS, l’inversion et le retour USB. Si la tenue ne peut pas être démontrée, revoir A.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -48,5 +48,7 @@
 - 19 décembre 2026, câblage PC15 accepté (ADR-040). Aucune protection supplémentaire contre une erreur de configuration.
 
 - 19 décembre 2026, maintien de U3, Q9 et Q10 accepté (ADR-041). B8 actualise les annotations sans changement électrique.
+
+- 19 décembre 2026, le maintien des diviseurs CC et TS est confirmé pour le prototype. Le contrôle hors alimentation relève des essais et ne bloque plus la revue de B8.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
