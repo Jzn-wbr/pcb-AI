@@ -6,6 +6,8 @@
 
 **Décisions de conception.** PC15 lit SW1A en entrée (ADR-040). Le montage U3/Q9/Q10 est conservé dans les deux ordres de branchement (ADR-041). Voir les [décisions](../ADR.md), la matrice et le plan de mesure. Ne modifier ni le schéma électrique ni la BOM sans accord.
 
+**Suivi C1.** Le 19 décembre 2026, les 36 affectations mécaniques de [C1](C.md) ont été acceptées et appliquées au schéma. Les contrôles de B8 ci-dessous décrivent la révision historique. Les 128 réseaux et la BOM restent identiques.
+
 ## Lecture et modifications
 
 Neuf feuilles A3. Ouvrir le projet avec les neuf fichiers `.kicad_sch`, les deux tables et `libs/` conservés ensemble. La [racine](../images/B.png) relie les blocs. Les fils internes matérialisent les chemins électriques. VLOG et GND sont communs. B8 conserve les interfaces de B7 `97072a5`. Correspondances pour la lecture des documents antérieurs et des noms constructeur, y compris la BOM inchangée.
@@ -22,14 +24,14 @@ VLOG reste le rail logique permanent de 3,3 V, distinct de 3V3_EXT. VSSA est sur
 
 | Feuille | Fonction et accès |
 |---|---|
-| [2](../images/B-2.png) | USB-C et LDO, TP1 masse, TP2 VBUS, TP7 VLOG |
-| [3](../images/B-3.png) | BQ24074, TP3 BAT, TP5 SYS_RAW, TP10 ILIM, TP11 TS, TP23/24 PGOOD et CHG |
-| [4](../images/B-4.png) | Commande, TP9 ISET, TP12 CHG_CE_N, TP16 ARM_REQ, TP17–20 bits de consigne |
-| [5](../images/B-5.png) | Polarité, TP4 BAT_NEG_CONN, TP6 shunt, TP15 POL_OK |
-| [6](../images/B-6.png) | Sorties, TP8 3V3 externe |
-| [7](../images/B-7.png) | U4A, touches, JTP1–6, TP21/22 SWDIO et SWCLK |
-| [8](../images/B-8.png) | Pilote et 34 LED |
-| [9](../images/B-9.png) | U4B et U4C, TP13 courant et TP14 tension |
+| [2](B.pdf#page=2) | USB-C et LDO, TP1 masse, TP2 VBUS, TP7 VLOG |
+| [3](B.pdf#page=3) | BQ24074, TP3 BAT, TP5 SYS_RAW, TP10 ILIM, TP11 TS, TP23/24 PGOOD et CHG |
+| [4](B.pdf#page=4) | Commande, TP9 ISET, TP12 CHG_CE_N, TP16 ARM_REQ, TP17–20 bits de consigne |
+| [5](B.pdf#page=5) | Polarité, TP4 BAT_NEG_CONN, TP6 shunt, TP15 POL_OK |
+| [6](B.pdf#page=6) | Sorties, TP8 3V3 externe |
+| [7](B.pdf#page=7) | U4A, touches, JTP1–6, TP21/22 SWDIO et SWCLK |
+| [8](B.pdf#page=8) | Pilote et 34 LED |
+| [9](B.pdf#page=9) | U4B et U4C, TP13 courant et TP14 tension |
 
 En C, garder accessibles C11–14 dont C11 sur VDDA, les deux extrémités de R9 et les testpoints. Voir les [circuits de référence et justifications par bloc](A.md) et [ADR-033 à 041](../ADR.md). Les correspondances importantes pour le firmware sont V_ADC4 = PA4, I_ADC9 = PB1, V_P/V_N = PB14/PB10, I_P/I_N = PB15/PB11, MODE = PB3 et RESET_N = NRST. JTP1 à JTP6 suivent l’ordre GND, VLOG en mesure, TX, RX, BOOT0, reset.
 

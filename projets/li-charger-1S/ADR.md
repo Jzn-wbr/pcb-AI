@@ -129,3 +129,6 @@ L’utilisateur conserve le câblage de B7 avec PC15 en entrée pour lire SW1. L
 
 ## ADR-041 — Séquencement du comparateur de polarité (B8, accepté le 19 décembre 2026)
 L’utilisateur valide le maintien de U3 (TLV7011), Q9 et Q10 dans les deux ordres de branchement USB et batterie. [TI §7.4, pages 15 et 16](sources/tlv7011.pdf#page=15) autorise 0 à 5,5 V aux entrées pendant la montée de VLOG et spécifie une sortie basse pendant le reset interne. En OFF sous USB, Q10 maintient la grille de Q9 basse. Le contrôle dynamique du retour de batterie reste prévu sur émulateur isolé avant toute cellule réelle.
+
+## ADR-042 — Interfaces de placement C1 (C, accepté le 19 décembre 2026)
+Les anneaux de J1 en B8 sont sous le minimum JLCPCB en deux couches. L’utilisateur valide les anneaux de 0,20 mm à perçages inchangés, les cinq électrodes imbriquées, la rangée pogo au pas de 1,27 mm et les cercles de sonde élargis. Les 36 affectations du [rapport C](reports/C.md) sont synchronisées sans modification des 128 réseaux ni de la BOM. La validation du placement complet reste distincte.

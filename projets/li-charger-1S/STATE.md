@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase C · IN_PROGRESS — placement à démarrer en session neuve.** Phase B validée le 19 décembre 2026 sur la révision `68f2c05` (schéma B8 `633508d`). A validée sur `9cac176`, [SPEC](SPEC.md) `da2bb06`. Décisions ADR-039 à 041 conservées. Aucun essai physique. La fabrication et les essais sur cellule réelle restent hors de cette validation.
+**Phase C · WAITING_APPROVAL — revue C1.** Base `dda63d8`, révision de revue identifiée par le commit Git « Li-CHARGER 1S — placement C1 et synchronisation ADR-042 ». A validée sur `9cac176`, B8 sur `68f2c05`, [SPEC](SPEC.md) `da2bb06`. [Rapport B](reports/B.md), [BOM](BOM.csv), [schéma synchronisé](li-charger-1S.kicad_sch).
 
-**Livrables.** [Projet](li-charger-1S.kicad_pro), [schéma](li-charger-1S.kicad_sch), [PDF](reports/B.pdf), [image](images/B.png), [ERC](reports/ERC.rpt), [rapport B](reports/B.md), [BOM](BOM.csv), [brochage](reports/MCU.csv), [plan MSS22D18](images/MSS22D18.avif). 49 références, 131 pièces montées et une sonde. Lire le [rapport A](reports/A.md) avec les décisions [ADR-033 à 041](ADR.md).
+**Placement C1 proposé.** [Rapport C](reports/C.md), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC sans anomalie, 0 violation géométrique et 0 écart de parité. 348 connexions à router.
 
-**Prochaine action.** Reprendre avec la [fiche C](../../agents/C.md), [SPEC](SPEC.md) et le [rapport B](reports/B.md). Créer le PCB et vérifier le profil DRC avant le placement. Réserver les électrodes E1 à E5 sous masque, contrôler les ancrages de [J1](sources/TYPE-C-31-M-12.pdf), le sens des commandes, la polarité de J5 et les prises Kelvin. Préserver le schéma et la BOM validés. Avant cellule réelle, conserver les contrôles sur émulateur du rapport B, notamment les entrées ADC, CE, Q9, l’inversion, les pointes SYS et le retour USB. Revoir A si la tenue ne peut pas être démontrée.
+**Prochaine action.** Présenter la revue du placement C1 avec les adaptations mécaniques de B8 déjà acceptées. Attendre la validation explicite de C avant D en session neuve. Préserver les réservations tactiles, les départs Kelvin, les accès de test et la dissipation de U1. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -52,5 +52,7 @@
 - 19 décembre 2026, le maintien des diviseurs CC et TS est confirmé pour le prototype. Le contrôle hors alimentation relève des essais et ne bloque plus la revue de B8.
 
 - 19 décembre 2026, validation explicite de la phase B sur `68f2c05`, sans écart depuis la revue. Copie vérifiée de 23 symboles et 20 empreintes dans [la bibliothèque commune](../../libraries/), fichiers locaux conservés.
+
+- 19 décembre 2026, [ADR-042](ADR.md) accepté pour J1, E1–5, JTP1–6 et TP1–24. Les 36 champs Footprint ont été synchronisés, les 128 réseaux et la BOM sont inchangés.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
