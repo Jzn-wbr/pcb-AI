@@ -126,3 +126,6 @@ L’utilisateur valide le maintien de R1/R4 à 5,36 kΩ, de R2/R5 à 43 kΩ et d
 
 ## ADR-040 — Lecture de SW1 par PC15 (B7, accepté le 19 décembre 2026)
 L’utilisateur conserve le câblage de B7 avec PC15 en entrée pour lire SW1. La sortie forcée à zéro par une erreur de configuration reste hors du périmètre de protection retenu, car elle constitue un défaut distinct du gel du logiciel. Elle pourrait contourner SW1A si Q11 et Q12 conduisent. L’exigence de [SPEC §2 et §6](SPEC.md) reste applicable, avec vérification de CE haut en OFF même si le programme se fige pendant la charge.
+
+## ADR-041 — Séquencement du comparateur de polarité (B8, accepté le 19 décembre 2026)
+L’utilisateur valide le maintien de U3 (TLV7011), Q9 et Q10 dans les deux ordres de branchement USB et batterie. [TI §7.4, pages 15 et 16](sources/tlv7011.pdf#page=15) autorise 0 à 5,5 V aux entrées pendant la montée de VLOG et spécifie une sortie basse pendant le reset interne. En OFF sous USB, Q10 maintient la grille de Q9 basse. Le contrôle dynamique du retour de batterie reste prévu sur émulateur isolé avant toute cellule réelle.
