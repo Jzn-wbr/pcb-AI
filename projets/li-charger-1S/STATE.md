@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase C · WAITING_APPROVAL — revue C1.** Base `dda63d8`, révision de revue identifiée par le commit Git « Li-CHARGER 1S — placement C1 et synchronisation ADR-042 ». A validée sur `9cac176`, B8 sur `68f2c05`, [SPEC](SPEC.md) `da2bb06`. [Rapport B](reports/B.md), [BOM](BOM.csv), [schéma synchronisé](li-charger-1S.kicad_sch).
+**Phase C · WAITING_APPROVAL — revue C2.** C1 `ca4d933` non validé. Révision proposée identifiée par le commit « Li-CHARGER 1S — placement C2, sondes traversantes et étude deux couches ». A validée sur `9cac176`, B8 sur `68f2c05`, [SPEC](SPEC.md) `da2bb06`. [Rapport B](reports/B.md), [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch).
 
-**Placement C1 proposé.** [Rapport C](reports/C.md), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC sans anomalie, 0 violation géométrique et 0 écart de parité. 348 connexions à router.
+**Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux inchangés et 348 connexions ouvertes. Aucun routage sur la carte livrée.
 
-**Prochaine action.** Présenter la revue du placement C1 avec les adaptations mécaniques de B8 déjà acceptées. Attendre la validation explicite de C avant D en session neuve. Préserver les réservations tactiles, les départs Kelvin, les accès de test et la dissipation de U1. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Représenter la revue C2 avec la modification mécanique de B8 demandée pour les TP. Attendre l’accord sur C2 et ADR-044 avant D en session neuve. Préserver les sorties Kelvin, le tactile et les réservations User.1 et User.2. Le parcours de puissance s’allonge, contrôler la chute BAT et VBUS, les retours de courant et la continuité du verso. Les études locales ne valident ni le routage complet ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -54,5 +54,7 @@
 - 19 décembre 2026, validation explicite de la phase B sur `68f2c05`, sans écart depuis la revue. Copie vérifiée de 23 symboles et 20 empreintes dans [la bibliothèque commune](../../libraries/), fichiers locaux conservés.
 
 - 19 décembre 2026, [ADR-042](ADR.md) accepté pour J1, E1–5, JTP1–6 et TP1–24. Les 36 champs Footprint ont été synchronisés, les 128 réseaux et la BOM sont inchangés.
+
+- 19 décembre 2026, C1 refusé. Adaptation des 24 points de multimètre et nouvelles consignes de placement demandées explicitement ([ADR-043](ADR.md)). C2 soumis à revue.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
