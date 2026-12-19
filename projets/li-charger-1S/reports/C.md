@@ -2,7 +2,7 @@
 
 [Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 10 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 046](../ADR.md)
 
-**Revue ciblée A/B9 et placement C4.** Sur demande de l’utilisateur après C3 `c884662`, permutation des LED de la [feuille 8](B.pdf#page=8). Seuls 26 raccordements de U5 changent. Les 184 empreintes, leurs coordonnées, angles, valeurs et pastilles restent identiques. Les 14 contacts supplémentaires appartiennent au PCB seul. [BOM](../BOM.csv) et 25 consignes de placement préservées. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C3. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
+**Modification ciblée A/B9 et placement C4 validés le 19 décembre 2026 sur `a4ae8bf`.** Sur demande de l’utilisateur après C3 `c884662`, permutation des LED de la [feuille 8](B.pdf#page=8). Seuls 26 raccordements de U5 changent. Les 184 empreintes, leurs coordonnées, angles, valeurs et pastilles restent identiques. Les 14 contacts supplémentaires appartiennent au PCB seul. [BOM](../BOM.csv) et 25 consignes de placement préservées. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C3. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
 
 ## Puissance et retour (§2, §3, §5)
 

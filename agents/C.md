@@ -41,7 +41,9 @@ Suivre chaque fonction de la source à la destination avec les branches et le re
 
 ## Broches et canaux interchangeables
 
-Rechercher les permutations possibles des GPIO, sorties LED, réseaux de résistances et circuits multicanaux. Étudier leur affectation physique pour réduire longueurs, croisements, vias et coupures des plans. Vérifier les caractéristiques électriques, les périphériques, les états au démarrage et les dépendances logicielles. Proposer les gains significatifs et faire revalider les changements de schéma avant adoption.
+Rechercher les permutations possibles des GPIO, sorties LED, réseaux de résistances et circuits multicanaux. Étudier leur affectation physique pour réduire longueurs, croisements, vias et coupures des plans. Vérifier les caractéristiques électriques, les périphériques, les états au démarrage et les dépendances logicielles. En phase C, proposer à l’utilisateur une modification du schéma si elle réduit sensiblement les croisements ou facilite le routage tout en préservant le fonctionnement attendu. Présenter le gain avant et après, les éventuelles régressions et les adaptations logicielles nécessaires. Obtenir son accord avant modification, puis faire revalider les décisions concernées et le placement.
+
+Par exemple, pour deux bargraphes, permuter les sorties équivalentes du pilote LED en fonction de la position des cathodes. Conserver les couleurs, l’ordre des graduations, les courants et le comportement au démarrage. Mettre à jour la table de commande du firmware et vérifier chaque correspondance entre sortie, LED et graduation dans le schéma et sur le PCB.
 
 ## Accessibilité des mesures
 

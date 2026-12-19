@@ -139,8 +139,8 @@ L’utilisateur demande la géométrie inspirée de TPICTTH09N pour centrer la p
 ## ADR-044 — Répartition du placement (C2, non validé, repris par ADR-045)
 L’utilisateur n’a pas validé C1 à cause des sondes éloignées et des mesures traversant les bargraphes. C2 propose de placer l’affichage en haut et les prises de mesure à droite, de porter la carte à 98 × 96 mm et d’allonger les passages de puissance pour raccourcir les liaisons sensibles. Les essais locaux de `504a810` laissent à vérifier la chute des rails, la dissipation et le routage global en deux couches.
 
-## ADR-045 — Puissance et références locales (C3, proposé)
+## ADR-045 — Puissance et références locales (C3, accepté avec C4 le 19 décembre 2026)
 C3 conserve la répartition C2 sur 98 × 96 mm, élargit les passages de puissance et rapproche les vias de masse du BQ24074. Les [14 contacts supplémentaires](reports/C.pdf#page=8) sont des pastilles propres au PCB sur des réseaux existants, exclues de la BOM et de la pose. Réserver TG2 au retour R9.2 et TG3 à celui de C11.2. Contrôler la continuité du plan et la dissipation réelle avant usage.
 
-## ADR-046 — Correspondance des 34 sorties LED (choix demandé le 19 décembre 2026, réalisation B9/C4 en revue)
-L’utilisateur demande la [permutation présentée en C3](reports/C.pdf#page=9) afin de réduire les croisements sans modifier le placement. La nouvelle affectation de 26 cathodes remplace la correspondance séquentielle de A et B8. Le logiciel devra suivre [LED.csv](reports/LED.csv) pour les deux barres, les voyants restant inchangés. Cet accord sur la permutation ne vaut pas validation du placement.
+## ADR-046 — Correspondance des 34 sorties LED (A/B9 et C4, accepté le 19 décembre 2026)
+L’utilisateur demande la [permutation présentée en C3](reports/C.pdf#page=9) afin de réduire les croisements sans modifier le placement. La nouvelle affectation de 26 cathodes remplace la correspondance séquentielle de A et B8. Le logiciel devra suivre [LED.csv](reports/LED.csv) pour les deux barres, les voyants restant inchangés. L’utilisateur a validé la permutation et le placement C4 sur `a4ae8bf`.

@@ -2,7 +2,7 @@
 
 [Projet KiCad](../li-charger-1S.kicad_pro) · [Schéma éditable](../li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
-**B9 — Révision ciblée en revue.** B8 validé le 19 décembre 2026 sur `68f2c05`. Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. Le changement de correspondance des LED entraîne une nouvelle revue ciblée de A et B avec C4. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
+**B9 — Révision ciblée validée le 19 décembre 2026 sur `a4ae8bf`.** B8 validé le 19 décembre 2026 sur `68f2c05`. Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. La validation de C4 inclut la nouvelle correspondance des LED de A et B. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
 
 **Décisions de conception.** PC15 lit SW1A en entrée (ADR-040). Le montage U3/Q9/Q10 est conservé dans les deux ordres de branchement (ADR-041). Voir les [décisions](../ADR.md), la matrice et le plan de mesure. Ne modifier ni le schéma électrique ni la BOM sans accord.
 

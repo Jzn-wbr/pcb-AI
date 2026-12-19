@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase C · WAITING_APPROVAL — revue C4 avec modification ciblée A/B9.** Base C3 `c884662` non validée. Révision proposée identifiée par le commit « Li-CHARGER 1S — permutation LED B9 et placement C4 ». [SPEC](SPEC.md) `da2bb06`. Accords antérieurs A `9cac176` et B8 `68f2c05` à renouveler sur la seule correspondance LED. [Schéma](li-charger-1S.kicad_sch), [feuille 8](reports/B.pdf#page=8), [table firmware](reports/LED.csv), [rapport B](reports/B.md), [BOM](BOM.csv).
+**Phase D · READY — routage à démarrer en session neuve.** Placement C4 et modification ciblée A/B9 validés le 19 décembre 2026 sur `a4ae8bf`, sans écart depuis la revue. [SPEC](SPEC.md) `da2bb06`. Validations antérieures A `9cac176` et B8 `68f2c05` maintenues hors correspondance LED. [Schéma](li-charger-1S.kicad_sch), [feuille 8](reports/B.pdf#page=8), [table firmware](reports/LED.csv), [rapport B](reports/B.md), [BOM](BOM.csv).
 
 **Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux dont 26 réaffectés et 362 connexions ouvertes. Aucun routage sur la carte livrée.
 
-**Prochaine action.** Présenter la modification A/B9 (ADR-046) et C4 (ADR-045 avec permutation LED) ensemble. Attendre la validation avant D en session neuve. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Les essais locaux ne valident ni la thermique ni le routage intégral. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Ouvrir la [fiche D](../../agents/D.md) en session neuve et commencer le routage sur deux couches depuis `a4ae8bf` en conservant le placement validé. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Les essais locaux ne valident ni la thermique ni le routage intégral. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -59,5 +59,6 @@
 - 19 décembre 2026, revue C2 sans accord. Demande de correction ciblée de la puissance, du chemin thermique, des références de mesure et d’étude des sorties LED. C3 en attente ([ADR-045 et 046](ADR.md)).
 
 - 19 décembre 2026, permutation de la page 9 de C3 demandée explicitement. B9 et C4 soumis à revue.
+- 19 décembre 2026, validation explicite de la correspondance LED de A/B9 et du placement C4 sur `a4ae8bf` (ADR-045 et 046).
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
