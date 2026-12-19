@@ -2,31 +2,94 @@
 
 [Projet KiCad](../li-charger-1S.kicad_pro) · [Schéma éditable](../li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
-**Schéma demandé après discussion du défaut SYS.** Conserver l’architecture [A](A.md) validée sur `9cac176`, avec la [spécification](../SPEC.md) révisée sur `da2bb06`. L’autorisation de dessiner ne vaut pas acceptation des risques. **B4 bloquée pour validation** par la tension des entrées ADC avant établissement de VLOG. Aucun passage en C sans accord. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
+**Schéma demandé après discussion du défaut SYS.** Conserver l’architecture [A](A.md) validée sur `9cac176`, avec la [spécification](../SPEC.md) révisée sur `da2bb06`. L’autorisation de dessiner ne vaut pas acceptation des risques. **B5 bloquée pour validation** par la tension des entrées ADC avant établissement de VLOG. Aucun passage en C sans accord. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
+
+**Reprise rapide.** Lire la matrice, les contraintes C/D et les mesures ci-dessous. Les démonstrations et les décisions historiques sont regroupées en fin de rapport. Priorité à la tenue hors tension de PA6/PB0 et PA7, puis au contrôle de la chaîne OFF. Ne modifier ni le schéma électrique ni la BOM sans accord.
 
 ## Lecture et modifications
 
-Neuf feuilles A3. Ouvrir le projet avec les neuf fichiers `.kicad_sch`, les deux tables et `libs/` conservés ensemble. La [racine](../images/B.png) relie les blocs. Les fils internes matérialisent les chemins électriques. VLOG et GND sont communs. Les noms hiérarchiques de réseaux peuvent changer par rapport à B3.
+Neuf feuilles A2. Ouvrir le projet avec les neuf fichiers `.kicad_sch`, les deux tables et `libs/` conservés ensemble. La [racine](../images/B.png) relie les blocs. Les fils internes matérialisent les chemins électriques. VLOG et GND sont communs. B5 conserve les broches de B4 `40c7195`. Correspondances pour la lecture des documents antérieurs et des noms constructeur, y compris la BOM inchangée.
+
+| B4 | B5 | Fonction |
+|---|---|---|
+| OUT | SYS_RAW | Rail interne avant Q6 et F2 |
+| CE | CHG_CE_N | Entrée active basse de U1 |
+| KELVIN | ISENSE_P | Pad 1 de R9 |
+| PH_N | BAT_NEG_CONN | Retour J5.1 |
+| USB_3A | USB_3A_SEL | PB9, commande de Q1 |
+
+VLOG reste le rail logique permanent de 3,3 V, distinct de 3V3_EXT. VSSA est sur GND, référence physique R9.2. [MCU.csv](MCU.csv) reprend ces affectations. Aucun firmware dans ce projet à renommer.
 
 | Feuille | Fonction et accès |
 |---|---|
 | [2](../images/B-2.png) | USB-C et LDO, TP1 masse, TP2 VBUS, TP7 VLOG |
-| [3](../images/B-3.png) | BQ24074, TP3 BAT, TP5 OUT, TP10 ILIM, TP11 TS, TP23/24 PGOOD et CHG |
-| [4](../images/B-4.png) | Commande, TP9 ISET, TP12 CE, TP16 ARM_REQ, TP17–20 bits de consigne |
-| [5](../images/B-5.png) | Polarité, TP4 PH_N, TP6 shunt, TP15 POL_OK |
+| [3](../images/B-3.png) | BQ24074, TP3 BAT, TP5 SYS_RAW, TP10 ILIM, TP11 TS, TP23/24 PGOOD et CHG |
+| [4](../images/B-4.png) | Commande, TP9 ISET, TP12 CHG_CE_N, TP16 ARM_REQ, TP17–20 bits de consigne |
+| [5](../images/B-5.png) | Polarité, TP4 BAT_NEG_CONN, TP6 shunt, TP15 POL_OK |
 | [6](../images/B-6.png) | Sorties, TP8 3V3 externe |
 | [7](../images/B-7.png) | U4A, touches, JTP1–6, TP21/22 SWDIO et SWCLK |
 | [8](../images/B-8.png) | Pilote et 34 LED |
 | [9](../images/B-9.png) | U4B et U4C, TP13 courant et TP14 tension |
 
-En C, garder accessibles C11–14 dont le condensateur local VDDA, les deux extrémités de R9 et les testpoints. Voir les [circuits de référence et justifications par bloc](A.md) et [ADR-033 à 038](../ADR.md). Les correspondances importantes pour le firmware sont V_ADC4 = PA4, I_ADC9 = PB1, V_P/V_N = PB14/PB10, I_P/I_N = PB15/PB11, MODE = PB3 et RESET_N = NRST. JTP1 à JTP6 suivent l’ordre GND, VLOG en mesure, TX, RX, BOOT0, reset.
+En C, garder accessibles C11–14 dont C11 sur VDDA, les deux extrémités de R9 et les testpoints. Voir les [circuits de référence et justifications par bloc](A.md) et [ADR-033 à 038](../ADR.md). Les correspondances importantes pour le firmware sont V_ADC4 = PA4, I_ADC9 = PB1, V_P/V_N = PB14/PB10, I_P/I_N = PB15/PB11, MODE = PB3 et RESET_N = NRST. JTP1 à JTP6 suivent l’ordre GND, VLOG en mesure, TX, RX, BOOT0, reset.
 
 Deux circuits principaux U1 et U4, trois auxiliaires U2, U3 et U5, aucun ajout de fonction. Résistances individuelles ±1 %, réseaux de rappel ±5 %. D1 protège les CC. 49 références, 131 pièces à monter et une sonde externe par carte. Le total CHF de A est à réviser après cotation des 0805 et de J1.
 
 - C2–C7, trois 10 µF 0603 par rail. D’après la [courbe TDK](https://media.distrelec.com/Web/Downloads/_t/ds/C1608X5R1A106K080AC_eng_tds.pdf) exploitée en A, à 4,5 V deux pièces donnent environ 5,6 µF. Avec les facteurs indicatifs de tolérance et de température, 5,6 × 0,90 × 0,85 = 4,28 µF, sous les 4,7 µF de TI. Trois donnent environ 6,43 µF dans ce calcul et 37,95 µF au nominal majoré, sous 47 µF. Contrôler la capacité réelle et le vieillissement du lot.
 - C1, C8, C9 et C15 passent en [2,2 µF 0805 X7R](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1C225K125AB). 1 µF nominal à −10 % est déjà sous 1 µF. Avec 2,2 µF, les mêmes facteurs laissent 1,68 µF avant polarisation. Vérifier une rétention ≥60 % au point de fonctionnement. Conserver les six 100 nF.
 
-## B4 — démarrage, défauts et marges (§3 à §6)
+## B5 — matrice électrique et décisions avant validation
+
+**B reste bloquée.** Les calculs suivants sont des bornes ou des hypothèses de revue. Aucun essai matériel ni simulation. Le tableau distingue les blocages électriques actuels des essais à réaliser avant cellule réelle. Utiliser exclusivement un émulateur isolé à énergie limitée. Ne pas provoquer un dépassement de limite pour le mesurer.
+
+| Domaines, signaux et scénario | Comportement attendu, chemin inverse et critère | État |
+|---|---|---|
+| Tout absent, puis CC seule | Sans câble ni appareil externe, attendre décharge des rails. Sans batterie, la source peut annoncer CC avant VBUS. R2/R5 vers PA6/PB0 peuvent alimenter VLOG par les entrées. Voir calcul ci-dessous. | Bloquant B |
+| VBUS seul → IN → SYS_RAW → VLOG | EN1 et EN2 à zéro au démarrage, 90–100 mA au total dans U1. USB_REQ pilote aussi J2. Vérifier la montée de TP5 puis TP7, l’absence de commande parasite et la marge de courant avant qualification CC. | Rampes à qualifier |
+| U1 → PA7 pendant montée et chute de VLOG | TS via R26/R27, notamment sonde ouverte. Si TS atteint 2,20 V, la tension à vide peut atteindre 1,01 V à ±1 %. Même à 0,67 V nominal, PA7 serait proche de 0,304 V à VDD nul. Ne pas présumer la simultanéité des rails. | Bloquant B |
+| BAT seule → U1, D2 et Q9 → SYS_RAW | Le retour peut s’amorcer même grille basse. VLOG peut sortir de régulation. Couper les commandes sur baisse de tension. Contrôler l’absence de retour vers J1. | Essai avant cellule |
+| BAT et VBUS, dans les deux ordres | U1 répartit charge et système, la batterie peut fournir l’appoint. Le chemin vers J2 échappe à ILIM. À 1,5 A annoncés, 966 + 102 = 1 068 mA estimés. À 3 A, 1 465 + 102 = 1 567 mA. Ces sommes excluent les défauts. | Vérifier transitoires et thermique |
+| J5 → U3, VLOG absent, inversion | Pour BAT = 4,23 V et retour = 8,46 V, IN+ ≈ 2,12 V, IN− ≈ 3,10 V à VLOG nul. En dessous des 6 V absolus du TLV7011, mais hors plage de comparaison. Sortie basse pendant POR. Vérifier POL_OK et VGS de Q9 avant, pendant et après POR. | Inversion non qualifiée |
+| J5 et R9 → U4B/C hors VLOG | PB10 et PB14 FT, PA4 et PB1 non FT. R36 limite PA4, voir ci-dessous. PB11 reçoit le shunt via R28 et renvoie vers PB1 via R29. À 1,5 A, décalage nominal ±30 mV. Vérifier aussi D2 en amorçage, PB15 et la référence VSSA. | Mesurer fuites et réalimentation |
+| U1 ↔ U4, reset, programme absent ou figé | PGOOD_N et CHG_N à drain ouvert, rappels à VLOG. USB_REQ vers EN2, USB_3A_SEL vers Q1, ISET0–3 vers Q13–16, ARM_REQ vers Q12, LOAD_EN vers Q5/Q7. Vérifier les rappels, y compris avant remappage de PD0/1. Le gel du cœur conserve les niveaux déjà commandés. | Vérifier OFF et réarmement |
+| SW1, SYS_RAW et VLOG | RN3A porte CHG_CE_N à SYS_RAW. Q11 et Q12 isolent en série. Avec SW1 OFF, PC15 en entrée ne fournit pas de retour franc. **PC15 forcée basse**, Q11 et Q12 passants, peut contourner SW1A. Q10 agit sur Q9, pas sur CE. Ne pas confondre GPIO mal configurée et programme figé avec PC15 en entrée. | Valider la configuration et le défaut séparément |
+| Perte et retour VBUS sur batterie | PGOOD_N haut vers PB12 doit désarmer TIM1. Une coupure non signalée peut laisser ARM_REQ actif. Vérifier aussi la sortie J2 pendant le délai logiciel. | Essai obligatoire, séquence ci-dessous |
+| VLOG commun à U3/U4/U5 | Aucun décalage de rail nominal. Les seuils de fonctionnement diffèrent. R41 maintient SDB bas, SDA/SCL remontent via 4,7 kΩ. Vérifier que le bus reste inactif sous 2,7 V. SW3 exige un rappel interne sur PB3. | Vérifier brown-out et affichage |
+| UART, BOOT0, NRST et SWD externes | Hors VLOG, adaptateur déconnecté ou sorties haute impédance, y compris RX cible, reset et horloge. JTP2 référence seule. Pas de protection déduite du mode FT. | Condition de mise en service |
+| J2/J3/J4, retour externe, surcharge ou court-circuit | Ne jamais les alimenter. Q6 et Q8 peuvent réalimenter la carte. Voir analyse détaillée des trois PTC et des réessais. Maintenir SYS à 350 mA comme objectif selon ADR-037. | Tenue non démontrée avant usage |
+
+**Critères électriques.** [WCH, tables 4-1, 4-2 et caractéristiques GPIO](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf). À VIO = 3,3 V, seuils calculés bas/haut de 1,02/1,915 V pour les entrées standard et 1,03/1,63 V pour FT. U1 garantit PGOOD et CHG bas ≤ 0,4 V à 5 mA. Le rappel de 9,5 kΩ minimum demande moins de 0,35 mA à 3,3 V. Recontrôler aux rampes. Les maxima absolus d’injection ±5 mA par broche et ±25 mA cumulés ne dispensent pas de respecter la tension admissible. [U3 §7.4](../sources/tlv7011.pdf) fonctionne dès 1,6 V, avec plage de mode commun spécifiée jusqu’à VCC + 0,1 V. [U1 §8](../sources/bq24074.pdf) recommande IN 4,35–10,2 V, 1,5 A sur IN, 4,5 A sur OUT et BAT en décharge. Les maxima absolus de courant correspondants sont 1,6 et 5 A. L’entrée du projet reste USB 5 V.
+
+## Transmission au placement et au routage
+
+Le champ KiCad **Implantation** de 25 repères est exporté dans la netlist XML. Il transmet une intention, sans imposer de géométrie au routeur. Aucune séparation artificielle de GND ni modification du profil. Contrôler en C la vue des pads et les voisinages, puis en D suivre les segments et les zones remplies de chaque départ jusqu’à sa destination.
+
+| Bloc | Critère de contrôle C et D |
+|---|---|
+| J1, D1, U1 | Bord et pions selon plan HRO. Suivre A5/B5 jusqu’à D1 avant les branches de mesure. Retour court D1.3 au plan. C1 à IN13, C2–4 à BAT2/3, C5–7 à OUT10/11. Minimiser les deux boucles par VSS8. Contrôler cuivre et vias thermiques EP17, passage 1,5 A et appoint batterie. |
+| R9 et J5 | R9.1 → R28.1 et R9.2 → R31.2 avec référence U4.8. Départ de mesure sur chaque pastille, distinct du départ de puissance. Aucun tronçon commun transportant la charge. Ne pas couper le plan sous le MCU. Vérifier la chute R9.2–VSSA sous charge. Prises J5.1 → R32.1 et J5.2 → R34.1, loin des PWM. |
+| U2, U3, U4 | C8/9 vers U2.1/5, retour U2.2. C10 vers U3.5/2. C11 vers VDDA9/VSSA8, C12 vers 24/23, C13 vers 36/35, C14 vers 48/47. Contrôler la boucle complète de chaque paire et la liaison VLOG de VBAT1. |
+| U5, tactile et mécanique | C16 puis C15 à U5.38, cuivre GND local 17/39/45. Aucun retour LED dans les prises analogiques. Inspecter les deux faces sous E1–5 et écarter PWM, I²C et puissance. Vérifier accès J1–6, sens SW1–3, alignement des LED, course des commandes et dégagement des sondes après assemblage. |
+
+## Mesures critiques et couverture de SPEC §3 et §6
+
+Valeurs nominales hors indications contraires. Accès physique à confirmer en C. Les tests de courant et de température nécessitent aussi une charge électronique, une mesure externe de courant et des sondes thermiques. Ne pas relier la masse de l’instrument à TP4 ou TP6.
+
+| Point et signal | Référence | Condition | Attendu |
+|---|---|---|---|
+| TP2 VBUS, TP5 SYS_RAW, TP7 VLOG | TP1 | USB valide, régulation établie | 5 V nominal, 4,3–4,5 V, 3,3 V nominal |
+| R3.1, R6.1, R27.1 | VSSA et VDD simultanés | VLOG absent puis rampes | PA6, PB0, PA7 entre −0,3 V et VDD + 0,3 V, absolu |
+| TP3 BAT | TP4 différentiel | Émulateur, polarité normale | Tension imposée au PH. En CV, contrôler aussi BAT vers TP1 à 4,16–4,23 V |
+| TP6 ISENSE_P | R9.2 différentiel | 1 A en charge | +20 mV ±1 % pour R9 seul, signe inverse en décharge |
+| TP13 ADC9, TP14 ADC4 | U4.8 | OPA actifs, courant nul, VDDA 3,3 V, PH 4,2 V | ≈ 1,624 V et 1,407 V avant calibration |
+| TP11 TS | TP1 | BYPASS puis défauts NTC | ≈ 0,67 V puis suspension pour sonde ouverte ou en court-circuit en mode NTC |
+| TP12 CHG_CE_N, TP15 POL_OK, TP16 ARM_REQ | TP1 | OFF, SYS_RAW valide, reset | CE ≥ 1,4 V, polarité selon U3, ARM bas. En autorisation CE ≤ 0,4 V |
+| TP9 ISET, TP10 ILIM, TP17–20 | TP1 | Reset puis codes en OFF | 0000 initial. Vérifier hors tension les branches selon feuille 4 puis les courants sous source qualifiée |
+| TP23 PGOOD_N, TP24 CHG_N | TP1 | USB valide puis retrait | PGOOD bas puis haut, CHG bas en charge. Distinguer impulsions et fin réelle |
+| J2.1, J3.1, TP8 | GND local | Commandes actives | Respectivement VBUS, SYS_RAW, VLOG moins chutes sous charge. Voir [budget A](A.md) |
+| JTP1–6, TP21/22 | JTP1 | SW1 OFF, cible autonome | Pas 1,27 mm, JTP2 mesure VLOG, TX cible, RX cible, BOOT0, NRST. SWDIO puis SWCLK |
+
+## Démarrage, défauts et marges (§3 à §6)
 
 **Blocage CC avant VBUS.** Le [brochage WCH LQFP48 et la table 4-1](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf) classent PA6, PB0 et PA7 hors FT. Limite VDD + 0,3 V. Une source peut présenter son annonce CC avant de fournir VBUS ([ST AN5225, fig. 3](https://www.st.com/resource/en/application_note/an5225-usb-typec-and-power-delivery-technology-stmicroelectronics.pdf)). Sans batterie, à VDD nul, le diviseur à vide donne 2,04 × 100 / 143 = 1,43 V, jusqu’à 1,44 V à ±1 %. Les 48 µA estimés en A bornent le courant par 43 kΩ mais ne prouvent ni une tension ≤0,30 V ni une injection admissible. [D1](https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf), DCK 1/2 vers CC et 3 à GND, traite les décharges électrostatiques. Il ne règle pas cette séquence.
 
@@ -40,16 +103,20 @@ Deux circuits principaux U1 et U4, trois auxiliaires U2, U3 et U5, aucun ajout d
 
 **Thermique et découplage.** Sous 5,5 V, BAT 3 V, OUT 4,3 V à 60 mA, une consigne de 1,5 A demanderait environ 3,82 W à U1 avant limitation. Avec le budget de 0,75 W de [A](A.md), il reste (0,75 − 1,2 × 0,060) / 2,5 ≈ 271 mA. U2 à 4,5 V et 159 mA dissipe environ 0,19 W, soit +35 °C selon l’hypothèse de A. R9 à 1,5 A et +1 % dissipe 45,5 mW. C2–7 sont donnés pour 10 V sous 4,5 V maximum prévu. C1/8/9/15 et C10–14/16 sont prévus en 16 V sous 5,5 V au plus en régime normal. Placer chaque découplage au plus près avec retour court. Les courbes de polarisation, le lot des 100 nF, les LED, la CTN, les passifs génériques et les connecteurs restent à confirmer sur références et lots réels. Aucune qualification thermique ou matérielle acquise.
 
-## Contrôles KiCad 9.0.2
+## Revue B5 et contrôles KiCad 9.0.2
 
-- ERC complet sans exclusion, zéro erreur et zéro avertissement. Les PWR_FLAG identifient VBUS et GND au connecteur. BAT 2/3 est bidirectionnel selon TI table 7-1. Le drapeau de source fixe de B3 y était inadapté et a été retiré. OUT 10/11 constitue une seule sortie de puissance avec un second contact passif dans le symbole. Ils ne qualifient ni la polarité ni le séquencement. Les broches inutilisées portent une croix ou le type NC (U2.4). PDF et PNG inspectés, notamment les branches ISET et les 34 cathodes.
-- Export XML par `kicad-cli sch export netlist --format kicadxml`. B3 `6c8ad91` et B4 ont les mêmes 128 ensembles de connexions (repère, numéro), 476 broches dont 20 libres et les mêmes valeurs et empreintes des 166 repères hors alimentation. BOM, empreintes et profil du projet inchangés. Ce contrôle détecte une connexion accidentelle, pas une erreur commune au plan et à la table. Numéros de pastilles comparés aux broches pour les 161 symboles avec empreinte.
-- [Bibliothèques locales](../libs/) via les tables [symboles](../sym-lib-table) et [empreintes](../fp-lib-table). Debian KiCad 9.0.2-1, 18 décembre 2026, [licence KiCad CC BY-SA 4.0 avec exception](https://www.kicad.org/libraries/license/). Symboles Device, Transistor_FET, power et 17 empreintes officielles recopiées sans liens 3D. Symboles fonctionnels redessinés le 19 décembre selon les fiches de A. Les unités de U4, SW1–3 et RN1–4 partagent leurs boîtiers. Le modèle des GPIO décrit leur usage prévu. Les broches de U2 suivent le [SOT-25 Diodes](https://www.diodes.com/datasheet/download/AP2112.pdf), IN/GND/EN/NC/OUT dans l’ordre. Contrôler les modèles 3D en C.
+- **Dessin.** Inspection des neuf vues couleur et des zones denses en gris. Vérification géométrique temporaire sur SVG KiCad, en mm, par enveloppes des glyphes tracés contre fils orthogonaux, textes et cadres. Seuil 0,635 mm, hors éléments intrinsèques des symboles et labels de réseau attachés aux fils de la racine. Après correction, aucun conflit détecté dans ce périmètre. Dégagements estimés vers le fil le plus proche de 6,27 mm pour JTP5 et 2,08 mm pour JTP6. Limites du contrôle automatique, formes courbes des symboles, connexions internes et rendu imprimé. Relecture visuelle complémentaire des prises, MOSFET, contacts et sorties U5.
+- **Quatre lectures.** Électronique bloquée sur les rampes. PCB à contrôler selon les départs physiques ci-dessus. Firmware à vérifier sur cible, particulièrement PC15, TIM1, seuils et I²C. Laboratoire limité à l’émulateur après résolution des limites électriques. Relecture des documents du projet et des exports, sans seconde qualification humaine de B5.
+
+
+- ERC complet sans exclusion, zéro erreur et zéro avertissement. Les PWR_FLAG identifient VBUS et GND au connecteur. BAT 2/3 est bidirectionnel selon TI table 7-1. Le drapeau de source fixe de B3 y était inadapté et a été retiré. OUT 10/11 constitue une seule sortie de puissance avec un second contact passif dans le symbole. Les drapeaux ne qualifient ni la polarité ni le séquencement. Les broches inutilisées portent une croix ou le type NC (U2.4). PDF et PNG inspectés, notamment les branches ISET et les 34 cathodes.
+- Export XML par `kicad-cli sch export netlist --format kicadxml`. B4 `40c7195` et B5 ont les mêmes 128 ensembles de connexions (repère, numéro), 476 broches dont 20 libres et les mêmes valeurs et empreintes des 166 repères hors alimentation. BOM, empreintes et profil du projet inchangés. Ce contrôle détecte une connexion accidentelle, pas une erreur commune au plan et à la table. Numéros de pastilles comparés aux broches pour les 161 symboles avec empreinte.
+- [Bibliothèques locales](../libs/) via les tables [symboles](../sym-lib-table) et [empreintes](../fp-lib-table). Debian KiCad 9.0.2-1, 18 décembre 2026, [licence KiCad CC BY-SA 4.0 avec exception](https://www.kicad.org/libraries/license/). Symboles Device, Transistor_FET, power et 17 empreintes officielles recopiées sans liens 3D. Symboles fonctionnels redessinés le 19 décembre selon les fiches de A. Les MOSFET KiCad ont été agrandis pour distinguer les diodes et les broches. Les unités de U4, SW1–3 et RN1–4 partagent leurs boîtiers. Le modèle des GPIO décrit leur usage prévu. Les broches de U2 suivent le [SOT-25 Diodes](https://www.diodes.com/datasheet/download/AP2112.pdf), IN/GND/EN/NC/OUT dans l’ordre. Contrôler les modèles 3D en C.
 - U5 créé selon [Lumissil, p. 16](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=16). Pas 0,40, largeur 0,25, longueur 1,00 sauf coins 0,80 mm. Rayon 0,125 mm généralisé aux extrémités des coins. EP 45 de 2,45 mm, quatre ouvertures de pâte de 0,95 mm, couverture 60 %. Relier 17 et 39 au pad par cuivre GND en C/D. La première ébauche à rayon générique donnait 0,1475 mm en coin. Après reprise du rayon constructeur et des longueurs, aucune violation sur U5.
 - PCB temporaire à deux couches, une occurrence de chaque empreinte. Profil partiel issu des [capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities), isolation CMS 0,15 mm et contrôle conservateur trou–cuivre 0,20 mm d’après NPTH–piste. SHA256 du projet d’essai inchangé avant/après DRC, `efdbdafc3cf9789a71f330ff983f4bcd401e3c09097ca0d1dd0607b09de4a853`. Aucun profil de production validé.
 - Deux avertissements de sérigraphie des références SOT-23 et SOT-23-5, à déplacer en C. Sept liaisons non routées attendues sur ce coupon entre fixations PH et contacts USB. Aucune erreur de géométrie sur les 20 empreintes. E1–5 restent à dessiner sous masque en C. Vérifier la polarité de J5 et l’écart PH signalé en A.
 
-## B3 — J1 et modifications déjà acceptées sur B2
+## Références et décisions de B2 et B3 conservées
 
 **SW1 à SW3.** [Plan utilisateur](../images/MSS22D18.avif), vue de dessus, H = 2 mm, corps 9,1 × 3,5 mm. Les six plages de [l’empreinte locale](../libs/Li.pretty/MSS22D18_CMS_H2_P2.5_R6.kicad_mod) mesurent 1 × (7,5 − 4,5)/2 = 1 × 1,5 mm. Pas 2,5 mm, rangées centrées à ±3 mm. Convention de numérotation de gauche à droite 1–2–3 puis 4–5–6, communs 2 et 5. A ferme 1–2 et 4–5, B ferme 2–3 et 5–6. Vérifier sur lot le sens du levier et la coupure avant fermeture. Ce plan prime sur la variante [FFTech](https://www.fftech-cn.com/product/mss-22d18-vertical-type-surface-mounting-dpdt-2-ways-smd-pcb-box-mount-micro-slide-switch.html) à plages de 2 mm. Écarter également C9900190765, traversant après import EasyEDA.
 
@@ -87,7 +154,7 @@ Le 18 décembre, l’utilisateur a demandé de garder SYS en l’état jusqu’a
 
 ## Contrôles B réutilisables
 
-- [TI](../sources/bq24074.pdf), fig. 10-12 et tables 7-1, 7-2. EN1 bas, EN2 bas au reset puis haut pour ILIM. À −1 %, 1,8 kΩ seul ou en parallèle avec 3,48 kΩ donne 0,966 ou 1,465 A maximum avec KILIM = 1 720 AΩ. ISET au code maximal donne environ 593 Ω au minimum, compatible avec 590 Ω. Le plafond en fonctionnement normal dépend donc d’ILIM. TMR ouvert donne 4 à 6 h en charge rapide, ITERM ouvert sélectionne 10 % nominal.
+- [TI](../sources/bq24074.pdf), fig. 10-12 et tables 7-1, 7-2. EN1 bas, EN2 bas au reset puis haut pour ILIM. À −1 %, 1,8 kΩ seul ou en parallèle avec 3,48 kΩ donne 0,966 ou 1,465 A maximum avec KILIM = 1 720 AΩ. ISET au code maximal donne environ 593 Ω au minimum, compatible avec 590 Ω. Le plafond en fonctionnement normal dépend donc d’ILIM. TMR ouvert donne 4 à 6 h en charge rapide, ITERM ouvert donne 10 % typiques en ILIM (9–11 % hors limitation thermique et DPPM), 3,3 % typiques en USB100.
 - CE broche 4, rappel interne bas typique 285 kΩ. Avec rappel externe 10,5 kΩ vers OUT à 3 V, même en retranchant 10 µA supplémentaires, environ 2,79 V en OFF pour VIH ≥ 1,4 V.
 - [CH32V203 V2.8](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf), brochage LQFP48 et tables 4-1, 4-2, 4-31. [MCU.csv](MCU.csv) cohérent pour OPA1 PB15+/PB11− → PB1 ADC9 et OPA2 PB14+/PB10− → PA4 ADC4. Relier VSSA au GND Kelvin. VDDA ≥ 2,4 V, pilote LED ≥ 2,7 V. À 3,3 V et ±1,5 A, PB1 nominal 0,724 à 2,524 V. PA4 nominal 1,005 à 1,508 V pour 3 à 4,5 V au PH. Garder la calibration par carte de A.
 - [IS31FL3236A](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf), fig. 1 et table QFN44. OUT1/2 aux broches 43/44, OUT3–18 aux 1–16, OUT19–36 aux 18–35. GND 17, 39 et pad, SDB 36, AD 37, VCC 38, REXT 40, SDA 41, SCL 42. Garder OUT35/36 libres.

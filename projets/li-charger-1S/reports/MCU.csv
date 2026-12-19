@@ -6,7 +6,7 @@ broche,nom,affectation,sens
 5,PD0,ISET0,out
 6,PD1,USB_REQ,out
 7,NRST,RESET_N,pogo
-8,VSSA,AGND,alim
+8,VSSA,GND,alim
 9,VDDA,VLOG,alim
 10,PA0,TKEY0,tactile
 11,PA1,TKEY1,tactile
@@ -44,6 +44,6 @@ broche,nom,affectation,sens
 43,PB7,I2C_SDA,bidir
 44,BOOT0,BOOT0_SEL_0603_10k_GND,pogo
 45,PB8,LOAD_EN,out
-46,PB9,USB_3A,out
+46,PB9,USB_3A_SEL,out
 47,VSS_3,GND,alim
 48,VDD_IO_3,VLOG,alim
