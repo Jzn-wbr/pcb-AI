@@ -35,6 +35,22 @@ Conserver les alignements et regroupements visuels compatibles avec les performa
 
 Adapter cet ordre aux dépendances. Placer ensemble les composants critiques d’un bloc avant de poursuivre.
 
+## Optimisation globale du placement
+
+Suivre chaque fonction de la source à la destination avec les branches et le retour de courant. À chaque remaniement important, mesurer les gains et régressions sur la puissance, les mesures, les références de masse, les commandes sensibles et les capteurs. Comparer les distances critiques et, selon le cas, les pertes, les chutes de tension et les possibilités de passage. Un meilleur chevelu global ne suffit jamais à justifier un détour critique. Comparer des organisations réellement différentes et motiver les compromis significatifs.
+
+## Broches et canaux interchangeables
+
+Rechercher les permutations possibles des GPIO, sorties LED, réseaux de résistances et circuits multicanaux. Étudier leur affectation physique pour réduire longueurs, croisements, vias et coupures des plans. Vérifier les caractéristiques électriques, les périphériques, les états au démarrage et les dépendances logicielles. Proposer les gains significatifs et faire revalider les changements de schéma avant adoption.
+
+## Accessibilité des mesures
+
+Pour chaque mesure, nommer les deux contacts et vérifier leur accès simultané après assemblage, contreparties présentes. Prévoir des masses locales pour les mesures précises et dynamiques. Éviter la prise sur les broches fines des circuits intégrés. Vérifier que les sondes et leurs raccordements préservent les départs Kelvin et les chemins de puissance.
+
+## Continuité thermique
+
+Pour chaque composant dissipatif, suivre le chemin du boîtier et de sa plage thermique éventuelle aux surfaces de cuivre de chaque couche à travers les vias. Mesurer largeur et longueur des étranglements et distance aux vias. Évaluer la surface effectivement reliée à la source et préserver sa continuité.
+
 ## Placement électrique
 
 Partir des broches et des chemins de courant réels de chaque bloc. Orienter chaque composant pour raccourcir ses liaisons, limiter les croisements et dégager les départs. Rapprocher les composants associés des broches concernées. Minimiser la surface des boucles, préserver les retours et éviter les détours. Réserver les largeurs de cuivre et les changements de couche avant d’occuper les espaces libres. Éviter les regroupements par type qui éloignent les composants de leur fonction. Justifier les écarts importants au placement du fabricant.

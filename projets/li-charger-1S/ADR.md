@@ -136,5 +136,11 @@ Les anneaux de J1 en B8 sont sous le minimum JLCPCB en deux couches. L’utilisa
 ## ADR-043 — Sondes de multimètre (C2, accepté sur demande du 19 décembre 2026, remplace uniquement les TP de l’ADR-042)
 L’utilisateur demande la géométrie inspirée de TPICTTH09N pour centrer la pointe et réduire les dérivations. TP1 à TP24 passent sur une [pastille métallisée](libs/Li.pretty/Probe_PTH_090_030.kicad_mod) de 0,90 mm percée à 0,30 mm, sans pâte ni cercle blanc, ouverte des deux côtés et identifiée par signal. L’exclusion de la BOM et du placement machine est vérifiée. Les contacts pogo, les électrodes et les ancrages J1 restent conformes à l’ADR-042.
 
-## ADR-044 — Répartition du placement (C2, proposé)
-L’utilisateur n’a pas validé C1 à cause des sondes éloignées et des mesures traversant les bargraphes. C2 propose de placer l’affichage en haut et les prises de mesure à droite, de porter la carte à 98 × 96 mm et d’allonger les passages de puissance pour raccourcir les liaisons sensibles. Les [essais locaux](reports/C.pdf#page=3) laissent à vérifier la chute des rails, la dissipation et le routage global en deux couches.
+## ADR-044 — Répartition du placement (C2, non validé, repris par ADR-045)
+L’utilisateur n’a pas validé C1 à cause des sondes éloignées et des mesures traversant les bargraphes. C2 propose de placer l’affichage en haut et les prises de mesure à droite, de porter la carte à 98 × 96 mm et d’allonger les passages de puissance pour raccourcir les liaisons sensibles. Les essais locaux de `504a810` laissent à vérifier la chute des rails, la dissipation et le routage global en deux couches.
+
+## ADR-045 — Puissance et références locales (C3, proposé)
+C3 conserve la répartition C2 sur 98 × 96 mm, élargit les passages de puissance et rapproche les vias de masse du BQ24074. Les [14 contacts supplémentaires](reports/C.pdf#page=8) sont des pastilles propres au PCB sur des réseaux existants, exclues de la BOM et de la pose. Réserver TG2 au retour R9.2 et TG3 à celui de C11.2. Contrôler la continuité du plan et la dissipation réelle avant usage.
+
+## ADR-046 — Correspondance des 34 sorties LED (option distincte, proposée et non appliquée)
+La [permutation proposée](reports/C.pdf#page=9) réduit les croisements entre cathodes et conserve les positions et couleurs des voyants. C3 conserve la table de A et B8. Adopter cette option demanderait une revue de la correspondance validée en A et B, la mise à jour du schéma et de la commande logicielle puis une nouvelle revue du placement.

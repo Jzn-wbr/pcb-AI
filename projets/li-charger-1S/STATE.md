@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — 19 décembre 2026
 
-**Phase C · WAITING_APPROVAL — revue C2.** C1 `ca4d933` non validé. Révision proposée identifiée par le commit « Li-CHARGER 1S — placement C2, sondes traversantes et étude deux couches ». A validée sur `9cac176`, B8 sur `68f2c05`, [SPEC](SPEC.md) `da2bb06`. [Rapport B](reports/B.md), [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch).
+**Phase C · WAITING_APPROVAL — revue C3.** C1 `ca4d933` et C2 `504a810` non validées. Révision proposée identifiée par le commit « Li-CHARGER 1S — placement C3, puissance et références de mesure ». A validée sur `9cac176`, B8 sur `68f2c05`, [SPEC](SPEC.md) `da2bb06`. [Rapport B](reports/B.md), [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch).
 
-**Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux inchangés et 348 connexions ouvertes. Aucun routage sur la carte livrée.
+**Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux inchangés et 362 connexions ouvertes. Aucun routage sur la carte livrée.
 
-**Prochaine action.** Représenter la revue C2 avec la modification mécanique de B8 demandée pour les TP. Attendre l’accord sur C2 et ADR-044 avant D en session neuve. Préserver les sorties Kelvin, le tactile et les réservations User.1 et User.2. Le parcours de puissance s’allonge, contrôler la chute BAT et VBUS, les retours de courant et la continuité du verso. Les études locales ne valident ni le routage complet ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Présenter C3 et ADR-045 pour validation avec les sorties LED de B8. ADR-046 est une option indépendante, non adoptée. Si elle est demandée, revalider la correspondance en A et B avant adoption et reprendre C. Attendre l’accord avant D en session neuve. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Les essais locaux ne valident ni la thermique ni le routage intégral. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 19 décembre 2026
 
@@ -56,5 +56,6 @@
 - 19 décembre 2026, [ADR-042](ADR.md) accepté pour J1, E1–5, JTP1–6 et TP1–24. Les 36 champs Footprint ont été synchronisés, les 128 réseaux et la BOM sont inchangés.
 
 - 19 décembre 2026, C1 refusé. Adaptation des 24 points de multimètre et nouvelles consignes de placement demandées explicitement ([ADR-043](ADR.md)). C2 soumis à revue.
+- 19 décembre 2026, revue C2 sans accord. Demande de correction ciblée de la puissance, du chemin thermique, des références de mesure et d’étude des sorties LED. C3 en attente ([ADR-045 et 046](ADR.md)).
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
