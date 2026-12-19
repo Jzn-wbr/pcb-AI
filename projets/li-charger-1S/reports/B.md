@@ -2,7 +2,7 @@
 
 [Projet KiCad](../li-charger-1S.kicad_pro) · [Schéma éditable](../li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
-**B8 — Schéma prêt pour validation du prototype.** Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. Aucun passage en C sans accord. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
+**B8 — Schéma validé le 19 décembre 2026 sur `68f2c05`.** Architecture [A](A.md) validée sur `9cac176`, [spécification](../SPEC.md) révisée sur `da2bb06`. L’[ADR-039](../ADR.md#adr-039--maintien-des-diviseurs-cc-et-ts-b7-accepté-le-19-décembre-2026) confirme les valeurs des résistances CC et TS. Le placement peut commencer en phase C. Ni fabrication ni essai sur cellule réelle autorisés à ce stade.
 
 **Décisions de conception.** PC15 lit SW1A en entrée (ADR-040). Le montage U3/Q9/Q10 est conservé dans les deux ordres de branchement (ADR-041). Voir les [décisions](../ADR.md), la matrice et le plan de mesure. Ne modifier ni le schéma électrique ni la BOM sans accord.
 
@@ -117,6 +117,8 @@ Valeurs nominales hors indications contraires. Accès physique à confirmer en C
 - U5 créé selon [Lumissil, p. 16](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=16). Pas 0,40, largeur 0,25, longueur 1,00 sauf coins 0,80 mm. Rayon 0,125 mm généralisé aux extrémités des coins. EP 45 de 2,45 mm, quatre ouvertures de pâte de 0,95 mm, couverture 60 %. Relier 17 et 39 au pad par cuivre GND en C/D. La première ébauche à rayon générique donnait 0,1475 mm en coin. Après reprise du rayon constructeur et des longueurs, aucune violation sur U5.
 - PCB temporaire à deux couches, une occurrence de chaque empreinte. Profil partiel issu des [capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities), isolation CMS 0,15 mm et contrôle conservateur trou–cuivre 0,20 mm d’après NPTH–piste. SHA256 du projet d’essai inchangé avant/après DRC, `efdbdafc3cf9789a71f330ff983f4bcd401e3c09097ca0d1dd0607b09de4a853`. Aucun profil de production validé.
 - Deux avertissements de sérigraphie des références SOT-23 et SOT-23-5, à déplacer en C. Sept liaisons non routées attendues sur ce coupon entre fixations PH et contacts USB. Aucune erreur de géométrie sur les 20 empreintes. E1–5 restent à dessiner sous masque en C. Vérifier la polarité de J5 et l’écart PH signalé en A.
+
+Le 19 décembre 2026, après validation, 23 symboles et 20 empreintes ont été copiés à l’identique dans la [bibliothèque commune](../../../libraries/). KiCad 9.0.2 a exporté les 29 unités et les 20 empreintes en SVG. ERC sans violation et 128 réseaux inchangés. Le projet continue à utiliser ses copies locales.
 
 ## Références et décisions de B2 et B3 conservées
 
