@@ -123,3 +123,6 @@ L’utilisateur retient le HRO TYPE-C-31-M-12 et le lot AliExpress de 20 comme p
 
 ## ADR-039 — Maintien des diviseurs CC et TS (B7, accepté le 19 décembre 2026)
 L’utilisateur valide le maintien de R1/R4 à 5,36 kΩ, de R2/R5 à 43 kΩ et de R3/R6 à 100 kΩ pour CC1/CC2, ainsi que de R26 à 47 kΩ et R27 à 39 kΩ pour TS. Ces valeurs limitent le courant et préservent les rapports de mesure existants sans ajout de composant. Le calcul 2,04 V / 43 kΩ donne environ 47 µA pour une entrée à zéro aux valeurs nominales, sans établir le courant réellement injecté ni garantir le respect de VDD + 0,3 V. La décision porte sur les valeurs des résistances et laisse la qualification des séquences d’alimentation au [plan de vérification B](reports/B.md).
+
+## ADR-040 — Lecture de SW1 par PC15 (B7, accepté le 19 décembre 2026)
+L’utilisateur conserve le câblage de B7 avec PC15 en entrée pour lire SW1. La sortie forcée à zéro par une erreur de configuration reste hors du périmètre de protection retenu, car elle constitue un défaut distinct du gel du logiciel. Elle pourrait contourner SW1A si Q11 et Q12 conduisent. L’exigence de [SPEC §2 et §6](SPEC.md) reste applicable, avec vérification de CE haut en OFF même si le programme se fige pendant la charge.
