@@ -85,7 +85,7 @@ Grouper programmation et débogage. Donner ordre physique, directions, tension d
 
 ### B11 — Revue graphique obligatoire
 
-1. Exporter le PDF vectoriel et une image par feuille. Examiner chaque feuille entière puis les zones denses à taille de lecture.
+1. Exporter toutes les feuilles dans un seul PDF vectoriel, `reports/B.pdf`. Examiner chaque page du PDF en vue entière, puis les zones denses à taille de lecture. Générer uniquement `images/B.png` pour l’aperçu de la feuille principale. Ne pas générer d’images numérotées par feuille (`B-1.png`, `B-2.png`, etc.).
 2. Contrôler intersections textes, fils, symboles et cadres, extrémités, jonctions, croisements, orientations et régularité des circuits répétés.
 3. Lire références, valeurs, polarités et numéros. Confronter annotations et câblage.
 4. Automatiser les contrôles géométriques possibles et conserver l’inspection visuelle. Corriger, réexporter et réinspecter. Documenter contrôles, limites et inspections impossibles qui restent ouvertes avant validation.
@@ -111,7 +111,7 @@ Contrôler alimentation, protections, tensions, GPIO, reset et boot. Selon le pr
 
 ## Livrables
 
-Exporter le PDF et les images de toutes les feuilles et les inspecter selon B11. Après une réorganisation graphique, comparer les connexions broche par broche avant et après, y compris les interfaces hiérarchiques. Livrer la racine et toutes les sous-feuilles éditables, le projet, `reports/B.md`, les résultats ERC et les rendus.
+Inspecter toutes les feuilles selon B11. Après une réorganisation graphique, comparer les connexions broche par broche avant et après, y compris les interfaces hiérarchiques. Livrer la racine et toutes les sous-feuilles éditables, le projet, `reports/B.md`, les résultats ERC, `reports/B.pdf` et `images/B.png`. Dans le rapport, renvoyer aux pages du PDF pour les sous-feuilles.
 
 ## Après validation de la phase B
 
