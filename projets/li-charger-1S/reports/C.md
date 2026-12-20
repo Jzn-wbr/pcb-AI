@@ -1,22 +1,22 @@
-# C5 — Placement du 20 décembre 2026
+# C6 — Placement du 20 décembre 2026
 
-[Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 11 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 047](../ADR.md)
+[Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 11 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 048](../ADR.md)
 
-**A/B10 et C5 validés le 20 décembre 2026 sur `cfc6bc1`.** Base B9/C4 validée sur `a4ae8bf`. À la demande de l’utilisateur, remplacement des quatre réseaux de résistances par seize 0603 de 10 kΩ ±1 %. Les 128 réseaux électriques sont équivalents après substitution. [BOM](../BOM.csv) mise à jour. Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C4. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
+**A/B11 et C6 en revue sur la base B10/C5 validée sur `cfc6bc1`.** Voir [B11](B.md), [brochage](MCU.csv) et [BOM](../BOM.csv). Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **360 connexions ouvertes**. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
 
-## Implantation des rappels
+## Réduction des croisements à placement fixe
 
-[Les 16 mesures avant et après](C.pdf#page=11) utilisent les centres des pastilles de signal. Les seize distances diminuent. R43 et R44 rejoignent les grilles de Q6 et Q8 à 2,1 mm au lieu de 8,9 et 18,7 mm. Pour les intercaler entre commande et puissance, Q5 et Q7 se décalent de 1,7 mm vers la droite, Q7 aussi de 1 mm vers le bas. La liaison Q5.3 → Q6.1 passe de 2,4 à 4,1 mm. La [copie d’essai](C.pdf#page=3) relie ces trois plages au recto sans via. Préserver le passage de 0,12 mm autour de Q4.2. Les autres composants conservés restent en place.
+[Montage et brochage](C.pdf#page=11). De C5 à C6, la liaison U4–SW3 passe de 63,4 à 53,0 mm grâce à PB13 et au second pôle. PB3–R57 sur ISET3 passe de 20,2 à 15,8 mm et U4–EN2 sur USB_REQ de 43,0 à 38,2 mm. En contrepartie U4–Q7 sur LOAD_EN passe de 34,0 à 37,8 mm. Les branches vers R48 et Q5 ne changent pas. Ce détour sur une commande statique permet de raccourcir USB_REQ et de réduire les croisements sans déplacer la puissance. Vérifier les fronts au démarrage.
 
-R45 se rapproche de PB2, R54–57 des grilles de consigne. R46–49 suivent leurs commandes. R50–52 se rapprochent de U1 et R53 de Q12. Préserver le passage des signaux entre le bloc de mesure et U5. Les 16 paires de bornes sont contrôlées au schéma. Les essais de pistes sont partiels.
+R56 reste près de Q15. Le rappel de BOOT1 est maintenant à 26,8 mm de PB2 au lieu de 13,3 mm pour R45. Protéger ce trajet des signaux commutés et contrôler son niveau au reset. Les chemins Kelvin, le tactile, les LED et les réservations thermiques sont inchangés. Hors GND et VLOG, le chevelu passe de 260 à 236 croisements. Les résultats ne prédisent pas le nombre de vias.
 
 ## Puissance et retour (§2, §3, §5)
 
 C1 `ca4d933` regroupait J1, U1 et J5 mais interposait les LED entre le shunt et le MCU. R9.1 → R28.1 mesurait 47,4 mm. C2 a séparé les ports pour ramener cette mesure à 5,3 mm et dégager le tactile. C3 garde cette organisation sur 98 × 96 mm. Un décalage de U1 de 10 mm vers l’USB ramènerait J1.A9 → IN de 27,6 à 17,7 mm en ligne droite mais allongerait BAT2 → J5.2 de 55,0 à 64,8 mm. Vers la batterie, ces valeurs deviendraient 37,5 et 45,3 mm et OUT11 → Q6.2 passerait de 22,4 à 29,6 mm. Ces variantes géométriques reportent les pertes d’un rail sur l’autre.
 
-**Choix C3 maintenus en C5.** Rotation et déplacement de D3, dégagement par R13/14 et R19, décalage de Q1, R7/8 et Q3/4 pour élargir VBUS. [Essai local simultané](C.pdf#page=3) sur copie, 322 segments et 51 vias. Le tableau compare des chemins sur les deux copies, en comptant les sorties étroites des boîtiers. Cuivre nominal 35 µm à 20 °C, R ≈ 0,493 mΩ × somme des longueurs divisées par leurs largeurs. Un seul départ compté par rail pour comparer à géométrie équivalente, A9, BAT2 et OUT10. L’essai C3 relie aussi A4, BAT3 et OUT11.
+**Choix C3 maintenus en C6.** Rotation et déplacement de D3, dégagement par R13/14 et R19, décalage de Q1, R7/8 et Q3/4 pour élargir VBUS. [Essai local simultané](C.pdf#page=3) sur copie, 316 segments et 50 vias. Le tableau compare des chemins sur les deux copies, en comptant les sorties étroites des boîtiers. Cuivre nominal 35 µm à 20 °C, R ≈ 0,493 mΩ × somme des longueurs divisées par leurs largeurs. Un seul départ compté par rail pour comparer à géométrie équivalente, A9, BAT2 et OUT10. L’essai C3 relie aussi A4, BAT3 et OUT11.
 
-| Trajet cuivre | Longueur C2 → C5, mm | Résistance C2 → C5, mΩ | Chute C2 → C5 à 1,5 A |
+| Trajet cuivre | Longueur C2 → C6, mm | Résistance C2 → C6, mΩ | Chute C2 → C6 à 1,5 A |
 |---|---:|---:|---:|
 | J1.A9 → C1 → IN13 | 36,5 → 36,3 | 22,2 → 14,4 | 33,3 → 21,7 mV |
 | BAT2 → C2–4 → D3 → J5.2 | 62,3 → 61,1 | 26,4 → 17,9 | 39,6 → 26,8 mV |
@@ -38,23 +38,23 @@ Les départs de R50 et R52 divisent la zone recto historique de 16 × 11 mm. Dan
 
 ## Mesures et routabilité (§2, §3 et §7)
 
-| Critère | Contrôle C2 → C5 et marge |
+| Critère | Contrôle C2 → C6 et marge |
 |---|---|
 | [Kelvin, page 5](C.pdf#page=5) | R9 vers R28 et R31 inchangés à 5,3 et 2,8 mm. Départs recto indépendants de Q9 et des vias de puissance. R9.2 → VSSA reste à 12,5 mm. 1 mV parasite représente 50 mA. |
 | Batterie et réglages | J5 vers R32 et R34, 16,4 et 23,1 mm, groupés au verso. TP6, 9, 10 et 11 à 2,9, 1,8, 1,8 et 3,3 mm. TP2 passe de 7,5 à 10,8 mm de A4 pour tomber sur la bande VBUS. TP3 sur BAT. |
 | [27 paires, page 8](C.pdf#page=8) | TG2 marqué G et TG3 rejoignent uniquement R9.2 et C11.2 au recto. Reproduire les exclusions de remplissage au verso, carrés de 1,46 mm centrés sur ces deux prises. Vérifier TG2–TG3 à pleine charge. Ne pas prendre le retour de puissance sur ces contacts. |
 | Programmation et dynamique | TG5 près de IO et CLK. Pour le contrôle simultané de POL et VGS, utiliser TP15–TG4 et TM1–TM2 avec voies différentielles isolées. G9 et S9 à 1,94 et 3,76 mm des plages de Q9. S9, SH+ et BAT− ne sont pas des masses. |
-| [Chevelu page 2](C.pdf#page=2) | Arbres couvrants minimaux euclidiens, croisements stricts entre réseaux. De C4 à C5, 3 281 → 3 196 mm et 547 → 476 croisements pour 362 segments. |
-| [Deux couches page 6](C.pdf#page=6) | Copie avec zones remplies, 0 violation et 189 connexions ouvertes. Autre copie sans remplissage, 61 sorties supplémentaires à 0,12 mm et trois vias sous U4. 61 extrémités et 40 vias en attente, 233 connexions ouvertes, aucun conflit d’isolement. Jeu QFN de 0,15 mm. Routage global encore à démontrer. |
+| [Chevelu page 2](C.pdf#page=2) | Arbres couvrants minimaux euclidiens, croisements stricts entre réseaux. De C5 à C6, 3 196 → 3 169 mm et 476 → 439 croisements pour 362 → 360 segments. |
+| [Deux couches page 6](C.pdf#page=6) | Copie avec zones remplies, 0 violation et 189 connexions ouvertes. Autre copie sans remplissage, 61 sorties supplémentaires à 0,12 mm et trois vias sous U4. 61 extrémités et 39 vias en attente, 232 connexions ouvertes, aucun conflit d’isolement. Jeu QFN de 0,15 mm. Routage global encore à démontrer. |
 
-**[Permutation LED appliquée, page 9](C.pdf#page=9).** U5 conserve son orientation. Les quatre rotations en B8 donnaient 148, 198, 203 ou 141 croisements entre cathodes. La permutation demandée ramène les segments directs à 722,8 mm contre 762,8 et à 0 croisement mutuel contre 148. Les obstacles, anodes et sorties du QFN imposeront des détours. Aucun gain en vias garanti. Après synchronisation, comparer les 34 sorties à [LED.csv](LED.csv) et conserver les contacts TG et TM. Les essais locaux de puissance et de sortie des boîtiers ont été rejoués. Contrôle STEP refait sur C5.
+**[Permutation LED appliquée, page 9](C.pdf#page=9).** U5 conserve son orientation. Les quatre rotations en B8 donnaient 148, 198, 203 ou 141 croisements entre cathodes. La permutation demandée ramène les segments directs à 722,8 mm contre 762,8 et à 0 croisement mutuel contre 148. Les obstacles, anodes et sorties du QFN imposeront des détours. Aucun gain en vias garanti. Après synchronisation, comparer les 34 sorties à [LED.csv](LED.csv) et conserver les contacts TG et TM. Les essais locaux de puissance et de sortie des boîtiers ont été rejoués. Contrôle STEP refait sur C6.
 
 - **Tactile.** [WCH p. 2](https://www.wch.cn/uploads/file/20181221/1545374322193831.pdf#page=2) et [SinOne p. 13](https://www.socmcu.com/upfile/SinOne%20TouchKey%20MCU%20Hardware%20Development%20Note%20V1.0.pdf#page=13). E1–5 sous masque, 59,2 × 10 mm, pas 11,6 mm et entrefer oblique ≈1,02 mm. Essai PA0–3/5 à 0,14 mm, au recto, sans croisement des touches. TKEY réserve le corps sur les deux faces, entrée par 0,5 mm en haut. Exclure les autres réseaux de cette bande et des départs, écarter la masse de plus de 1 mm dès que possible et retirer le remplissage d’essai au voisinage des entrées tactiles. Vérifier sensibilité, parasites, humidité, usure et ESD avant usage.
 ## Annexes de contrôle et de reprise
 
 ### Assemblage, accès et limites (§3, §6–10)
 
-[Plan page 1](C.pdf#page=1), 196 repères, 80 références sérigraphiées et 38 prises identifiées. [Sondes selon la demande utilisateur](../libs/Li.pretty/Probe_PTH_090_030.kicad_mod), cuivre Ø0,90, perçage métallisé Ø0,30, anneau 0,30, masque ouvert des deux côtés, sans pâte ni cercle. Exclusion BOM contrôlée et 143 pièces au recto dans l’export de position. JLCPCB recommande au moins 0,5 mm pour réduire le risque de bouchage. Contrôler le centrage après HASL et ne pas compter sur un trou toujours libre. BAT− et SH+ ne sont pas GND. Les six pogo Ø1 au pas 1,27 mm gardent GND, VLOG en mesure, TX, RX, BOOT0 et NRST.
+[Plan page 1](C.pdf#page=1), 195 repères, 79 références sérigraphiées et 38 prises identifiées. [Sondes selon la demande utilisateur](../libs/Li.pretty/Probe_PTH_090_030.kicad_mod), cuivre Ø0,90, perçage métallisé Ø0,30, anneau 0,30, masque ouvert des deux côtés, sans pâte ni cercle. Exclusion BOM contrôlée et 142 pièces au recto dans l’export de position. JLCPCB recommande au moins 0,5 mm pour réduire le risque de bouchage. Contrôler le centrage après HASL et ne pas compter sur un trou toujours libre. BAT− et SH+ ne sont pas GND. Les six pogo Ø1 au pas 1,27 mm gardent GND, VLOG en mesure, TX, RX, BOOT0 et NRST.
 
 - USB à gauche, [plan HRO](../sources/TYPE-C-31-M-12.pdf), anneaux 0,20 mm. PH à droite, [plan JST p. 3](https://s3.amazonaws.com/snapeda/datasheet/S2B-PH-SM4-TB_JST.pdf#page=3), 2 rouge en haut et 1 noir en bas. Confirmer la [photo](../images/PH-reference.png), la polarité réelle au multimètre et l’écart de 0,20 mm de A. [Glissières](../images/MSS22D18.avif), gauche/droite SW1 OFF/ON, SW2 ON/BYPASS, SW3 I-SET/I-REAL. Contrôler course de 2 mm et coupure avant fermeture.
 - Gabarits hypothétiques en projection sur l’assemblage STEP, câbles droits vers l’extérieur ou verticaux. Fiche USB de largeur 14 mm, PH de 9 mm, contreparties verticales de 6,6 × 6,6 mm, intervalle minimal 1,84 mm entre gabarits. Vérifier les surmoulages, rayons de courbure et corps de sonde réels. Quatre trous M3 Ø3,2, axes à 4 mm des bords, entraxes 90 × 88 mm. Rondelle ou outil Ø7 laisse 0,5 mm au bord et 3,06 mm aux composants. Maintenir le cuivre hors des appuis de vis et entretoises.
@@ -73,16 +73,4 @@ Aucun fichier importable officiel identifié. [kicad-druid, commit 8af046d](http
 
 [Modèles locaux](../libs/3d/) du 19 décembre 2026. Quatorze modèles KiCad Debian 9.0.2-1 sous [CC BY-SA 4.0 avec exception](https://www.kicad.org/libraries/license/), noms des empreintes sauf U1, WQFN générique 3 × 3 à EP 1,60 au lieu de 1,68. Passifs, barrettes, LED et boîtiers génériques indicatifs. J1 [C165948](https://www.lcsc.com/product-detail/C165948.html) et U5 [C246443](https://www.lcsc.com/product-detail/C246443.html) via easyeda2kicad 1.0.1, licence spécifique non établie. Modèle USB tourné de 180° dans l’empreinte avec décalage Y −1,08 mm pour aligner les ancrages, dépassement frontal de 0,49 mm. U5 repère au nord-est. Modèles simplifiés locaux de J5 et SW1–3 selon les plans ci-dessus, sans détail de détrompage. Corps de sonde externe, vis et câbles non représentés.
 
-Export temporaire `kicad-cli pcb export step` relu avec Open Cascade 8.0.1.1. 143 occurrences de composants, carte séparée, aucune intersection volumique des boîtes englobantes entre composants. Intersection solide J1/carte calculée nulle. Hauteur indicative au-dessus du PCB de 9,3 mm aux barrettes, 5,5 mm aux glissières et 4,8 mm au PH. Inspection des trois rendus. Audit de portabilité des neuf feuilles et des chemins locaux sans dépendance manquante. Seuls les perçages, sondes de test, pogo et électrodes sont dépourvus de corps 3D. Aucun essai physique. Maintenir les restrictions et essais sur émulateur de B avant toute cellule.
-
-## Variantes après validation
-
-Étude géométrique du 20 décembre, sans modification de C5. À placement fixe, même méthode que page 2, 476 croisements et 3 196 mm. En excluant GND et VLOG, 260 croisements. Les valeurs ci-dessous sont des scénarios indépendants ou cumulés comme indiqué.
-
-| Variante | Croisements | Hors GND et VLOG | Longueur totale |
-|---|---:|---:|---:|
-| PB13 lit SW3 et PB3 pilote ISET3 | 456 | 245 | 3 186,6 mm |
-| Idem avec SW3 sur 5–6 au lieu de 2–3 | 456 | 245 | 3 175,2 mm |
-| Les deux précédentes avec PD1 sur LOAD_EN et PB8 sur USB_REQ | 447 | 239 | 3 174,2 mm |
-
-[CH32V203, table des broches](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf#page=22). Avant adoption, revoir le firmware et les essais au reset. PB13 en entrée avec rappel haut, TIM1_CH1N désactivé, PB3 à zéro avant activation de la sortie, R57 conservée. Vérifier les états de la ROM et la consigne à 100 mA. L’échange PD1/PB8 nécessite aussi de requalifier la séquence avant remappage de PD1 et l’autorisation USB. Conserver PB12/BKIN, PA8/ARM_REQ et PC15. Aucun gain en vias démontré. Les 476 croisements du chevelu incluent les retours de masse modélisés par segments. Toute adoption demande une nouvelle validation.
+Export temporaire `kicad-cli pcb export step` relu avec Open Cascade 8.0.1.1. 142 occurrences de composants, carte séparée, aucune intersection volumique des boîtes englobantes entre composants. Intersection solide J1/carte calculée nulle. Hauteur indicative au-dessus du PCB de 9,3 mm aux barrettes, 5,5 mm aux glissières et 4,8 mm au PH. Inspection des trois rendus. Audit de portabilité des neuf feuilles et des chemins locaux sans dépendance manquante. Seuls les perçages, sondes de test, pogo et électrodes sont dépourvus de corps 3D. Aucun essai physique. Maintenir les restrictions et essais sur émulateur de B avant toute cellule.

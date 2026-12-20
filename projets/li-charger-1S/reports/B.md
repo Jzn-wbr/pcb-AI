@@ -1,4 +1,4 @@
-# B10 — Schéma électrique du 20 décembre 2026
+# B11 — Schéma électrique du 20 décembre 2026
 
 [Projet KiCad](../li-charger-1S.kicad_pro) · [Schéma éditable](../li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
@@ -8,11 +8,21 @@
 
 **Suivi C1 à C3.** Le 19 décembre 2026, les 36 affectations mécaniques de C1 ont été acceptées et appliquées au schéma. Depuis C2 (`504a810`), la demande de points traversants remplace les seules empreintes de TP1 à TP24 (ADR-043). Les contrôles de B8 ci-dessous décrivent la révision historique. Les 128 réseaux et la BOM restent identiques. Les [contacts complémentaires de C3](C.pdf#page=8) sont propres au PCB. Ils permettent notamment de reprendre R9.2 et VSSA sans sonder U4.
 
+## B11 — Modification ciblée à valider avec A et C6
+
+[Brochage à utiliser](MCU.csv) et [plan de montage](C.pdf#page=11). Sur le [CH32V203 LQFP48](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf#page=22), PB3 commande ISET3 via la grille de Q16. PB13 lit SW3.5 avec rappel haut interne. Garder TIM1_CH1N désactivé pour éviter une sortie en court-circuit sur SW3.6 à GND en I-REAL. En I-SET le commun rejoint 4 flottant. Laisser 1–3 libres. Vérifier ces deux positions sur le lot.
+
+PB8 pilote USB_REQ (R47, Q2 et EN2), PD1 pilote LOAD_EN (R48, Q5 et Q7). Garder I²C sur PB6/7, PB12 en BKIN, PA8 en ARM_REQ et PC15 en lecture. Horloge interne, activer PD0PD1_RM dans AFIO_PCFR1 ([WCH §10.2.11.2](https://ch32-riscv-ug.github.io/CH32V20x/datasheet_en/CH32FV2x_V3xRM.PDF#page=135)). Précharger les sorties à zéro avant activation. Maintenir USB_REQ bas jusqu’à qualification CC et PGOOD, LOAD_EN bas jusqu’à stabilisation, ISET à 0000 au démarrage. Aucun firmware dans le projet. Adapter le logiciel avant essai.
+
+R56 seule à ±1 % donne 4 940,1 à 5 039,9 Ω contre 4 950 à 5 050 Ω en B10. Écart nominal −0,2 %, courant de rappel à 3,3 V de 0,661 contre 0,660 mA. Contrôler sur émulateur limité les rampes, le reset, le passage en ROM et le remappage GPIO. Vérifier PB2 bas avant libération de NRST en programmation et l’absence de commande prématurée.
+
+Les 128 ensembles de bornes exportés en XML correspondent à B10 après échanges U4.26/39 et 6/45, SW3.2/5 et 3/6, et retrait de R45. ERC et parité sans écart. Les essais physiques restent ouverts.
+
 ## B10 — Rappels individuels validés le 20 décembre 2026 sur `cfc6bc1`
 
-À la demande de l’utilisateur, les quatre boîtiers de résistances indisponibles sont remplacés par 16 résistances 10 kΩ ±1 % 0603. La [BOM](../BOM.csv) contient désormais 18 pièces de cette valeur avec le BYPASS et BOOT0. Voir les feuilles [3](B.pdf#page=3), [4](B.pdf#page=4) et [6](B.pdf#page=6) et les [16 correspondances](C.pdf#page=11). Aucun changement de commande, de polarité ou de firmware.
+À la demande de l’utilisateur, les quatre boîtiers de résistances indisponibles sont remplacés par 16 résistances 10 kΩ ±1 % 0603. La [BOM](../BOM.csv) comptait alors 18 pièces de cette valeur avec le BYPASS et BOOT0. Voir les feuilles [3](B.pdf#page=3), [4](B.pdf#page=4) et [6](B.pdf#page=6). Aucun changement de commande, de polarité ou de firmware.
 
-Comparaison XML avec B9 sur les 128 réseaux. Pour chaque ancien boîtier numéro i et voie j de 1 à 4, les broches j et 9−j correspondent respectivement à 1 et 2 de R(41 + 4 × (i−1) + j). Les ensembles de connexions sont identiques après cette substitution. R45 et R56 donnent ensemble 4,95 à 5,05 kΩ au lieu de 4,75 à 5,25 kΩ. KiCad 9.0.2, ERC vierge. Les validations antérieures restent historiques pour les éléments remplacés.
+Comparaison XML avec B9 sur les 128 réseaux. Pour chaque ancien boîtier numéro i et voie j de 1 à 4, les broches j et 9−j correspondent respectivement à 1 et 2 de R(41 + 4 × (i−1) + j). Les ensembles de connexions sont identiques après cette substitution. R45 et R56 donnaient ensemble 4,95 à 5,05 kΩ au lieu de 4,75 à 5,25 kΩ. KiCad 9.0.2, ERC vierge. Les validations antérieures restent historiques pour les éléments remplacés.
 
 ## B9 — Correspondance de l’affichage
 
@@ -49,9 +59,9 @@ VLOG reste le rail logique permanent de 3,3 V, distinct de 3V3_EXT. VSSA est sur
 | [8](B.pdf#page=8) | Pilote et 34 LED |
 | [9](B.pdf#page=9) | U4B et U4C, TP13 courant et TP14 tension |
 
-En C, garder accessibles C11–14 dont C11 sur VDDA, les deux extrémités de R9 et les testpoints. Voir les [circuits de référence et justifications par bloc](A.md) et [ADR-033 à 041](../ADR.md). Les correspondances importantes pour le firmware sont V_ADC4 = PA4, I_ADC9 = PB1, V_P/V_N = PB14/PB10, I_P/I_N = PB15/PB11, MODE = PB3 et RESET_N = NRST. JTP1 à JTP6 suivent l’ordre GND, VLOG en mesure, TX, RX, BOOT0, reset.
+En C, garder accessibles C11–14 dont C11 sur VDDA, les deux extrémités de R9 et les testpoints. Voir les [circuits de référence et justifications par bloc](A.md) et [ADR-033 à 041](../ADR.md). Les correspondances importantes pour le firmware sont V_ADC4 = PA4, I_ADC9 = PB1, V_P/V_N = PB14/PB10, I_P/I_N = PB15/PB11, MODE = PB13 et RESET_N = NRST. JTP1 à JTP6 suivent l’ordre GND, VLOG en mesure, TX, RX, BOOT0, reset.
 
-Deux circuits principaux U1 et U4, trois auxiliaires U2, U3 et U5, aucun ajout de fonction. Résistances individuelles ±1 %. D1 protège les CC. 48 références, 143 pièces à monter et une sonde externe par carte. Compléter le total partiel de A après cotation des 0805 et de J1.
+Deux circuits principaux U1 et U4, trois auxiliaires U2, U3 et U5, aucun ajout de fonction. Résistances individuelles ±1 %. D1 protège les CC. 49 références, 142 pièces à monter et une sonde externe par carte. Compléter le total partiel de A après cotation des 0805 et de J1.
 
 - C2–C7, trois 10 µF 0603 par rail. D’après la [courbe TDK](https://media.distrelec.com/Web/Downloads/_t/ds/C1608X5R1A106K080AC_eng_tds.pdf) exploitée en A, à 4,5 V deux pièces donnent environ 5,6 µF. Avec les facteurs indicatifs de tolérance et de température, 5,6 × 0,90 × 0,85 = 4,28 µF, sous les 4,7 µF de TI. Trois donnent environ 6,43 µF dans ce calcul et 37,95 µF au nominal majoré, sous 47 µF. Contrôler la capacité réelle et le vieillissement du lot.
 - C1, C8, C9 et C15 passent en [2,2 µF 0805 X7R](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1C225K125AB). 1 µF nominal à −10 % est déjà sous 1 µF. Avec 2,2 µF, les mêmes facteurs laissent 1,68 µF avant polarisation. Vérifier une rétention ≥60 % au point de fonctionnement. Conserver les six 100 nF.
@@ -72,7 +82,7 @@ Deux circuits principaux U1 et U4, trois auxiliaires U2, U3 et U5, aucun ajout d
 | U1 ↔ U4, reset, programme absent ou figé | PGOOD_N et CHG_N à drain ouvert, rappels à VLOG. USB_REQ vers EN2, USB_3A_SEL vers Q1, ISET0–3 vers Q13–16, ARM_REQ vers Q12, LOAD_EN vers Q5/Q7. Vérifier les rappels, y compris avant remappage de PD0/1. Le gel du cœur conserve les niveaux déjà commandés. | Vérifier OFF et réarmement |
 | SW1, SYS_RAW et VLOG | PC15 en entrée lit ON = 0 et OFF = 1 sous VLOG. En OFF, SW1A ouvre le retour de Q11/Q12 et R50 ramène CHG_CE_N à SYS_RAW. Vérifier TP12 haut en passant sur OFF avec le logiciel figé en charge. | Montage accepté (ADR-040). Essai sur émulateur |
 | Perte et retour VBUS sur batterie | PGOOD_N haut vers PB12 doit désarmer TIM1. Une coupure non signalée peut laisser ARM_REQ actif. Vérifier aussi la sortie J2 pendant le délai logiciel. | Essai obligatoire, séquence ci-dessous |
-| VLOG commun à U3/U4/U5 | Aucun décalage de rail nominal. Les seuils de fonctionnement diffèrent. R41 maintient SDB bas, SDA/SCL remontent via 4,7 kΩ. Vérifier que le bus reste inactif sous 2,7 V. SW3 exige un rappel interne sur PB3. | Vérifier brown-out et affichage |
+| VLOG commun à U3/U4/U5 | Aucun décalage de rail nominal. Les seuils de fonctionnement diffèrent. R41 maintient SDB bas, SDA/SCL remontent via 4,7 kΩ. Vérifier que le bus reste inactif sous 2,7 V. SW3 exige un rappel interne sur PB13. | Vérifier brown-out et affichage |
 | UART, BOOT0, NRST et SWD externes | Hors VLOG, adaptateur déconnecté ou sorties haute impédance, y compris RX cible, reset et horloge. JTP2 référence seule. Pas de protection déduite du mode FT. | Condition de mise en service |
 | J2/J3/J4, retour externe, surcharge ou court-circuit | Ne jamais les alimenter. Q6 et Q8 peuvent réalimenter la carte. Voir analyse détaillée des trois PTC et des réessais. Maintenir SYS à 350 mA comme objectif selon ADR-037. | Tenue non démontrée avant usage |
 
@@ -148,7 +158,7 @@ Le 19 décembre 2026, après validation, 23 symboles et 20 empreintes ont été 
 
 **Achat.** [Lot AliExpress de 20](https://www.aliexpress.com/item/1005009843192571.html) retenu comme piste d’achat, [5,03 USD indexés](https://uk.pricearchive.org/aliexpress.com/item/1005009843192571) au 18 décembre 2026, environ 0,25 USD pièce hors port. Prix CHF, disponibilité et conformité du lot au plan HRO à confirmer avant fabrication. Aucune commande. SHA256 du PDF HRO archivé le 18 décembre 2026, licence non précisée, `6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e`.
 
-**Perte USB, §2 et §4.** [WCH RM V2.5, table 1-1 et §14.3.7](https://ch32-riscv-ug.github.io/CH32V20x/datasheet_en/CH32FV2x_V3xRM.PDF#page=214) et [TI §9.3.5.7](../sources/bq24074.pdf). PGOOD_N reste lu sur PC13 et rejoint PB12/TIM1_BKIN. ISET2 passe à PB2/BOOT1, R45 et R56 en parallèle donnent 5 kΩ. Flash si BOOT0 bas, quel que soit PB2. En programmation, CHARGE OFF, attendre PB2 bas avant de libérer NRST avec BOOT0 haut. Initialiser tous les bits ISET à zéro.
+**Perte USB, §2 et §4.** [WCH RM V2.5, table 1-1 et §14.3.7](https://ch32-riscv-ug.github.io/CH32V20x/datasheet_en/CH32FV2x_V3xRM.PDF#page=214) et [TI §9.3.5.7](../sources/bq24074.pdf). PGOOD_N reste lu sur PC13 et rejoint PB12/TIM1_BKIN. ISET2 passe à PB2/BOOT1, R56 seule donne 4,99 kΩ en B11. Flash si BOOT0 bas, quel que soit PB2. En programmation, CHARGE OFF, attendre PB2 bas avant de libérer NRST avec BOOT0 haut. Initialiser tous les bits ISET à zéro.
 
 1. Conserver PA8 bas jusqu’à configuration et relecture de TIM1 sans remappage. PB12 entrée flottante avec rappel externe, BKE = BKP = 1, AOE = 0, OSSI = 1, OIS1 = 0, MOE = 0. PA8 en sortie alternative TIM1_CH1 active haut, canal forcé actif derrière MOE, CH1N désactivée. Aucun DMA sur MOE. Activer le watchdog.
 2. Une perte signalée par PGOOD_N haut efface MOE de façon asynchrone, même si le cœur est bloqué. Le retour bas ne le réactive pas. Conserver le drapeau BIF jusqu’au traitement, invalider l’autorisation et remettre la consigne à 100 mA une seule fois. Effacer BIF seulement en OFF sous USB de nouveau valide. Refaire les contrôles, puis armer sur un nouveau ON. Vérifier BIF avant et après écriture de MOE et désarmer au moindre doute.

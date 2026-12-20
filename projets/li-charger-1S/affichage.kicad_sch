@@ -1,5 +1,5 @@
 (kicad_sch(version 20250114)(generator "eeschema")(uuid "5ae2946e-5224-5faf-ac06-4fbf889f439b")(paper "A3")
-(title_block(title "Affichage à courant constant")(date "2026-12-20")(rev "B10")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
+(title_block(title "Affichage à courant constant")(date "2026-12-20")(rev "B11")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
 (lib_symbols (symbol "Li:C"
 		(pin_numbers
 			(hide yes)
@@ -772,7 +772,7 @@
 (text "OUT16–30"(exclude_from_sim no)(at 224.79 120.65 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "ac9f84ba-c6f2-579d-826f-f2cbcc61e4cc"))
 (text "ÉTATS"(exclude_from_sim no)(at 224.79 196.85 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "584cb7ea-93ff-55e4-aef2-9a1bc78929b6"))
 (text "08   /   Affichage à courant constant"(exclude_from_sim no)(at 15.24 22.86 0)(effects(font(size 3.5 3.5))(justify left bottom))(uuid "e9db28ba-032e-556e-87c1-c7a552b860b7"))
-(text "Li-CHARGER   /   B10     •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "67aafc63-73e1-53f2-858e-2753d9b53e47"))
+(text "Li-CHARGER   /   B11     •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "67aafc63-73e1-53f2-858e-2753d9b53e47"))
 (polyline(pts(xy 274.32 29.21)(xy 403.86 29.21))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "f1099049-b9fe-56b9-b6f2-4ac08bdd1e9c"))
 (polyline(pts(xy 274.32 83.82)(xy 403.86 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "32decc3d-78b8-5d04-85d8-776bc4c050b2"))
 (polyline(pts(xy 274.32 29.21)(xy 274.32 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "249f214a-42bb-555e-a607-74b5150f83c6"))

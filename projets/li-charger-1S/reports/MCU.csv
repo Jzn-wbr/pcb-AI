@@ -4,7 +4,7 @@ broche,nom,affectation,sens
 3,PC14,CHG_N,in
 4,PC15,CHARGE_ON_N,in
 5,PD0,ISET0,out
-6,PD1,USB_REQ,out
+6,PD1,LOAD_EN,out
 7,NRST,RESET_N,pogo
 8,VSSA,GND,alim
 9,VDDA,VLOG,alim
@@ -24,7 +24,7 @@ broche,nom,affectation,sens
 23,VSS_1,GND,alim
 24,VDD_IO_1,VLOG,alim
 25,PB12,PGOOD_N,in
-26,PB13,ISET3,out
+26,PB13,AFFICHAGE_MODE,in
 27,PB14,OPA2_CH0P,analogique
 28,PB15,OPA1_CH0P,analogique
 29,PA8,ARM_REQ,out
@@ -37,13 +37,13 @@ broche,nom,affectation,sens
 36,VDD_2,VLOG,alim
 37,PA14,SWCLK,debug
 38,PA15,LED_SDB,out
-39,PB3,AFFICHAGE_MODE,in
+39,PB3,ISET3,out
 40,PB4,ISET1,out
 41,PB5,POL_OK,in
 42,PB6,I2C_SCL,bidir
 43,PB7,I2C_SDA,bidir
 44,BOOT0,BOOT0_SEL_0603_10k_GND,pogo
-45,PB8,LOAD_EN,out
+45,PB8,USB_REQ,out
 46,PB9,USB_3A_SEL,out
 47,VSS_3,GND,alim
 48,VDD_IO_3,VLOG,alim

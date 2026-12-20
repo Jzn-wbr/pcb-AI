@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — Architecture pour le schéma
 
-> **Mise à jour B10 du 20 décembre 2026.** Pour la révision de prototype validée, voir [rapport B](B.md) et [brochage actualisé](MCU.csv). Les valeurs de découplage, J1, la commande TIM1, ISET2 et le réseau OPA2 ci-dessous décrivent la base A initiale.
+> **Mise à jour B11 du 20 décembre 2026.** Pour la révision de prototype en revue, voir [rapport B](B.md) et [brochage actualisé](MCU.csv). Les valeurs de découplage, J1, la commande TIM1, ISET2 et le réseau OPA2 ci-dessous décrivent la base A initiale.
 
 **Phase A · revue du 18 décembre 2026.** Deux circuits principaux, trois auxiliaires et une protection ESD à diodes. Base validée en A. La substitution de résistances est validée avec B10 et C5 sur `cfc6bc1`. Aucun essai matériel effectué.
 
@@ -19,20 +19,20 @@ Lire [SPEC.md](../SPEC.md), la [BOM](../BOM.csv) et les [48 broches](MCU.csv) av
 ## MCU, programmation et affichage (§2 à 4)
 
 - [WCH §2.5.2 et §2.5.22](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf). VLOG vers VBAT du MCU, VDD, VDD_IO et VDDA, VSSA/VSS à GND. Quatre 100 nF locaux dont VDDA. Horloge interne, remapper PD0/1, réserver PA13/14 au débogage. Alterner ADC et TKEY PA0/1/2/3/5, OPA maintenus. Interpoler le centre de pression selon §2.
-- **Boot.** BOOT0 (44) vers GND par une 10 kΩ 0603 à ±1 % dédiée pour démarrer sur Flash. PB2/BOOT1 (20) vers GND par R45 et R56 de 10 kΩ en parallèle. Depuis B8, PB2 commande ISET2 après démarrage. Pour la ROM, USB présent et CHARGE OFF, lever BOOT0 à VLOG au reset. USART1 PA9 TX et PA10 RX croisés, 3,3 V, haute impédance hors tension. VLOG en mesure seule. Sous Debian, [wchisp en série](https://github.com/ch32-rs/wchisp/blob/main/README.md) pour identifier, écrire et vérifier. Relâcher BOOT0 puis reset.
+- **Boot.** BOOT0 (44) vers GND par une 10 kΩ 0603 à ±1 % dédiée pour démarrer sur Flash. PB2/BOOT1 (20) vers GND par R56 de 4,99 kΩ ±1 %. Depuis B8, PB2 commande ISET2 après démarrage. Pour la ROM, USB présent et CHARGE OFF, lever BOOT0 à VLOG au reset. USART1 PA9 TX et PA10 RX croisés, 3,3 V, haute impédance hors tension. VLOG en mesure seule. Sous Debian, [wchisp en série](https://github.com/ch32-rs/wchisp/blob/main/README.md) pour identifier, écrire et vérifier. Relâcher BOOT0 puis reset.
 - VLOG vers pilote et anodes, 1 µF + 100 nF locaux, REXT 75 kΩ vers GND. Avec la permutation demandée en [ADR-046](../ADR.md), utiliser [LED.csv](LED.csv) pour activer D4–18 par tension croissante et D19–33 par courant croissant. Les sorties OUT1–30 alternent entre les deux barres. OUT31–34 conservent PWR/CHG/FULL/FAULT et 35–36 restent libres. SDB rappelé à GND par 100 kΩ. Vérifier la luminosité à 1 mA, surtout bleu et vert, VCC minimum 2,7 V.
 
 ## Charge et commandes (§2, §4 et §6)
 
 **BQ.** VSS et pad exposé à GND. BAT et OUT chacun vers GND par deux 10 µF 0603 parallèles. [TI, §7 et fig. 10-12](../sources/bq24074.pdf) exige 4,7–47 µF effectifs. [courbe TDK C1608X5R1A106K080AC](https://media.distrelec.com/Web/Downloads/_t/ds/C1608X5R1A106K080AC_eng_tds.pdf) donne environ 5,6 µF par paire à 4,5 V. Vérifier kit, tolérance et température en B.
 
-**MSS22D18 CMS, levier 2 mm.** Trois DPDT. Affichage sur PB3 avec rappel haut interne, I-REAL à GND, I-SET ouvert, second pôle libre. Vérifier communs et coupure avant fermeture du lot.
+**MSS22D18 CMS, levier 2 mm.** Trois DPDT. Affichage sur PB13 (SW3.5) avec rappel haut interne, I-REAL à GND, I-SET ouvert, premier pôle libre. Vérifier communs et coupure avant fermeture du lot.
 
 **CE actif bas.** CE → deux AO3400A en série (drains côté CE, grilles POL_OK puis PA8 ARM_REQ) → CHARGE pôle 1 ON → GND. PC15 lit ce dernier nœud, bas en ON. OFF ouvre physiquement le trajet. Armer seulement si USB, polarité, présence, TS et réarmement valides.
 
 **RAM.** Code 0 au reset, perte USB et front ON → OFF. Balayage neuf seulement en OFF + I-SET. Geler en ON. Retirer ARM_REQ avant repli. Après perte USB, exiger OFF observé sous USB valide puis ON. Réarmement logiciel à tester aussi sur retour USB rapide avec MCU bloqué.
 
-**ISET.** 8,66 kΩ permanents vers GND. Branches parallèles 9,53 / 4,75 / 2,43 / 1,21 kΩ puis AO3400A vers GND, grilles PD0/PB4/PB12/PB13 du bit faible au fort. I ≈ 890/Réquiv en A. 16 codes de 103 à 1 485 mA, retenir le plus proche par graduation. ±1 % donne 593–8 747 Ω (TI 590–8 900 Ω). Pire cas 975/593 ≈ 1,64 A avant ILIM. Changer les bits CE haut.
+**ISET.** 8,66 kΩ permanents vers GND. Branches parallèles 9,53 / 4,75 / 2,43 / 1,21 kΩ puis AO3400A vers GND, grilles PD0/PB4/PB2/PB3 du bit faible au fort. I ≈ 890/Réquiv en A. 16 codes de 103 à 1 485 mA, retenir le plus proche par graduation. ±1 % donne 593–8 747 Ω (TI 590–8 900 Ω). Pire cas 975/593 ≈ 1,64 A avant ILIM. Changer les bits CE haut.
 
 ## Mesures et calibration
 
@@ -59,13 +59,13 @@ En inversion, OPA2 sature. À PH− = 8,46 V et PA4 maintenue à zéro, PB10 ≈
 
 - **USB4105-GF-A.** 5 V vers IN (1 µF) et branche VBUS. D+/D− et SBU libres. [TI fig. 9-2 et tableau 7-2](../sources/bq24074.pdf). EN1 à GND, EN2 bas au reset, 90–100 mA pour environ 25 mA de logique. LED et sorties coupées. PGOOD/CHG → PC13/14.
 - [ST AN5225 fig. 3, tableaux 6–7](https://www.st.com/resource/en/application_note/an5225-usb-typec-and-power-delivery-technology-stmicroelectronics.pdf#page=9). [TPD2E2U06](https://www.ti.com/product/TPD2E2U06) au port sur CC1/2 vers GND. Chaque CC → 5,36 kΩ vers GND et 43 kΩ vers PA6/PB0 puis 100 kΩ à GND. Rd ≈ 5,17 kΩ. ADC ×1,43, seuils 0,66/1,23 V, marge minimale 40 mV. Acquisition longue, calibrer chaque voie. Hors VLOG, moins de 48 µA sous 2,04 V par 43 kΩ.
-- **USB_REQ** (PD1) → EN2 et VBUS externe si PGOOD_N bas et une seule CC qualifiée 1,5 ou 3 A. ILIM 1,8 kΩ à GND, ajouter en parallèle 3,48 kΩ puis AO3400A à GND sur annonce 3 A seulement (PB9 USB_3A). Limites BQ 966/1 465 mA maximum (1 720 A·Ω, −1 %), typique haute 1,36 A avant charges. Ajouter 102 mA hors BQ dont 100 mA VBUS.
+- **USB_REQ** (PB8) → EN2 et VBUS externe si PGOOD_N bas et une seule CC qualifiée 1,5 ou 3 A. ILIM 1,8 kΩ à GND, ajouter en parallèle 3,48 kΩ puis AO3400A à GND sur annonce 3 A seulement (PB9 USB_3A). Limites BQ 966/1 465 mA maximum (1 720 A·Ω, −1 %), typique haute 1,36 A avant charges. Ajouter 102 mA hors BQ dont 100 mA VBUS.
 - **Repli.** Annonce ambiguë ou par défaut → USB_REQ, USB_3A et ARM_REQ bas. SYS et 3V3 externes seulement avec batterie utilisable ou USB qualifié. Lire toutes les 5 ms, monter après 100 ms stables, réduire immédiatement. Armer IWDG avant activation, 720 cycles LSI visés (12–28,8 ms), rafraîchir après contrôle. Vérifier [tSinkAdj de 60 ms](https://core-electronics.com.au/attachments/localcontent/USBType-CSpecR2_109804815f5.pdf#page=237).
-- **R42 à R57, seize résistances individuelles 0603 de 10 kΩ ±1 %.** R42–44 entre grille et source des PMOS. R45 et R56 sur ISET2/BOOT1. R46–49 vers GND pour USB_3A_SEL, USB_REQ, LOAD_EN et ARM_REQ. R50 vers SYS_RAW pour CE. R51–53 vers VLOG pour PGOOD_N, CHG_N et CHARGE_ON_N. R54–57 vers GND pour ISET0–3. Voir la [correspondance](C.pdf#page=11) et ADR-047.
+- **Rappels 0603 ±1 %, quatorze de 10 kΩ et une de 4,99 kΩ.** R42–44 entre grille et source des PMOS. R45 supprimée, R56 de 4,99 kΩ sur ISET2/BOOT1. R46–49 vers GND pour USB_3A_SEL, USB_REQ, LOAD_EN et ARM_REQ. R50 vers SYS_RAW pour CE. R51–53 vers VLOG pour PGOOD_N, CHG_N et CHARGE_ON_N. R54–57 vers GND pour ISET0–3. Voir la [correspondance](C.pdf#page=11) et ADR-048.
 
 ### Sorties par MOSFET et PTC
 
-[TI SLVA716A fig. 16](https://www.ti.com/lit/an/slva716a.pdf#page=10). Chaque rail → [AO3401A](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf) source côté rail → PTC → barrette CMS 1×2 (1 positif, 2 GND). VBUS utilise deux PMOS tête-bêche à sources communes. Par branche, un AO3400A tire les grilles à GND sur USB_REQ pour VBUS ou PB8 LOAD_EN pour SYS et 3V3 après stabilisation. Aucune alimentation externe des sorties.
+[TI SLVA716A fig. 16](https://www.ti.com/lit/an/slva716a.pdf#page=10). Chaque rail → [AO3401A](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf) source côté rail → PTC → barrette CMS 1×2 (1 positif, 2 GND). VBUS utilise deux PMOS tête-bêche à sources communes. Par branche, un AO3400A tire les grilles à GND sur USB_REQ pour VBUS ou PD1 LOAD_EN pour SYS et 3V3 après stabilisation. Aucune alimentation externe des sorties.
 
 | Sortie et PTC [Littelfuse 1206L](https://www.littelfuse.com/assetdocs/littelfuse-ptc-1206l-datasheet?assetguid=2b6a1515-d4ee-4c83-8bd4-152b4901b8f5) | Usage continu visé | Maintien à 40 °C | Déclenchement à 20 °C | Chute estimée à la charge visée |
 |---|---:|---:|---:|---:|
@@ -114,4 +114,4 @@ PWR fixe sous USB qualifié, clignotant sur batterie seule. Présence indicative
 
 ## Achats et revue
 
-**B10, 48 lignes de BOM, 143 pièces à monter dont 34 LED et une sonde externe en sus.** Somme partielle recalculée le 20 décembre 2026 sur les estimations existantes, 7,74 à 34,10 CHF par carte hors J1 et condensateurs 2,2 µF non chiffrés, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Pour cinq cartes, prévoir 90 résistances 0603 de 10 kΩ ±1 %. Le [kit en stock](../../../STOCK.csv) indique 20 pièces par valeur. La présence de cette valeur et la quantité restante sont à vérifier.
+**B11, 49 lignes de BOM, 142 pièces à monter dont 34 LED et une sonde externe en sus.** Somme partielle recalculée le 20 décembre 2026 sur les estimations existantes, 7,73 à 34,05 CHF par carte hors J1 et condensateurs 2,2 µF non chiffrés, sans déduction du stock, hors port, PCB et taxes. Repérages [BQ](https://www.aliexpress.com/item/1005013573307480.html), [MCU](https://www.aliexpress.com/item/1005013492851949.html) et [pilote](https://www.aliexpress.com/item/1005011743039355.html). MSS22D18 estimé à 0,10 CHF pièce sur la base du [lot de 20 indexé](https://no.pricearchive.org/aliexpress.com/item/1005005751473683). Aucune offre garantie, notamment PMOS et PTC. Hypothèses par famille pour les nouvelles lignes (0,10–0,60 CHF par PTC, 0,03–0,20 par PMOS). Pour cinq cartes, prévoir 80 résistances de 10 kΩ et 5 de 4,99 kΩ en 0603 ±1 %. Le [kit en stock](../../../STOCK.csv) indique 20 pièces par valeur. Les deux valeurs et les quantités restantes sont à vérifier.
