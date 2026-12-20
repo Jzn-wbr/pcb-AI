@@ -148,6 +148,6 @@ L’utilisateur demande la [permutation présentée en C3](reports/C.pdf#page=9)
 ## ADR-047 — Rappels individuels 0603 (A/B10 et C5 acceptés le 20 décembre 2026 sur `cfc6bc1`)
 L’utilisateur indique ne pas avoir de réseaux de résistances en stock et demande des résistances individuelles 0603. Chaque voie de RN1 à RN4 devient une 10 kΩ ±1 % parmi R42–57, avec maintien du double rappel sur ISET2/BOOT1 et des états de repos. La [BOM](BOM.csv) passe à 18 résistances de cette valeur et 143 pièces à monter par carte. Le [placement](reports/C.pdf#page=11) rapproche les rappels de leurs broches et décale Q5 et Q7.
 
-## ADR-048 — Commandes et rappel de démarrage (A/B11 et C6 proposés le 20 décembre 2026)
+## ADR-048 — Commandes et rappel de démarrage (A/B11 et C6 acceptés le 20 décembre 2026 sur `9ce5e6c`)
 
 À la demande de l’utilisateur, permuter PB3 et PB13, exploiter le second pôle de SW3 et échanger PD1 et PB8 selon [MCU.csv](reports/MCU.csv). Remplacer le double rappel de l’ADR-047 par R56 seule de 4,99 kΩ ±1 % en 0603, avec suppression de R45. Le [chevelu](reports/C.pdf#page=2) perd 37 croisements, au prix d’un trajet LOAD_EN plus long et d’un rappel plus éloigné de PB2. Adapter le firmware et vérifier les états au démarrage selon le [rapport B](reports/B.md).

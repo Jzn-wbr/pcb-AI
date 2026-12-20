@@ -8,7 +8,7 @@
 
 **Suivi C1 à C3.** Le 19 décembre 2026, les 36 affectations mécaniques de C1 ont été acceptées et appliquées au schéma. Depuis C2 (`504a810`), la demande de points traversants remplace les seules empreintes de TP1 à TP24 (ADR-043). Les contrôles de B8 ci-dessous décrivent la révision historique. Les 128 réseaux et la BOM restent identiques. Les [contacts complémentaires de C3](C.pdf#page=8) sont propres au PCB. Ils permettent notamment de reprendre R9.2 et VSSA sans sonder U4.
 
-## B11 — Modification ciblée à valider avec A et C6
+## B11 — Modification ciblée validée avec A et C6 sur `9ce5e6c`
 
 [Brochage à utiliser](MCU.csv) et [plan de montage](C.pdf#page=11). Sur le [CH32V203 LQFP48](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf#page=22), PB3 commande ISET3 via la grille de Q16. PB13 lit SW3.5 avec rappel haut interne. Garder TIM1_CH1N désactivé pour éviter une sortie en court-circuit sur SW3.6 à GND en I-REAL. En I-SET le commun rejoint 4 flottant. Laisser 1–3 libres. Vérifier ces deux positions sur le lot.
 

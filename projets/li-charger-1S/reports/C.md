@@ -2,7 +2,7 @@
 
 [Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 11 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 048](../ADR.md)
 
-**A/B11 et C6 en revue sur la base B10/C5 validée sur `cfc6bc1`.** Voir [B11](B.md), [brochage](MCU.csv) et [BOM](../BOM.csv). Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **360 connexions ouvertes**. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
+**A/B11 et C6 validés sur `9ce5e6c`. Révision précédente B10/C5 validée sur `cfc6bc1`.** Voir [B11](B.md), [brochage](MCU.csv) et [BOM](../BOM.csv). Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **360 connexions ouvertes**. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
 
 ## Réduction des croisements à placement fixe
 
