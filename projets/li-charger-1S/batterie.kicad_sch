@@ -1,5 +1,5 @@
 (kicad_sch(version 20250114)(generator "eeschema")(uuid "5abf3b34-0ab2-5a3b-a941-03ab30bf5237")(paper "A3")
-(title_block(title "Batterie et détection de polarité")(date "2026-12-19")(rev "B9")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
+(title_block(title "Batterie et détection de polarité")(date "2026-12-20")(rev "B10")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
 (lib_symbols (symbol "Li:C"
 		(pin_numbers
 			(hide yes)
@@ -979,7 +979,7 @@
 (text "POL_OK   /   comparaison avant fermeture de Q9."(exclude_from_sim no)(at 30.48 185.42 0)(effects(font(size 2 2))(justify left bottom))(uuid "979f3980-e3f0-571e-9b62-2f2199d6d12c"))
 (text "U3 accepte 0 à 5,5 V en entrée pendant la montée de VLOG."(exclude_from_sim no)(at 30.48 194.31 0)(effects(font(size 1.65 1.65))(justify left bottom))(uuid "58dd0088-bc88-5bb6-9366-8e209c882f67"))
 (text "05   /   Batterie et détection de polarité"(exclude_from_sim no)(at 15.24 22.86 0)(effects(font(size 3.5 3.5))(justify left bottom))(uuid "ccd90ae7-37ce-5abf-8612-5933e7356eef"))
-(text "Li-CHARGER   /   B9      •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "7adba220-c9ad-5c50-8c62-0058fe533dd8"))
+(text "Li-CHARGER   /   B10     •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "7adba220-c9ad-5c50-8c62-0058fe533dd8"))
 (polyline(pts(xy 274.32 29.21)(xy 403.86 29.21))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "039a872d-1ee9-5f6d-9d32-4e1ec3a05999"))
 (polyline(pts(xy 274.32 83.82)(xy 403.86 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "8ad62f67-269e-5ff0-abb9-fb81fd0af1dc"))
 (polyline(pts(xy 274.32 29.21)(xy 274.32 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "5dd00057-c7ac-5079-83e3-0ccdbcbd9daf"))

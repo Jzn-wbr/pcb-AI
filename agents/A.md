@@ -11,6 +11,10 @@
 
 Si les composants ou les variantes s’accumulent pour une seule fonction, interrompre cette recherche et réexaminer l’architecture. Si la complexité persiste, présenter à l’utilisateur l’exigence en cause, le coût en composants et la simplification possible avec ses conséquences. Obtenir son accord avant de modifier l’exigence.
 
+## Résistances individuelles
+
+Choisir des résistances individuelles, y compris pour les rappels et les séries de valeurs identiques. Exclure les réseaux de résistances en boîtier commun (resistor networks). Privilégier les 0603 du stock lorsque leurs caractéristiques conviennent. Regrouper les pièces identiques sur une ligne de BOM et compter chaque résistance à monter. Prévoir un repère et une empreinte par résistance pour permettre son placement au plus près des broches concernées.
+
 ## Vérifier ce qui peut changer le choix
 
 - **Mesures analogiques.** Partir de la résolution utile. Examiner la lecture ADC directe ou par diviseur, puis l’amplification interne si nécessaire. Vérifier la référence de masse, le signe, la plage et l’erreur après calibration réaliste avant de retenir un circuit dédié. Commencer à ±1 % pour les résistances. Justifier toute précision supérieure par un calcul lié à l’exigence.

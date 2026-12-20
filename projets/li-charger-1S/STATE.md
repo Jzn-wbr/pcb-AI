@@ -1,12 +1,12 @@
-# Li-CHARGER 1S — 19 décembre 2026
+# Li-CHARGER 1S — 20 décembre 2026
 
-**Phase D · READY — routage à démarrer en session neuve.** Placement C4 et modification ciblée A/B9 validés le 19 décembre 2026 sur `a4ae8bf`, sans écart depuis la revue. [SPEC](SPEC.md) `da2bb06`. Validations antérieures A `9cac176` et B8 `68f2c05` maintenues hors correspondance LED. [Schéma](li-charger-1S.kicad_sch), [feuille 8](reports/B.pdf#page=8), [table firmware](reports/LED.csv), [rapport B](reports/B.md), [BOM](BOM.csv).
+**Phase C · WAITING_APPROVAL — A/B10 et placement C5.** Référence B9/C4 validée sur `a4ae8bf`, accord enregistré sur `7fb942f`. Révision « Li-CHARGER 1S — rappels individuels 0603, schéma B10 et placement C5 ». La substitution demandée rouvre la revue des composants, du schéma et du placement concernés. [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [correspondances et distances](reports/C.pdf#page=11).
 
-**Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux dont 26 réaffectés et 362 connexions ouvertes. Aucun routage sur la carte livrée.
+**Livrables.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [PCB](li-charger-1S.kicad_pcb), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). ERC, géométrie et parité sans écart, 128 réseaux équivalents après substitution et 362 connexions ouvertes. Aucun routage sur la carte livrée.
 
-**Prochaine action.** Ouvrir la [fiche D](../../agents/D.md) en session neuve et commencer le routage sur deux couches depuis `a4ae8bf` en conservant le placement validé. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Les essais locaux ne valident ni la thermique ni le routage intégral. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Présenter ADR-047, A/B10 et C5 à validation. Attendre l’accord avant de reprendre D sur deux couches en session neuve depuis la révision approuvée. Le stock de 10 kΩ ±1 % pour cinq cartes (90 pièces) reste à confirmer. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Les essais locaux ne valident ni la thermique ni le routage intégral. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
-## Accords des 17 au 19 décembre 2026
+## Accords des 17 au 20 décembre 2026
 
 
 - Spécifications initiales et signalisation acceptées, démarrage de la phase A autorisé.
@@ -60,5 +60,7 @@
 
 - 19 décembre 2026, permutation de la page 9 de C3 demandée explicitement. B9 et C4 soumis à revue.
 - 19 décembre 2026, validation explicite de la correspondance LED de A/B9 et du placement C4 sur `a4ae8bf` (ADR-045 et 046).
+
+- 20 décembre 2026, reprise de la demande de substitution en 0603. Les choix LED de B9/C4 restent inchangés. A/B10 et C5 en revue ([ADR-047](ADR.md)).
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
