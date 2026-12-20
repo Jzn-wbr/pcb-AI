@@ -2,7 +2,7 @@
 
 [Carte](../li-charger-1S.kicad_pcb) · [Assemblage et études, 11 pages](C.pdf) · [Dessus](../images/C-dessus.png) · [Dessous](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [Transmission B](B.md#transmission-au-placement-et-au-routage) · [ADR-042 à 047](../ADR.md)
 
-**Revue ciblée A/B10 et C5.** Base B9/C4 validée sur `a4ae8bf`. À la demande de l’utilisateur, remplacement des quatre réseaux de résistances par seize 0603 de 10 kΩ ±1 %. Les 128 réseaux électriques sont équivalents après substitution. [BOM](../BOM.csv) mise à jour. Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C4. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
+**A/B10 et C5 validés le 20 décembre 2026 sur `cfc6bc1`.** Base B9/C4 validée sur `a4ae8bf`. À la demande de l’utilisateur, remplacement des quatre réseaux de résistances par seize 0603 de 10 kΩ ±1 %. Les 128 réseaux électriques sont équivalents après substitution. [BOM](../BOM.csv) mise à jour. Les 14 contacts TG et TM restent propres au PCB. KiCad 9.0.2, ERC vierge, DRC avec toutes les erreurs de pistes, aucune violation géométrique ni différence de parité. **362 connexions ouvertes** comme en C4. Aucun routage, via ou plan rempli sur la carte livrée. Les repères User.1 et User.2 indiquent les réservations thermiques et les axes de puissance.
 
 ## Implantation des rappels
 
@@ -74,3 +74,15 @@ Aucun fichier importable officiel identifié. [kicad-druid, commit 8af046d](http
 [Modèles locaux](../libs/3d/) du 19 décembre 2026. Quatorze modèles KiCad Debian 9.0.2-1 sous [CC BY-SA 4.0 avec exception](https://www.kicad.org/libraries/license/), noms des empreintes sauf U1, WQFN générique 3 × 3 à EP 1,60 au lieu de 1,68. Passifs, barrettes, LED et boîtiers génériques indicatifs. J1 [C165948](https://www.lcsc.com/product-detail/C165948.html) et U5 [C246443](https://www.lcsc.com/product-detail/C246443.html) via easyeda2kicad 1.0.1, licence spécifique non établie. Modèle USB tourné de 180° dans l’empreinte avec décalage Y −1,08 mm pour aligner les ancrages, dépassement frontal de 0,49 mm. U5 repère au nord-est. Modèles simplifiés locaux de J5 et SW1–3 selon les plans ci-dessus, sans détail de détrompage. Corps de sonde externe, vis et câbles non représentés.
 
 Export temporaire `kicad-cli pcb export step` relu avec Open Cascade 8.0.1.1. 143 occurrences de composants, carte séparée, aucune intersection volumique des boîtes englobantes entre composants. Intersection solide J1/carte calculée nulle. Hauteur indicative au-dessus du PCB de 9,3 mm aux barrettes, 5,5 mm aux glissières et 4,8 mm au PH. Inspection des trois rendus. Audit de portabilité des neuf feuilles et des chemins locaux sans dépendance manquante. Seuls les perçages, sondes de test, pogo et électrodes sont dépourvus de corps 3D. Aucun essai physique. Maintenir les restrictions et essais sur émulateur de B avant toute cellule.
+
+## Variantes après validation
+
+Étude géométrique du 20 décembre, sans modification de C5. À placement fixe, même méthode que page 2, 476 croisements et 3 196 mm. En excluant GND et VLOG, 260 croisements. Les valeurs ci-dessous sont des scénarios indépendants ou cumulés comme indiqué.
+
+| Variante | Croisements | Hors GND et VLOG | Longueur totale |
+|---|---:|---:|---:|
+| PB13 lit SW3 et PB3 pilote ISET3 | 456 | 245 | 3 186,6 mm |
+| Idem avec SW3 sur 5–6 au lieu de 2–3 | 456 | 245 | 3 175,2 mm |
+| Les deux précédentes avec PD1 sur LOAD_EN et PB8 sur USB_REQ | 447 | 239 | 3 174,2 mm |
+
+[CH32V203, table des broches](https://doc.platan.ru/pdf/datasheets/wch/CH32V203.pdf#page=22). Avant adoption, revoir le firmware et les essais au reset. PB13 en entrée avec rappel haut, TIM1_CH1N désactivé, PB3 à zéro avant activation de la sortie, R57 conservée. Vérifier les états de la ROM et la consigne à 100 mA. L’échange PD1/PB8 nécessite aussi de requalifier la séquence avant remappage de PD1 et l’autorisation USB. Conserver PB12/BKIN, PA8/ARM_REQ et PC15. Aucun gain en vias démontré. Les 476 croisements du chevelu incluent les retours de masse modélisés par segments. Toute adoption demande une nouvelle validation.

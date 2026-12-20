@@ -8,7 +8,7 @@
 
 **Suivi C1 à C3.** Le 19 décembre 2026, les 36 affectations mécaniques de C1 ont été acceptées et appliquées au schéma. Depuis C2 (`504a810`), la demande de points traversants remplace les seules empreintes de TP1 à TP24 (ADR-043). Les contrôles de B8 ci-dessous décrivent la révision historique. Les 128 réseaux et la BOM restent identiques. Les [contacts complémentaires de C3](C.pdf#page=8) sont propres au PCB. Ils permettent notamment de reprendre R9.2 et VSSA sans sonder U4.
 
-## B10 — Rappels individuels en revue
+## B10 — Rappels individuels validés le 20 décembre 2026 sur `cfc6bc1`
 
 À la demande de l’utilisateur, les quatre boîtiers de résistances indisponibles sont remplacés par 16 résistances 10 kΩ ±1 % 0603. La [BOM](../BOM.csv) contient désormais 18 pièces de cette valeur avec le BYPASS et BOOT0. Voir les feuilles [3](B.pdf#page=3), [4](B.pdf#page=4) et [6](B.pdf#page=6) et les [16 correspondances](C.pdf#page=11). Aucun changement de commande, de polarité ou de firmware.
 

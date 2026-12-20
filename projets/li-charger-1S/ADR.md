@@ -145,5 +145,5 @@ C3 conserve la répartition C2 sur 98 × 96 mm, élargit les passages de puissan
 ## ADR-046 — Correspondance des 34 sorties LED (A/B9 et C4, accepté le 19 décembre 2026)
 L’utilisateur demande la [permutation présentée en C3](reports/C.pdf#page=9) afin de réduire les croisements sans modifier le placement. La nouvelle affectation de 26 cathodes remplace la correspondance séquentielle de A et B8. Le logiciel devra suivre [LED.csv](reports/LED.csv) pour les deux barres, les voyants restant inchangés. L’utilisateur a validé la permutation et le placement C4 sur `a4ae8bf`.
 
-## ADR-047 — Rappels individuels 0603 (substitution demandée le 19 décembre 2026, A/B10 et C5 en revue)
+## ADR-047 — Rappels individuels 0603 (A/B10 et C5 acceptés le 20 décembre 2026 sur `cfc6bc1`)
 L’utilisateur indique ne pas avoir de réseaux de résistances en stock et demande des résistances individuelles 0603. Chaque voie de RN1 à RN4 devient une 10 kΩ ±1 % parmi R42–57, avec maintien du double rappel sur ISET2/BOOT1 et des états de repos. La [BOM](BOM.csv) passe à 18 résistances de cette valeur et 143 pièces à monter par carte. Le [placement](reports/C.pdf#page=11) rapproche les rappels de leurs broches et décale Q5 et Q7.
