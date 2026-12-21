@@ -152,6 +152,10 @@ L’utilisateur indique ne pas avoir de réseaux de résistances en stock et dem
 
 À la demande de l’utilisateur, permuter PB3 et PB13, exploiter le second pôle de SW3 et échanger PD1 et PB8 selon [MCU.csv](reports/MCU.csv). Remplacer le double rappel de l’ADR-047 par R56 seule de 4,99 kΩ ±1 % en 0603, avec suppression de R45. Le [chevelu](reports/C.pdf#page=2) perd 37 croisements, au prix d’un trajet LOAD_EN plus long et d’un rappel plus éloigné de PB2. Adapter le firmware et vérifier les états au démarrage selon le [rapport B](reports/B.md).
 
-## ADR-049 — Routage sur deux couches (D1 proposé, 20 décembre 2026)
+## ADR-049 — Routage sur deux couches (D1 refusé le 21 décembre 2026)
 
-Le routage conserve le placement C6, les chemins de puissance et les prises Kelvin. Les reprises entre plans permettent un retour de charge malgré les coupures du verso, avec une réduction de la surface thermique locale par rapport à l’essai C6. Contrôler sur émulateur les chutes, le décalage analogique et la température avant de qualifier le courant soutenu, voir [rapport D](reports/D.md).
+La revue de `6c036e2` a relevé un retour de charge fragmenté, des coupures sous U4 et une réunion prématurée de la prise R31 au plan. D1 est écartée, sans changement aux validations de B11 et C6.
+
+## ADR-050 — Retour et références sur deux couches (D2 proposé, 21 décembre 2026)
+
+Conserver C6 et réserver au verso la bande de retour de 2 mm et le centre de U4. Prolonger l’exclusion de R31 dans R9.2 et protéger le trajet complet des cinq touches. Accepter en contrepartie davantage de transitions sur CC et des liaisons de programmation allongées, avec une surface thermique encore inférieure à l’essai C6. Voir les mesures et limites du [rapport D](reports/D.md).

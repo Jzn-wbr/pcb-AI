@@ -1,14 +1,14 @@
-# Li-CHARGER 1S — 20 décembre 2026
+# Li-CHARGER 1S — 21 décembre 2026
 
-**Phase D · WAITING_APPROVAL — révision D1.** Commit de référence avant routage `845f5f3`. **Base validée.** Modification ciblée A/B11 et placement C6 validés le 20 décembre 2026 sur `9ce5e6c`. La revue D1 porte sur le routage ajouté depuis cet accord. Voir ADR-048, [brochage](reports/MCU.csv), [schéma PDF](reports/B.pdf), [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [brochage et montage](reports/C.pdf#page=11).
+**Phase D · WAITING_APPROVAL — révision D2.** Référence avant correction `6c036e2`. **Base validée.** Modification ciblée A/B11 et placement C6 validés le 20 décembre 2026 sur `9ce5e6c`. D1 refusée le 21 décembre après revue externe. Voir ADR-048, [brochage](reports/MCU.csv), [schéma PDF](reports/B.pdf), [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [brochage et montage](reports/C.pdf#page=11).
 
-**Revue D1.** [Rapport D](reports/D.md), [11 vues](reports/D.pdf), [DRC](reports/DRC.rpt), [PCB routé](li-charger-1S.kicad_pcb) et [ADR-049 proposé](ADR.md). Deux couches, 266 vias, ERC et DRC vierges, aucune connexion ouverte ni différence de parité. Placement et profil inchangés. Aucun blocage technique identifié pour la revue. Plans fragmentés, chute du retour et thermique à mesurer.
+**Revue D2.** [Comparatif C6, D1 et D2](reports/D.md), [11 vues](reports/D.pdf), [DRC](reports/DRC.rpt), [PCB routé](li-charger-1S.kicad_pcb) et [ADR-050 proposé](ADR.md). Deux couches, 264 vias. ERC et DRC vierges, parité et placement contrôlés. Bande arrière de 2 mm rétablie, référence continue au centre de U4, prise R31 corrigée. Écarts à examiner en revue, surtout cuivre thermique, transitions CC, programmation et BOOT1. Aucun blocage de vérification sur fichier.
 
 **Références C6.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). Pour retrouver la carte non routée de C6, utiliser `9ce5e6c`.
 
-**Prochaine action.** Représenter la revue D1 et attendre l’accord explicite sur la révision. Après accord, contrôler les écarts, consigner la validation et ouvrir E en session neuve. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Représenter la revue D2 et attendre l’accord explicite sur la révision. Après accord, contrôler les écarts, consigner la validation et ouvrir E en session neuve. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
-## Accords des 17 au 20 décembre 2026
+## Accords des 17 au 21 décembre 2026
 
 
 - Spécifications initiales et signalisation acceptées, démarrage de la phase A autorisé.
@@ -67,5 +67,6 @@
 
 - 20 décembre 2026, validation explicite A/B10 et C5 sur `cfc6bc1` avec ADR-047.
 - 20 décembre 2026, application demandée des quatre changements d’ADR-048. Validation explicite de A/B11, C6 et ADR-048 sur `9ce5e6c`.
+- 21 décembre 2026, reprise D2 demandée après critique de D1. Priorité aux deux couches, placement C6 conservé. Accord D2 en attente.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
