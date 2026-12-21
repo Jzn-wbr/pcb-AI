@@ -156,6 +156,6 @@ L’utilisateur indique ne pas avoir de réseaux de résistances en stock et dem
 
 La revue de `6c036e2` a relevé un retour de charge fragmenté, des coupures sous U4 et une réunion prématurée de la prise R31 au plan. D1 est écartée, sans changement aux validations de B11 et C6.
 
-## ADR-050 — Retour et références sur deux couches (D2 proposé, 21 décembre 2026)
+## ADR-050 — Retour et références sur deux couches (D2 accepté, 21 décembre 2026)
 
 Conserver C6 et réserver au verso la bande de retour de 2 mm et le centre de U4. Prolonger l’exclusion de R31 dans R9.2 et protéger le trajet complet des cinq touches. Accepter en contrepartie davantage de transitions sur CC et des liaisons de programmation allongées, avec une surface thermique encore inférieure à l’essai C6. Voir les mesures et limites du [rapport D](reports/D.md).

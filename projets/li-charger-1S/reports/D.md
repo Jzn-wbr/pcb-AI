@@ -2,7 +2,7 @@
 
 [Carte](../li-charger-1S.kicad_pcb) · [11 vues](D.pdf) · [DRC](DRC.rpt) · [SPEC](../SPEC.md) · [A](A.md) · [B](B.md) · [C6](C.md) · [ADR-050](../ADR.md)
 
-**En revue sur deux couches.** D1 `6c036e2` refusée après revue externe. Les 195 empreintes et 506 pastilles de C6 `9ce5e6c` sont conservées, positions, orientations, faces, UUID des empreintes, formes, tailles, perçages et réseaux contrôlés. Aucun changement de B11, de BOM, de profil ou de sérigraphie. FR4 1,6 mm, 98 × 96 mm, 35 µm nominaux par face.
+**Routage sur deux couches validé le 21 décembre 2026 sur `5aee966`.** D1 `6c036e2` refusée après revue externe. Les 195 empreintes et 506 pastilles de C6 `9ce5e6c` sont conservées, positions, orientations, faces, UUID des empreintes, formes, tailles, perçages et réseaux contrôlés. Aucun changement de B11, de BOM, de profil ou de sérigraphie. FR4 1,6 mm, 98 × 96 mm, 35 µm nominaux par face.
 
 ## Comparaison après remplissage
 
@@ -68,4 +68,4 @@ KiCad 9.0.2, ERC et [DRC](DRC.rpt) vierges, parité vérifiée. [Projet](../li-c
 
 1 205 segments. Minimum passé de 0,10 à 0,12 mm. Signaux courants 0,12 à 0,18 mm. Après relecture, 254 vias traversants de 0,60/0,30 et dix de 0,50/0,30 en quinconce au sud de U5. Couronnes de 0,15 et 0,10 mm. Trois rapprochements de même réseau sous 0,25 mm hors raccords immédiats, aux coudes de SDA, CC1 et BAT−. Minimum trou–plage CMS de même réseau de 0,125 mm aux Q13–16. Confirmer [les capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities), vias couverts, masque QFN et finition avant commande.
 
-[Vues inspectées](D.pdf), assemblage p. 1–3, cuivre p. 4–5, composites p. 6–7, ouvertures du masque p. 8–9 et sérigraphie p. 10–11. Dessous vu de l’extérieur, miroir horizontal, USB à droite. Vérifier les pointes après HASL et les modèles simplifiés de C. Préserver les 14 contacts propres au PCB, les exclusions et User.1/2. **Attendre l’accord avant E.** Aucun fichier de production ni essai physique. Respecter ADR-037, 039 à 041 et [les essais de B](B.md) avant toute cellule réelle.
+[Vues inspectées](D.pdf), assemblage p. 1–3, cuivre p. 4–5, composites p. 6–7, ouvertures du masque p. 8–9 et sérigraphie p. 10–11. Dessous vu de l’extérieur, miroir horizontal, USB à droite. Vérifier les pointes après HASL et les modèles simplifiés de C. Préserver les 14 contacts propres au PCB, les exclusions et User.1/2. **Accord D2 enregistré dans [STATE.md](../STATE.md).** Aucun fichier de production ni essai physique. Respecter ADR-037, 039 à 041 et [les essais de B](B.md) avant toute cellule réelle.

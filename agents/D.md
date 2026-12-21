@@ -47,6 +47,12 @@ Vérifier angles rentrants, languettes, intervalles difficiles à graver, étran
 
 En 9.0.2, vias traversants avec `via.SetWidth(pcbnew.F_Cu, pcbnew.FromMM(diametre_mm))`. Après rechargement vérifier diamètre, perçage, couronne, couches et net. Rejeter toute dimension nulle, négative ou incohérente. Sauvegarder et recharger avant remplissage, garder l’instance ZONE_FILLER vivante, sauvegarder puis vérifier remplissage et connexions.
 
+## Mesures comparables
+
+Conserver les mêmes conventions de mesure entre révisions et préciser celles des analyses externes utilisées. Pour les proximités, indiquer le seuil, les couches et la méthode de calcul des longueurs. Distinguer les distances entre axes des distances entre bords de cuivre. Si la convention change, recalculer les valeurs de référence avec la même méthode ou signaler les résultats non comparables.
+
+Évaluer séparément les vias de signal, de puissance, de masse et thermiques. Pour les vias à plusieurs fonctions, préciser la fonction principale et les rôles secondaires sans les compter deux fois dans le total.
+
 ## Optimisation et validation
 
 Après connexion complète, effectuer une passe globale obligatoire. Classer détours, vias, étranglements, coupures de retour et couplages critiques. Dérouter temporairement si utile, changer l’ordre, déplacer les pistes ou reprendre plusieurs réseaux ensemble. Comparer avant et après, y compris longueurs, changements de face et concentrations de vias. Arrêter lorsque les défauts importants sont corrigés et qu’aucun gain pertinent ne subsiste sans dégrader une priorité supérieure.

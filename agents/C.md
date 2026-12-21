@@ -59,6 +59,8 @@ Partir des broches et des chemins de courant réels de chaque bloc. Orienter cha
 
 Pour chaque passif, identifier le nœud dont la proximité apporte un bénéfice. Justifier les positions déterminantes des rappels, terminaisons, filtres, diviseurs, résistances de grille et rétroactions. Distinguer notamment la terminaison au connecteur du conditionnement du signal reçu par un ADC.
 
+Placer les résistances de rappel, les filtres et les diviseurs selon l’impédance et la sensibilité du nœud. Raccourcir en priorité les portions à haute impédance. Placer les rappels de configuration de démarrage près des broches concernées.
+
 ## Découplage
 
 Pour chaque paire alimentation et masse, repérer les broches, orienter les pastilles réelles du condensateur et minimiser la boucle complète de la broche alimentée au retour du circuit par les deux plages. Prévoir les vias, vérifier les obstacles, donner la priorité au condensateur haute fréquence selon le fabricant. Mesurer entre pastilles critiques et inspecter visuellement la boucle envisageable. Les centres des composants seuls ne suffisent pas.
@@ -81,7 +83,7 @@ Appliquer les règles communes des points de mesure. Privilégier le chemin natu
 
 - Examiner le chevelu global puis les réseaux critiques séparément. Réduire croisements et détours par rotation ou déplacement. Vérifier les sorties des boîtiers denses. Estimer les passages avec les largeurs, espacements et vias applicables.
 - Réserver les passages de puissance et de mesure. Vérifier la continuité envisageable des plans de référence et les risques de fragmentation.
-- Sur copie temporaire, essayer ensemble les principaux blocs, avec les largeurs prévues et les plans remplis. Inclure les liaisons susceptibles de couper les retours et les références sous les circuits critiques. L’essai reste limité aux interactions déterminantes pour le placement.
+- Avant validation, réaliser sur une copie temporaire un essai de routage simultané des blocs critiques et des principales interconnexions entre blocs, avec les largeurs prévues et les plans remplis. Inclure les liaisons susceptibles de couper les retours et les références sous les circuits critiques. Identifier les détours et changements de couche excessifs qu’un déplacement de composant permettrait de supprimer.
 - Comparer les variantes sur les boucles, pertes, surfaces thermiques, continuité des plans, couplages et changements de face. Le nombre de croisements du chevelu reste secondaire. Reprendre le placement si nécessaire. Transmettre à D les réservations mesurables avec couches, limites, fonction et critère de contrôle.
 
 ## Fabricabilité, assemblage et maintenance
