@@ -79,6 +79,10 @@ Aucune protection critique ne doit reposer uniquement sur le firmware. Respecter
 
 Localiser sur chaque feuille et regrouper dans une section de `reports/B.md` les contraintes par repère et réseau. Affecter chaque découplage à sa broche ou son groupe. Indiquer proximités, boucles critiques, chemins et courants dimensionnants, dissipation, pads thermiques, isolement, dégagements, contraintes mécaniques des connecteurs, commandes, indicateurs et capteurs. Identifier prises Kelvin physiques, retours de référence sans courant de puissance et réseaux sensibles. Matérialiser dans KiCad les contraintes nécessaires et donner en C/D une méthode de contrôle explicite pour tout ce que la connectivité seule ne garantit pas.
 
+Pour chaque réseau sensible, préciser source, charge, impédance pertinente, perturbateurs et nœud à privilégier au placement. Repérer les points de réunion et les liaisons à garder indépendantes, même sur un même réseau. Si la topologie le justifie, représenter explicitement la réunion dans le schéma et le PCB. Conserver le retour physique recommandé par le fabricant.
+
+Lors des permutations, examiner ensemble les sorties du boîtier, les retours, la proximité des périphériques et les conflits analogiques et numériques. Tester sur une implantation préliminaire quand le choix en dépend.
+
 ### B10 — Programmation, test et dépannage
 
 Grouper programmation et débogage. Donner ordre physique, directions, tension de référence et conditions d’alimentation de la cible. Prévoir des points accessibles avec repère et signal. Vérifier la couverture des essais SPEC. Identifier les références particulières et les points interdits à la masse des instruments. Pour chaque mesure critique, documenter dans le rapport point, signal, référence, condition, valeur attendue, tolérance et limite établies.

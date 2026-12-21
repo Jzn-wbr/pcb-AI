@@ -57,6 +57,8 @@ Pour chaque composant dissipatif, suivre le chemin du boîtier et de sa plage th
 
 Partir des broches et des chemins de courant réels de chaque bloc. Orienter chaque composant pour raccourcir ses liaisons, limiter les croisements et dégager les départs. Rapprocher les composants associés des broches concernées. Minimiser la surface des boucles, préserver les retours et éviter les détours. Réserver les largeurs de cuivre et les changements de couche avant d’occuper les espaces libres. Éviter les regroupements par type qui éloignent les composants de leur fonction. Justifier les écarts importants au placement du fabricant.
 
+Pour chaque passif, identifier le nœud dont la proximité apporte un bénéfice. Justifier les positions déterminantes des rappels, terminaisons, filtres, diviseurs, résistances de grille et rétroactions. Distinguer notamment la terminaison au connecteur du conditionnement du signal reçu par un ADC.
+
 ## Découplage
 
 Pour chaque paire alimentation et masse, repérer les broches, orienter les pastilles réelles du condensateur et minimiser la boucle complète de la broche alimentée au retour du circuit par les deux plages. Prévoir les vias, vérifier les obstacles, donner la priorité au condensateur haute fréquence selon le fabricant. Mesurer entre pastilles critiques et inspecter visuellement la boucle envisageable. Les centres des composants seuls ne suffisent pas.
@@ -79,7 +81,8 @@ Appliquer les règles communes des points de mesure. Privilégier le chemin natu
 
 - Examiner le chevelu global puis les réseaux critiques séparément. Réduire croisements et détours par rotation ou déplacement. Vérifier les sorties des boîtiers denses. Estimer les passages avec les largeurs, espacements et vias applicables.
 - Réserver les passages de puissance et de mesure. Vérifier la continuité envisageable des plans de référence et les risques de fragmentation.
-- En cas d’incertitude sur une liaison critique, essayer un routage local sur copie temporaire. Ne pas commencer le routage complet de D. Reprendre le placement si un déplacement ou une rotation résout une difficulté majeure.
+- Sur copie temporaire, essayer ensemble les principaux blocs, avec les largeurs prévues et les plans remplis. Inclure les liaisons susceptibles de couper les retours et les références sous les circuits critiques. L’essai reste limité aux interactions déterminantes pour le placement.
+- Comparer les variantes sur les boucles, pertes, surfaces thermiques, continuité des plans, couplages et changements de face. Le nombre de croisements du chevelu reste secondaire. Reprendre le placement si nécessaire. Transmettre à D les réservations mesurables avec couches, limites, fonction et critère de contrôle.
 
 ## Fabricabilité, assemblage et maintenance
 

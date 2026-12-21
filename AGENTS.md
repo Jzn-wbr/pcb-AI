@@ -32,6 +32,12 @@ Les règles communes restent applicables à chaque phase. Les fiches précisent 
 - Distinguer les décisions validées, les hypothèses et les points ouverts. Préciser ce que la phase suivante doit préserver, décider et vérifier. Consigner dans le dépôt toute décision de la conversation nécessaire à la suite du travail.
 - Avant chaque revue, vérifier qu’avec les seuls fichiers du projet, un nouvel agent peut reprendre sans deviner une décision ni refaire une recherche déjà tranchée. Corriger les contradictions, les références obsolètes et les liens manquants.
 
+### Préservation des décisions validées
+
+Transmettre les performances, budgets, marges et réservations validés avec leur fonction, leur géométrie si nécessaire, leur référence et une méthode de vérification. Distinguer une exigence, un objectif et le résultat d’un essai partiel. Pour la distribution électrique, expliciter les pertes admissibles à partir des limites des sources et des charges, ou signaler les données manquantes.
+
+Avant chaque validation, comparer le résultat final aux contraintes héritées. Signaler les régressions, mesurer leurs conséquences et corriger en priorité les défauts de conception dans la phase active. Un gain local ne justifie pas de dégrader silencieusement une fonction prioritaire. Réserver les essais matériels aux incertitudes qui subsistent après correction. Si une contrainte reste impossible à tenir, revenir à la phase responsable avec les causes, les changements proposés et leurs conséquences sur les validations.
+
 ### Priorité de conception en A et B
 
 - **Minimiser le nombre de circuits intégrés auxiliaires.** Partir des circuits principaux indispensables. Exploiter leurs périphériques, leurs voies libres et les fonctions déjà disponibles. Regrouper les fonctions compatibles en respectant les besoins de fonctionnement simultané et d’indépendance de `SPEC.md`.
