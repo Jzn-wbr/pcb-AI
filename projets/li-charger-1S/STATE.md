@@ -1,12 +1,14 @@
 # Li-CHARGER 1S — 21 décembre 2026
 
+**Phase E · WAITING_APPROVAL — E1 du 21 décembre 2026.** [Rapport E](reports/E.md) · [ZIP](fabrication/Li-CHARGER-1S-D2.zip) · [PDF](fabrication/Controle-D2.pdf) · [STEP](fabrication/Li-CHARGER-1S-D2.step) · [BOM](fabrication/BOM.csv) · [SHA256](fabrication/SHA256SUMS). Base avant E `ef6f28b`.
+
 **Phase D · APPROVED — révision D2 sur `5aee966`.** Référence avant correction `6c036e2`. **Base validée.** Modification ciblée A/B11 et placement C6 validés le 20 décembre 2026 sur `9ce5e6c`. D1 refusée le 21 décembre après revue externe. Voir ADR-048, [brochage](reports/MCU.csv), [schéma PDF](reports/B.pdf), [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [brochage et montage](reports/C.pdf#page=11).
 
 **D2 validée.** [Comparatif C6, D1 et D2](reports/D.md), [11 vues](reports/D.pdf), [DRC](reports/DRC.rpt), [PCB routé](li-charger-1S.kicad_pcb) et [ADR-050 accepté](ADR.md). Deux couches, 264 vias. ERC et DRC vierges, parité et placement contrôlés. Bande arrière de 2 mm rétablie, référence continue au centre de U4, prise R31 corrigée. Points de vigilance conservés après validation, surtout cuivre thermique, transitions CC, programmation et BOOT1. Aucun blocage de vérification sur fichier.
 
 **Références C6.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). Pour retrouver la carte non routée de C6, utiliser `9ce5e6c`.
 
-**Prochaine action.** Ouvrir la phase E en session neuve à la demande de l’utilisateur. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Représenter E1 et attendre la validation du dossier. Avant commande, confirmer avec JLCPCB les trois jeux de même réseau, les vias près de Q13–16, les ponts de masque et la finition QFN. Si refus, rouvrir D. Aucun devis réel. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 21 décembre 2026
 
@@ -68,5 +70,7 @@
 - 20 décembre 2026, validation explicite A/B10 et C5 sur `cfc6bc1` avec ADR-047.
 - 20 décembre 2026, application demandée des quatre changements d’ADR-048. Validation explicite de A/B11, C6 et ADR-048 sur `9ce5e6c`.
 - 21 décembre 2026, reprise D2 demandée après critique de D1. Priorité aux deux couches, placement C6 conservé. Validation explicite de D2 et de l’ADR-050 sur `5aee966`. Les précisions demandées dans les fiches C et D ne modifient pas le routage.
+
+- 21 décembre 2026, phase E demandée sur D2 validée. Dossier E1 en revue, aucune autorisation de commande.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
