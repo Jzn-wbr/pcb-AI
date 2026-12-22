@@ -27,9 +27,21 @@ Suivre la [table des LED](#led), les sorties sont permutées. Allumer les k prem
 ## Calibration UART individuelle à implémenter
 
 1. Mesurer VDDA contre VSSA et étalonner VREFINT. Corriger les conversions avec VDDA réelle. Moyenne de 1 000 lectures stabilisées par point. Si la référence est invalide, interdire charge et courant USB élevé.
-2. Courant positif vers la cellule. PB15+/PB11− vers OPA1, PB1 ADC9, TP13. En volts, sortie ≈ 31 × VDDA / 63 − 0,60 × I en A. Zéro sous USB en OFF sans batterie, puis environ +1 A réellement mesuré sur émulateur isolé après autorisation du banc. Estimer le gain signé sur la tension corrigée du zéro dépendant de VDDA. Contrôler en décharge.
+2. Courant positif vers la cellule. PB15+/PB11− vers OPA1, PB1 ADC9, TP13. En volts, sortie ≈ 31 × VDDA / 63 − 0,60 × I en A. Zéro sous USB en OFF sans batterie, puis, après validation initiale selon la procédure ci-dessous et autorisation du banc, environ +1 A réellement mesuré sur émulateur isolé. Estimer le gain signé sur la tension corrigée du zéro dépendant de VDDA. Contrôler en décharge.
 3. Tension différentielle J5.2 − J5.1. PB14+/PB10− vers OPA2, PA4 analogique ADC4, TP14. Réseau B11 R32/R34 120 kΩ et R33/R35 40,2 kΩ, rapport nominal 0,335. Sous USB en OFF, appliquer 3,2 et 4,2 V sur émulateur. Pour lecture x en volts, V = 3,2 + (x − x₁)/(x₂ − x₁) avec x₁ et x₂ aux deux points. Rejeter une pente incohérente.
 4. Enregistrer en Flash par carte référence, VDDA, zéros et gains. Format et intégrité à définir avant implémentation. Relire après reset. Vérifier à des points distincts des points d’étalonnage, objectifs ±20 mV et ±30 mA, hystérésis 10 mV et 10 mA. Conserver les mesures brutes et corrigées.
+
+### Calibration absente, corrompue ou incompatible
+
+Exigence E5 à implémenter. Au démarrage avant tout armement, après écriture et à chaque défaut détecté, contrôler la présence du bloc complet, sa version, l’identité de carte, l’intégrité des données et la cohérence physique des coefficients. Rejeter notamment une référence non valide, des nombres non finis, une pente tension non positive, un gain courant de signe incorrect ou un écart de contrôle hors objectifs. Le format Flash, le contrôle d’intégrité et les bornes de plausibilité restent à spécifier et tester avant diffusion.
+
+- Au moindre échec, inhiber immédiatement la charge (MOE = 0, PA8 bas), puis ramener PB8 et PB9 bas et ISET à 0000 une fois CE haut. Maintenir l’inhibition même après retour USB. Aucune substitution automatique par des gains nominaux. Signaler FAULT si le pilote est disponible, éteindre CHG, FULL et les barres de mesure invalides. Exposer le motif sur UART.
+- Garder le diagnostic et la lecture brute accessibles. En atelier, établir les premiers coefficients sans autoriser la charge avec un bloc invalide. Pour le gain initial, utiliser un courant de décharge mesuré indépendamment sur émulateur isolé, USB retiré, en tenant compte du signe. Si le courant est insuffisant pour un étalonnage fiable, suspendre la procédure. Réserver le point en charge à la vérification ou à l’affinage après validation du premier jeu sur banc. Ne jamais lever le verrou sur simple commande UART.
+- Réécrire le bloc complet, redémarrer, relire et contrôler sur des points indépendants. Reprendre seulement après succès, OFF observé sous USB qualifié puis nouvel ON et conditions normales de charge satisfaites. Tester bloc vierge, écriture interrompue, bit altéré, mauvaise carte et valeurs incohérentes avec intégrité correcte. Vérifier le repli puis la récupération, y compris si SW1 reste sur ON.
+
+### Réarmement USB
+
+À la perte de PGOOD_N actif bas, désarmer, effacer CHG et FULL et remettre la consigne à 100 mA une seule fois, y compris en I-REAL. Un retour USB avec SW1 resté ON ne doit jamais suffire. Une position OFF observée uniquement hors USB ne compte pas. Après reset avec SW1 sur ON, imposer la même séquence OFF sous USB valide puis ON. Voir [fiche individuelle, étape 8](../reports/E.pdf#page=10) et [conditions du banc](../reports/E.md#mise-en-service).
 
 ## Brochage
 
