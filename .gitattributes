@@ -4,3 +4,9 @@
 *.kicad_sch text eol=lf
 *.kicad_mod text eol=lf
 *.kicad_sym text eol=lf
+projets/*/fabrication/*.csv text eol=lf
+projets/*/fabrication/*.md text eol=lf
+projets/*/fabrication/*.step text eol=lf
+projets/*/fabrication/SHA256SUMS text eol=lf
+projets/*/fabrication/*.pdf binary
+projets/*/fabrication/*.zip binary

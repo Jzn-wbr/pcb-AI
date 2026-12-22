@@ -1,4 +1,10 @@
-# E1 — Dossier de fabrication du 21 décembre 2026
+# E2 — Dossier de fabrication du 22 décembre 2026
+
+**Complément documentaire à E1 `d369304`.** [Commande](../fabrication/Commande.md) · [Assemblage](../fabrication/Assemblage.md) · [Programmation](../fabrication/Programmation.md) · [Test minimal](../fabrication/Test-minimal.md). Travail limité à la livraison. Sources KiCad et quatre fichiers de production E1 inchangés dans Git. Les résultats KiCad, Gerbv, STEP et fournisseur ci-dessous datent d’E1, sans nouvelle exécution en E2.
+
+Le [plan](../fabrication/Plan-C6-1.pdf) reprend la page 1 de C6 dont D2 conserve le placement. [Reperes.csv](../fabrication/Reperes.csv) rapproche les valeurs et empreintes du PCB des références de BOM, 142 pièces au recto et une sonde séparée. Contrôle des quantités par référence et des 34 cathodes et couleurs avec [LED.csv](../fabrication/LED.csv). [MCU.csv](../fabrication/MCU.csv) reprend B11. Contrôle ciblé des pastilles de programmation, U4, U5, points de premier allumage et réseau de tension. Utiliser les 120 kΩ et 40,2 kΩ de B11 à la place du réseau initial de A. AD de U5.37 à GND confirme 0x3C sur 7 bits selon [Lumissil, table 1](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=7).
+
+Les [attributs Git](../../../.gitattributes) préservent les fins de ligne LF des textes livrés pour que les empreintes restent vérifiables sous Windows et Debian. Les quatre empreintes E1 sont conservées. Restent à définir les plages de réception de TP2 et TP7, le format des coefficients et les commandes firmware. Les objectifs d’étalonnage restent à démontrer.
 
 **Revue du prototype, commande suspendue.** [SPEC §7–10](../SPEC.md) · [PCB D2](../li-charger-1S.kicad_pcb) validé sur `5aee966` · [rapport D](D.md) · [accords](../STATE.md). Aucun changement des sources, du placement ou des règles. Le marquage **C6** sur la carte désigne le placement conservé. Identifier les lots comme D2 sur leur emballage pour éviter toute confusion avec D1.
 
@@ -31,11 +37,8 @@ Mesure de D par distance entre axes moins les demi-largeurs, hors raccords direc
 
 [Tarif d’appel JLCPCB](https://jlcpcb.com/ads/pcb-prototype) de 2 USD pour cinq cartes éligibles jusqu’à 100 × 100 mm. Objectif de 2 à 4 CHF hors port à confirmer par devis, port suisse indicatif 9 CHF. [Estimation A](A.md) de 7,73 à 34,05 CHF par carte, soit 38,65 à 170,25 CHF pour cinq avant déduction du stock, hors cinq J1, vingt condensateurs 2,2 µF, PCB, port et taxes. Aucun devis ni envoi de fichiers. [BOM source](../BOM.csv) identique à la copie, 142 pièces par carte et sonde externe en sus. Confirmer le lot BQ24074, les capacités effectives, 80 résistances 10 kΩ et cinq 4,99 kΩ 0603 ±1 %.
 
-## Mise en service sur chacun des cinq exemplaires
+## Mise en service
 
-1. Identifier la carte et consigner les relevés. Contrôler à réception masque, trous et polarité PH. Vérifier la coupure avant fermeture des trois MSS22D18. Refusion dessus selon les profils des lots, ancrages traversants à contrôler. Examiner ponts, orientations selon [LED.csv](LED.csv), mouillage et pads cachés des QFN par radiographie si disponible. Préserver les quatre vias hors pâte de U1 selon [TI, fig. 12-1](https://www.ti.com/lit/ds/symlink/bq24074.pdf#page=40).
-2. Hors tension, vérifier continuités et absence de court-circuit des rails selon [B](B.md). Ne pas ponter BAT− et GND par les instruments. Sans cellule ni charge externe, CHARGE OFF, NTC ON, alimentation USB-C 5 V limitée à 100 mA au départ. Arrêter en cas de limitation persistante, échauffement ou tension anormale. Contrôler TP2, TP5, TP7 et TP12 par rapport à TP1 selon B, CE ≥1,4 V en OFF.
-3. **Firmware absent.** Avant essais fonctionnels, versionner sources, compilation et image vérifiée selon [MCU.csv](MCU.csv). Pogo JTP1–6, GND, VLOG en mesure seule, TX et RX cible croisés, BOOT0, NRST. Adaptateur haute impédance hors VLOG. En OFF, BOOT0 haut et PB2 bas avant libération du reset, identifier la ROM, écrire et vérifier par wchisp selon [A](A.md). Relâcher BOOT0 et réinitialiser. Contrôler PC15 en entrée, ISET à zéro et CE en OFF même logiciel figé.
-4. Émulateur isolé limité uniquement. Appliquer [SPEC §2–6](../SPEC.md), [matrice B](B.md) et [ADR-037, 039–041](../ADR.md). Tester inversion dans les deux ordres, perte USB et réarmement, NTC, absence, coupure pack et défauts de chaque sortie. Arrêter avant toute limite composant. Une pointe écrêtée par le banc ne qualifie pas SYS. Calibrer tension et courant dans les deux sens, vérifier ±20 mV et ±30 mA, TG2–TG3 sans injection, CC, tactile et affichages. Mesurer températures stabilisées et déclassement selon [D](D.md). Aucune garantie de 1,5 A continu.
+Appliquer la fiche de test sur les cinq exemplaires. Conserver la [matrice B](B.md), les [ADR-037 et 039 à 041](../ADR.md) et les [essais thermiques D](D.md) pour la qualification. Une pointe écrêtée par le banc ne qualifie pas SYS. Aucune garantie de 1,5 A continu.
 
-**Aucun essai physique effectué. Aucune cellule réelle avant validation des protections.** L’accord sur ce dossier ne vaut ni commande ni qualification électrique.
+**Aucun essai physique effectué. Aucune cellule réelle avant validation des protections.** L’accord documentaire ne vaut ni commande ni qualification électrique.
