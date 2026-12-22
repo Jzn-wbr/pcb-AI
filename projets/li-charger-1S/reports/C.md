@@ -2,7 +2,7 @@
 
 [Carte](../kicad/li-charger-1S.kicad_pcb) · [Plan de montage, 11 pages](C.pdf) · [Recto](../images/C-dessus.png) · [Verso](../images/C-dessous.png) · [3D](../images/C-3D.png) · [SPEC](../SPEC.md) · [B12](B.md) · [A13](A.md) · [BOM](../BOM.csv)
 
-**Revue ciblée après B12 validée sur `a03308e`.** C7 conserve le placement C6 et le routage de [D2](D.md) dans la carte E8. Mise à jour de 29 valeurs de résistances, quatre empreintes et 119 champs cachés de B12. Marquage C7 au recto pour éviter la confusion avec C6. Dessin et signature arrière de la base historique conservés. **Ne pas fabriquer avec le dossier E8**. Revalider le routage puis régénérer les deux masques, les cuivres, le pochoir, les instructions et le lot complet en E.
+**C7 validée sur `9eb640e` après B12 validée sur `a03308e`.** C7 conserve le placement C6 et le routage de [D2](D.md) dans la carte E8. Mise à jour de 29 valeurs de résistances, quatre empreintes et 119 champs cachés de B12. Marquage C7 au recto pour éviter la confusion avec C6. Dessin et signature arrière de la base historique conservés. **Ne pas fabriquer avec le dossier E8**. Après accord sur [D3](D.md), régénérer les deux masques, les cuivres, le pochoir, les instructions et le lot complet en E.
 
 ## Choix de placement et contrôle des marges
 

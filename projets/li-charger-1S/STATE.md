@@ -1,8 +1,8 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
-**Phase C · WAITING_APPROVAL · C7 du 22 décembre 2026.** B12 validée sur `a03308e`, aucune modification depuis la revue à la reprise. A13 validée sur `90b65e6`. [Rapport C7](reports/C.md) · [Plan de montage](reports/C.pdf) · [Recto](images/C-dessus.png) · [Verso](images/C-dessous.png) · [3D](images/C-3D.png) · [PCB](kicad/li-charger-1S.kicad_pcb) · [B12](reports/B.md) · [A13](reports/A.md) · [BOM](BOM.csv) · [SPEC](SPEC.md).
+**Phase D · WAITING_APPROVAL · D3 du 22 décembre 2026.** C7 validée explicitement sur `9eb640e`, sans écart à la reprise. [Routage D3](reports/D.md) · [11 vues](reports/D.pdf) · [DRC](reports/DRC.rpt) · [PCB inchangé](kicad/li-charger-1S.kicad_pcb) · [Placement C7](reports/C.md) · [Montage](reports/C.pdf) · [B12](reports/B.md) · [A13](reports/A.md) · [BOM](BOM.csv) · [SPEC](SPEC.md).
 
-**Prochaine action.** Présenter C7 et attendre accord. Zéro violation DRC, connexion ouverte ou écart de parité avec et sans remplissage sous KiCad 10.0.1. Après accord, reprendre en D avec [D2](reports/D.md) comme historique. Préserver les 1 205 segments et 264 vias si les contrôles le permettent, les réservations User.1/2, les retours Kelvin, TG2 et TG3, les départs CC et TKEY et les 14 contacts TG/TM. Recontrôler les huit plages modifiées, le profil, les plans et budgets A13. Vérification Debian 9.0.2 en attente. D et E à revalider. **Gerbers, pochoir et instructions E8 incompatibles.** Aucune commande. Qualifier les MLCC avant fabrication et vérifier sur émulateur avant toute cellule réelle.
+**Prochaine action.** Présenter D3 et attendre accord. ERC, DRC après remplissage et parité vierges sous KiCad 10.0.1 sur copie. Debian 9.0.2 non testé. Cinq valeurs 0603 hors kit maintenues, calculs dans D3. Après accord sur D3, reprendre E sur C7, préserver les sérigraphies, refaire les exports et le pochoir, actualiser la BOM atelier, le plan de pose et les conversions B12. **Ne pas utiliser les livrables E8 avec C7.** Mesures MLCC sous polarisation, réserves fournisseur et essais sur émulateur en attente. Aucun achat ni envoi.
 
 ## Historique des révisions précédentes
 
@@ -96,5 +96,6 @@
 - 22 décembre 2026, E8 demandée sur la base E7 validée. Pochoir recto ajouté, dix fichiers vérifiés dans le ZIP. PCB inchangé. Lot E8 validé explicitement sur `1097c54`, 15 empreintes SHA256 vérifiées.
 - 22 décembre 2026, A12 écartée et A13 approuvée sur `90b65e6`. Cinq PCB, deux ou trois montages de 142 pièces et une sonde externe par carte.
 - 22 décembre 2026, B12 approuvée sur `a03308e`. Accord consigné avant reprise du placement C7.
+- 22 décembre 2026, C7 validée sur `9eb640e`. La question sur les résistances hors kit ne modifie pas la BOM approuvée.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
