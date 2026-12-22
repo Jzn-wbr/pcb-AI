@@ -1,5 +1,5 @@
 (kicad_sch(version 20250114)(generator "eeschema")(uuid "15142056-77c6-5d6c-8b8b-dbd1b93f76c8")(paper "A3")
-(title_block(title "Microcontrôleur et interfaces")(date "2026-12-20")(rev "B11")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
+(title_block(title "Microcontrôleur et interfaces")(date "2026-12-22")(rev "B12")(company "Li-CHARGER 1S")(comment 1 "Prototype • cellule protégée uniquement • essais sur émulateur avant cellule"))
 (lib_symbols (symbol "Li:C"
 		(pin_numbers
 			(hide yes)
@@ -567,7 +567,7 @@
 (text "36 et 35"(exclude_from_sim no)(at 57.15 40.64 0)(effects(font(size 1.5 1.5))(justify left bottom))(uuid "5509c027-809a-587b-95f1-c44964d53092"))
 (text "48 et 47"(exclude_from_sim no)(at 73.66 40.64 0)(effects(font(size 1.5 1.5))(justify left bottom))(uuid "0b9352e5-efd3-5498-8f26-57d86a242e6f"))
 (text "07   /   Microcontrôleur et interfaces"(exclude_from_sim no)(at 15.24 22.86 0)(effects(font(size 3.5 3.5))(justify left bottom))(uuid "33b0bab7-2629-5012-92ff-a0b5f59c00de"))
-(text "Li-CHARGER   /   B11     •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "eaad8302-610c-517a-99de-b55634e4fe91"))
+(text "Li-CHARGER   /   B12     •      PROTOTYPE"(exclude_from_sim no)(at 275.59 22.86 0)(effects(font(size 2.2 2.2))(justify left bottom))(uuid "eaad8302-610c-517a-99de-b55634e4fe91"))
 (polyline(pts(xy 274.32 29.21)(xy 403.86 29.21))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "73555021-bb3d-5bd5-b372-46d5e1b47a10"))
 (polyline(pts(xy 274.32 83.82)(xy 403.86 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "199f4ebe-f246-5e12-90e3-16b9400cbfe9"))
 (polyline(pts(xy 274.32 29.21)(xy 274.32 83.82))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "0495615c-2b35-5a3b-925b-6deaaa5c5c1d"))
@@ -575,7 +575,7 @@
 (text "U4A    /    CH32V203C8T6"(exclude_from_sim no)(at 278.13 35.56 0)(effects(font(size 2.1 2.1))(justify left bottom))(uuid "9192ced0-501b-5bec-9b85-1b8a5eca1439"))
 (polyline(pts(xy 278.13 39.37)(xy 400.05 39.37))(stroke(width 0.24)(type solid)(color 34 95 115 1))(fill(type none))(uuid "d2fb0586-506e-56eb-8b14-b177832c4ac5"))
 (text "VLOG 3,3 V   •   VBAT, VDDA, VDD et VDD_IO."(exclude_from_sim no)(at 278.13 45.72 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "ff65c497-9e04-59c1-9120-82295ffd2395"))
-(text "C11 à C14   •   100 nF X7R 16 V, un par paire."(exclude_from_sim no)(at 278.13 52.07 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "620f0e0d-4477-539d-a484-0456071424cd"))
+(text "C11 à C14   •   100 nF X7R 50 V, un par paire."(exclude_from_sim no)(at 278.13 52.07 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "620f0e0d-4477-539d-a484-0456071424cd"))
 (text "Arrêter les commandes sur alerte de sous-tension."(exclude_from_sim no)(at 278.13 58.42 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "46dc1539-2263-5c2d-816c-751584020263"))
 (text "PVD 101   •   descente typique 2,96 V."(exclude_from_sim no)(at 278.13 64.77 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "969f42f9-d6e3-5f70-a074-156168d04dbd"))
 (text "Horloge interne, remapper PD0 et PD1 en GPIO."(exclude_from_sim no)(at 278.13 71.12 0)(effects(font(size 1.55 1.55))(justify left bottom))(uuid "f1012c63-c29e-59ad-9c65-3a7cc66f1d3c"))

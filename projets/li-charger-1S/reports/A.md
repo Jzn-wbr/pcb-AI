@@ -1,10 +1,10 @@
 # Li-CHARGER 1S — Architecture pour le schéma
 
-> **A13 · proposition du 22 décembre 2026 pour deux ou trois montages sur cinq PCB.** Réouverture après E8 (`1097c54`). Le [schéma](../kicad/li-charger-1S.kicad_sch), le PCB et le dossier de fabrication décrivent encore E8. Aucun de ces fichiers ne permet de monter A13. Conserver le [brochage](MCU.csv), les prises Kelvin et les contraintes de [D2](D.md).
+> **A13 · validée le 22 décembre 2026 sur `90b65e6` pour deux ou trois montages sur cinq PCB.** Réouverture après E8 (`1097c54`). Le [schéma B12](../kicad/li-charger-1S.kicad_sch) applique A13. Le PCB et les exports E8 ne conviennent plus. Conserver le [brochage](MCU.csv), les prises Kelvin et les contraintes de [D2](D.md).
 
 **Périmètre.** Deux CI principaux (chargeur et MCU), trois auxiliaires (pilote LED, LDO et comparateur autonome avant le MCU), une protection ESD à diodes. Aucun changement de fonction. La [BOM](../BOM.csv) affecte chaque passif à ses repères. Les valeurs sont celles des étiquettes du [stock](../../../STOCK.csv), sans mesure physique.
 
-Lire [SPEC.md](../SPEC.md) et [ADR-053 proposé](../ADR.md#adr-053--deux-ou-trois-montages-à-effectif-constant-a13-proposé). Les [contrôles B11](B.md) servent de référence historique. Reprendre les calculs et conversions ci-dessous en B, y compris pour le firmware.
+Lire [SPEC.md](../SPEC.md) et [ADR-053 accepté](../ADR.md). Voir les [contrôles B12](B.md) et transmettre les conversions au firmware.
 
 ## Choix principaux
 

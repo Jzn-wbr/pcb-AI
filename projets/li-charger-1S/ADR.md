@@ -168,6 +168,6 @@ Les trois rapprochements signalés traversent du cuivre continu. L’utilisateur
 
 La proposition `143a3e6` ajoutait sept résistances pour couvrir cinq cartes avec le stock. L’utilisateur refuse l’augmentation du nombre de composants et précise qu’il assemblera deux ou trois cartes.
 
-## ADR-053 — Deux ou trois montages à effectif constant (A13, proposé)
+## ADR-053 — Deux ou trois montages à effectif constant (A13, accepté le 22 décembre 2026 sur `90b65e6`)
 
-Repartir de E8 avec les mêmes repères et les mêmes capacités nominales, en réservant les [kits](../../STOCK.csv) pour trois montages selon la [BOM](BOM.csv) et le [rapport A13](reports/A.md). Conserver six résistances 0603 hors kit par carte pour les marges de charge et de mesure. Si accepté, ce choix remplace les valeurs et boîtiers incompatibles des ADR antérieurs, notamment 033, 036, 039, 047 et 048. Reprendre B à E et qualifier les MLCC avant fabrication.
+Repartir de E8 avec les mêmes repères et les mêmes capacités nominales, en réservant les [kits](../../STOCK.csv) pour trois montages selon la [BOM](BOM.csv) et le [rapport A13](reports/A.md). Conserver six résistances 0603 hors kit par carte pour les marges de charge et de mesure. Ce choix remplace les valeurs et boîtiers incompatibles des ADR antérieurs, notamment 033, 036, 039, 047 et 048. Reprendre B à E et qualifier les MLCC avant fabrication.
