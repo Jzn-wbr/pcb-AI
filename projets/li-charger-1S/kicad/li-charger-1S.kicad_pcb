@@ -46959,7 +46959,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "SHA 14823ab3a82e"
+	(gr_text "SHA 82e1d6e0fbfd"
 		(at 114.6 144.8 0)
 		(layer "B.SilkS")
 		(uuid "3f5c4cd6-ee27-477e-b3d2-4d7397e9080b")

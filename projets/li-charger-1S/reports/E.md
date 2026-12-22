@@ -1,33 +1,10 @@
-# E8 — Dossier de fabrication du 22 décembre 2026
+# E9 — Fabrication du 22 décembre 2026
 
-**E8 validée le 22 décembre 2026 sur `1097c54`.** [Gerber.zip](../fabrication/Gerber.zip) ajoute le [pochoir recto](../fabrication/Gerbers/li-charger-1S-F_Paste.gtp) aux neuf fichiers E7 inchangés. Sources KiCad identiques à `138213e`. Export KiCad 9.0.2 avec les mêmes options Gerber et `--layers F.Paste`. Aucun dépôt au verso. Pour la pose manuelle, format proposé sans cadre 150 × 150 mm, épaisseur indicative 0,10 mm. Vérifier le fichier de production du pochoir avant découpe.
+**Revue documentaire en attente. Commande suspendue.** [D3](D.md) validée sur `82e1d6e0fbfd146b523d62195478259035e92916`, après [A13](A.md), [B12](B.md) et [C7](C.md). [SPEC](../SPEC.md) · [accords](../STATE.md) · [dossier atelier](E.pdf) · [archive fabricant](../fabrication/Gerber.zip).
 
-Gerbv à 1 270 dpi (0,02 mm par pixel), superposition recto sur cuivre, masque et perçages métallisés. Les 441 ouvertures correspondent aux 445 pastilles de pâte KiCad, dont quatre paires superposées sur J1. Quatre fenêtres par plage thermique de U1 et U5. À cette résolution, aucun dépôt hors cuivre exposé ni sur un trou métallisé. Points de mesure, contacts de programmation et curseur exclus. Archive extraite et comparée octet par octet au dossier, dix entrées à la racine. Les 15 empreintes couvrent aussi le ZIP et le PDF actualisé.
+Cinq circuits nus identiques, deux ou trois montages manuels selon ADR-053. Les fichiers E8 ne conviennent plus. Conserver le dessin accepté, le recto C7 et le groupe hirondelle de 252 polygones. Seul le texte SHA au verso change depuis D3. Le retour au texte précédent restitue exactement le blob Git validé. Le marquage `github : Jzn-wbr/pcb-AI` et `SHA 82e1d6e0fbfd` désigne la base propre avant marquage, distincte du commit de livraison. Lecture extérieure vérifiée sur [l’agrandissement](E.pdf#page=4), hauteur 1 mm, trait 0,16 mm. Même emplacement hors curseur et fixations. Finesse des fleurs et vides du dessin inchangés depuis E7, à contrôler sur tirage avec les rondelles et le tactile.
 
-**Dossier E7 validé le 22 décembre 2026 sur `138213e`. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le nouveau lot **D2 / E8**. E5 validée sur `dc3376f` reste disponible dans Git. L’accord couvre les deux sérigraphies, la signature et les fichiers de production.
-
-Le [PDF atelier](E.pdf) montre l’assemblage en couverture, les options de commande p. 2, les vues Gerbv p. 3–5, la pose p. 6–8, l’assemblage et la programmation p. 9 et la fiche de test p. 10. Conserver le brochage du programmateur p. 9, le verso porte uniquement la signature. [Interface firmware](../fabrication/Programmation.md).
-
-### Signature E7
-
-En bas à droite du verso, deux textes KiCad en miroir, hauteur 1 mm, trait 0,16 mm, hors réservation tactile. Le marquage `github : Jzn-wbr/pcb-AI` et `SHA 14823ab3a82e` renvoie au [commit E6 avant signature](https://github.com/Jzn-wbr/pcb-AI/commit/14823ab3a82e303647f3483ff7c58f0e6601840f). Le commit de livraison E7 contient cet ajout. Ne pas confondre le SHA de référence imprimé avec les SHA256 des fichiers livrés.
-
-Par rapport à E6, seul le Gerber B.SilkS change parmi les neuf fichiers. Rendu Gerbv comparé à 508 dpi, différences limitées à la signature. Aucune superposition avec une ouverture, 312 usinages concordants. ERC et DRC avec parité vierges, y compris après remplissage sur copie pour le DRC. PDF p. 1 et 4 actualisé, vérifier la lecture après impression et montage.
-
-### Finition E6 conservée
-
-- Recto, cadre du curseur élargi incluant les valeurs extrêmes, l’unité, le geste et les conditions de réglage. Les deux lignes génériques des points de test ont disparu. Noms des signaux, consignes de sécurité et polarités conservés.
-- [Verso vu de l’extérieur](../images/serigraphie/Verso-E7.png), groupe KiCad « Hirondelle - verso » de 252 polygones sur B.SilkS. Les 38 contacts donnent 20 cœurs de fleurs, 17 baies et un œil. Les quatre ancrages de J1 forment les ailes des libellules. Le métal et les soudures auront l’aspect de la finition réelle. Aucun dessin dans la bande des électrodes. Voir [l’étude](C.md#propositions-de-sérigraphie).
-- Comparaison des objets KiCad avec `4b54983` identique hors sérigraphie et groupe graphique. Les 507 objets graphiques de sérigraphie coïncident avec la copie choisie. Le classement des tracés change lors de la sauvegarde native. Les deux rendus Gerbv concordent pixel par pixel à 508 dpi avec les propositions acceptées.
-- Seuls les deux Gerbers de sérigraphie ont changé dans le dossier Gerbers. Réexport des neuf fichiers, comparaison des sept autres hors dates, relecture du lot final sous Gerbv et vérification des 13 empreintes. Couverture des 264 vias et ouvertures de mesure conservées. ERC et DRC avec parité relancés, DRC également après remplissage sur copie. Résultats vierges. STEP de E5 conservé, sans sérigraphie. Contrôler sur le premier exemplaire la finesse des fleurs, la lisibilité du curseur et sa sensibilité.
-
-Le [plan](E.pdf#page=6) reprend la page 1 de C6 dont D2 conserve le placement. La [table de pose](E.pdf#page=7) rapproche les valeurs et empreintes du PCB des références de BOM, 142 pièces au recto et une sonde séparée. Contrôle des quantités par référence et des 34 cathodes et couleurs avec [les canaux LED](../fabrication/Programmation.md#led). [Le brochage](../fabrication/Programmation.md#brochage) reprend B11. Contrôle ciblé des pastilles de programmation, U4, U5, points de premier allumage et réseau de tension. Utiliser les 120 kΩ et 40,2 kΩ de B11 à la place du réseau initial de A. AD de U5.37 à GND confirme 0x3C sur 7 bits selon [Lumissil, table 1](https://lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf#page=7).
-
-Les [attributs Git](../../../.gitattributes) préservent les fins de ligne LF des textes livrés pour que les empreintes restent vérifiables sous Windows et Debian. En E4, les neuf fichiers extraits ont été comparés individuellement par SHA256 au contenu du ZIP D2 de E3 `fbe1820` avant son retrait. BOM et STEP inchangés. Restent à définir le format des coefficients et les commandes firmware. Les objectifs d’étalonnage restent à démontrer.
-
-[SPEC §7–10](../SPEC.md) · [routage D2](D.md) validé sur `5aee966` · [accords](../STATE.md).
-
-[Gerbers et perçages](../fabrication/Gerbers/) · [Contrôle recto, verso et perçages](E.pdf#page=3) · [STEP](../fabrication/Li-CHARGER-1S-D2.step) · [BOM](../fabrication/BOM.csv) · [Empreintes numériques](../fabrication/SHA256SUMS). Depuis fabrication/, lancer `sha256sum -c SHA256SUMS`. Dans GerbView de KiCad, charger les huit Gerbers puis les deux fichiers de perçage Excellon PTH et NPTH du même répertoire. [Plan de montage](E.pdf#page=6) et [schéma](B.pdf) pour l’atelier. Pochoir recto inclus. Aucun fichier de placement machine demandé.
+[Gerbers et perçages](../fabrication/Gerbers/) · [Contrôle recto, verso et perçages](E.pdf#page=3) · [STEP](../fabrication/Li-CHARGER-1S-D3.step) · [BOM](../fabrication/BOM.csv) · [Empreintes numériques](../fabrication/SHA256SUMS). Depuis fabrication/, lancer `sha256sum -c SHA256SUMS`. Dans GerbView de KiCad, charger les huit Gerbers puis les deux fichiers de perçage Excellon PTH et NPTH du même répertoire. [Plan de montage](E.pdf#page=6) et [schéma](B.pdf) pour l’atelier. Pochoir recto inclus. Aucun fichier de placement machine demandé.
 
 ## Paramètres et points à confirmer avant commande
 
@@ -35,9 +12,18 @@ Cinq cartes individuelles identiques, FR4 98 × 96 mm, 1,6 mm ±10 %, deux couch
 
 [Capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) relues le 21 décembre. [Profil et limites de C](C.md). Piste minimale 0,12 mm pour 0,10 publié, vias 0,50 ou 0,60 sur 0,30 mm, lumières ≥0,50 mm et longueur ≥2 largeurs satisfaites. J1 à la limite de 0,20 mm près des pions. U5 au pas de 0,40 mm, plages de 0,25 mm, intervalle nominal 0,15 mm, au minimum CMS entre réseaux. Pont vert minimal publié de 0,10 mm. Demander le maintien des ponts et la confirmation de planéité du HASL sans plomb pour les QFN et l’appui sur plaque. Finition retenue le 22 décembre 2026 selon [ADR-051](../ADR.md) — HASL sans plomb. En cas de refus, demander une décision avant tout changement. Vérifier aussi le centrage des pointes après finition.
 
-### Rectificatif des trois espacements
 
-Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Gerbers/li-charger-1S-F_Cu.gtl). Ce rectificatif remplace la réserve sur les trois encoches de la page 2 du PDF E7 archivé dans Git. Le calcul initial soustrayait les demi-largeurs à la distance entre axes de deux segments sans tenir compte du cuivre intermédiaire. Les trois intervalles sont occupés par du cuivre du même réseau. Aucun reroutage justifié par ces mesures.
+
+## Contrôles numériques
+
+- KiCad 10.0.1 Windows. Debian 9.0.2 non testé pour E9. Projet inchangé et profil DRC SHA256 `292b812a764c76785446b9de5e00c9e76bc58bd4019071f1f99294e81f3874d2`. Sur copie isolée, ERC et DRC toutes sévérités avec code de retour sur violation, DRC avec `--refill-zones --save-board --all-track-errors --schematic-parity`. Aucun défaut, manque de connexion ou écart de parité. Différence symétrique des polygones remplis par zone après union, 0 mm² pour chacune des deux zones. Export depuis le [PCB enregistré](../kicad/li-charger-1S.kicad_pcb), sans réécriture par KiCad 10.
+- `kicad-cli pcb export gerbers --no-x2 --no-netlist --disable-aperture-macros` sur F.Cu, B.Cu, F.Mask, B.Mask, F.Paste, F.SilkS, B.SilkS et Edge.Cuts. Gerber absolu 4.6 mm. `pcb export drill --excellon-separate-th --excellon-oval-format alternate --excellon-units mm --excellon-zeros-format decimal`. Origine commune, aucun miroir. Contour X 100 à 198, Y −151 à −55 mm. Comparaison aux mêmes exports avant signature hors dates et identification du projet temporaire, seul B.SilkS diffère.
+- Gerbv 2.10.0 sous Ubuntu, dix rendus de même origine à 1 016 dpi (0,025 mm/pixel). Superpositions [p. 3 à 5](E.pdf#page=3). Comparaison des centres, dimensions orientées et métallisation avec les pastilles et vias du PCB au millième de mm. 306 PTH dont 264 vias et 38 points Ø0,30 et quatre G85 horizontaux sur J1 (deux 1,40 × 0,60 et deux 1,70 × 0,60). Six NPTH dont deux Ø0,60 et quatre Ø3,20. Aucun pixel PTH hors cuivre, NPTH sur cuivre ou sérigraphie sur ouverture. Points ouverts des deux côtés, centres de vias couverts. Cette inspection complète les mesures géométriques de D3 sans garantir la gravure ni le recalage.
+- [Pochoir](../fabrication/Gerbers/li-charger-1S-F_Paste.gtp) recto seul. 445 pastilles, 441 centres distincts après les quatre paires superposées de J1. Quatre fenêtres sur chacun des pads thermiques de U1 et U5. Dépôt confirmé aux centres, y compris sur C1, C8, C9 et C15 en 0603. Aucun pixel de pâte hors cuivre exposé ou sur perçage. Aucun dépôt sur les contacts de test ou le curseur. ZIP extrait sous /tmp, dix fichiers à la racine identiques octet par octet. Quinze empreintes finales. STEP exporté par `pcb export step`, 143 occurrences au premier niveau avec la carte. Modèles simplifiés selon C, sans validation mécanique physique.
+
+### Trois espacements du recto
+
+Les mesures historiques entre axes moins les demi-largeurs ignoraient les raccords. Les lignes ci-dessous restent occupées par du cuivre du même réseau sur le [tracé final](../fabrication/Gerbers/li-charger-1S-F_Cu.gtl).
 
 | Réseau | Distance initiale (mm) | Cuivre traversé sur le recto |
 |---|---:|---|
@@ -45,24 +31,22 @@ Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Ger
 | CC1_ADC6 | 0,200 | Pastille 1 de R3 et raccord horizontal |
 | BAT_NEG_CONN | 0,220 | Piste de 0,15 mm vers TP4, raccordée à celle de 1,25 mm |
 
-Contrôle local dans KiCad puis sur le rendu Gerbv à 2 540 dpi (0,01 mm par pixel). Depuis le coin supérieur gauche en mm, x vers la droite et y vers le bas, vérifier x = 46,65 de y = 29,175 à 29,45, y = 34,8 de x = 13,50 à 13,85 et x ≈ 85 de y = 57,05 à 57,97. Cette vérification ne couvre pas tous les espacements de la carte.
+Contrôle local dans KiCad puis sur le rendu Gerbv à 1 016 dpi (0,025 mm par pixel). Depuis le coin supérieur gauche en mm, x vers la droite et y vers le bas, vérifier x = 46,65 de y = 29,175 à 29,45, y = 34,8 de x = 13,50 à 13,85 et x ≈ 85 de y = 57,05 à 57,97. Cette vérification ne couvre pas tous les espacements de la carte.
 
-**Q13 à Q16 — vias conservés en place selon ADR-051.** Faire confirmer au fabricant la couverture des vias GND proches des pastilles 2. Le bord du trou est à 0,125 mm de la plage CMS. Une ouverture du masque reliant la plage au trou pourrait drainer la brasure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu.
+**Q13 à Q16 — vias conservés en place selon ADR-051.** Faire confirmer au fabricant la couverture des vias GND proches des pastilles 2. Le bord du trou est à 0,125 mm de la plage CMS. Le masque sépare le trou de la plage sur le tracé. Conserver cette géométrie au contrôle CAM selon la décision antérieure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu.
 
-## Contrôle du lot numérique
 
-- KiCad 9.0.2. [Projet](../kicad/li-charger-1S.kicad_pro) inchangé, [profil actif](../kicad/li-charger-1S.kicad_dru) identique à [l’original](../kicad/rules/JLCPCB-2L-1oz.kicad_dru), SHA256 `292b812a764c76785446b9de5e00c9e76bc58bd4019071f1f99294e81f3874d2`. ERC vierge. DRC avec `--all-track-errors --schematic-parity --exit-code-violations` sur D2 puis après remplissage par ZONE_FILLER sur copie, zéro violation, connexion manquante ou écart de parité. Le recalcul modifie des sommets de polygones. Exports E6 depuis la carte D2 enregistrée avec la nouvelle sérigraphie et ses remplissages validés.
-- `kicad-cli pcb export gerbers` avec `--no-x2 --no-netlist --disable-aperture-macros`, cuivre, masque et sérigraphie de chaque face et Edge.Cuts. `pcb export drill --excellon-separate-th --excellon-oval-format alternate`. Gerbers absolus 4.6 et Excellon décimaux en mm, origine commune, sans miroir. Contour X 100 à 198 et Y −151 à −55. Verso retourné uniquement pour le PDF.
-- Archive initiale testée et extraite en E1. Gerbv 2.10.0, inspection des neuf couches et superpositions à 508 dpi. Comparaison de chaque centre, diamètre, métallisation et dimension orientée avec pcbnew à 0,001 mm. **306 usinages métallisés** dont 264 vias et 38 points Ø0,30, deux lumières 1,40 × 0,60 et deux 1,70 × 0,60 en G85. **Six NPTH** dont deux Ø0,60 et quatre Ø3,20 aux entraxes 90 × 88 mm.
-- Aux centres des 312 usinages, présence du perçage et ouverture de masque selon le type sur les deux faces. Aucun pixel PTH hors cuivre, NPTH sur cuivre ou sérigraphie sur ouverture. Curseur sous masque continu. Résolution de 0,05 mm par pixel, sans tolérances de gravure, recalage ou modification CAM. STEP relu avec Open Cascade, 143 éléments dont la carte. [Modèles simplifiés et licences](C.md), notamment J5, glissières et pad de U1.
 
-## Budget et montage
+## Montage et stock
 
-[Tarif d’appel JLCPCB](https://jlcpcb.com/ads/pcb-prototype) de 2 USD pour cinq cartes éligibles jusqu’à 100 × 100 mm. Objectif de 2 à 4 CHF hors port à confirmer par devis, port suisse indicatif 9 CHF. [Estimation A](A.md) de 7,73 à 34,05 CHF par carte, soit 38,65 à 170,25 CHF pour cinq avant déduction du stock, hors cinq J1, vingt condensateurs 2,2 µF, PCB, port et taxes. Aucun devis ni envoi de fichiers. [BOM source](../BOM.csv) identique à la copie, 142 pièces par carte et sonde externe en sus. Confirmer le lot BQ24074, les capacités effectives, 80 résistances 10 kΩ et cinq 4,99 kΩ 0603 ±1 %.
+[Plan C7 et table de pose](E.pdf#page=6) rapprochés de la [BOM source](../BOM.csv) et de l’export temporaire de positions, 142 repères distincts au recto. Une CTN externe sur J6. Aucune variante DNP. Les 53 exclusions sont intégrées au PCB (TP1–24, TG1–10, TM1–4, JTP1–6, E1–5 et H1–4). [Interface B12](../fabrication/Programmation.md) actualisée pour les codes ISET et les conversions de mesure. Vérification des réseaux de U4, des pogo, des points critiques, de U5.37 à GND et des 34 couleurs et cathodes vers U5. Refaire la calibration par carte. Firmware absent.
+
+- [Stock](../../../STOCK.csv) et [budget A13](A.md). Par carte, 49 résistances 0603 du kit et 16 MLCC. Maximum pour trois montages de 18 par valeur, sur 20 résistances ou 25 condensateurs disponibles. Avant fabrication qualifier les capacités effectives sous tension et température, au moins 1 µF pour chacun des quatre 2,2 µF, 4,7 à 47 µF par groupe BAT et OUT. Vérifier les transitoires sur les 6,3 V. Si insuffisant, rouvrir A avant tout changement.
+- Hors kit ±1 %, 4 ou 6 résistances de 120 kΩ et 2 ou 3 de chaque valeur 1,21, 2,43, 3,48 et 8,66 kΩ. Estimation A13 pour ces six pièces par carte de 0,12–0,60 CHF pour deux ou 0,18–0,90 CHF pour trois hors lots et port. Confirmer le shunt R9, les PTC, la sonde, les références génériques des barrettes et LED et le lot de U1. Objectif historique PCB de 2 à 4 CHF les cinq et port de 9 CHF, pochoir à chiffrer. Aucun envoi, devis ou retour CAM. Comparer tout retour fournisseur aux dix fichiers avant accord. Enregistrer date, réponse, devis et lot.
 
 ## Mise en service
 
-E5 complète E4 `2a07854` sans changement des fichiers de production. [Fiche individuelle, p. 10](E.pdf#page=10) et [contrat firmware](../fabrication/Programmation.md). Comparaison des rendus des pages 1 à 9 identiques hors pied de page, relecture de la fiche et vérification des empreintes finales. Aucun essai sur carte.
+[Fiche individuelle](E.pdf#page=10) et [contrat firmware](../fabrication/Programmation.md). Commencer par la carte 01. Conserver les verdicts en attente si les critères ou le banc manquent.
 
 **Premier allumage, étapes 3 et 4.** Vers TP1, à environ 25 °C, sans cellule, programmateur ni charge externe, après stabilisation. Banc 5,00 V limité à 100 mA, hors limitation en régime établi. Accepter si tout l’intervalle mesure ± incertitude est dans la plage. En cas de chevauchement d’une borne, suspendre le verdict et affiner la mesure. Hors plage, couper et diagnostiquer.
 
@@ -75,12 +59,6 @@ E5 complète E4 `2a07854` sans changement des fichiers de production. [Fiche ind
 
 En I-SET, suivre la page 10. Enregistrer TP23, TP16 et TP12 avec le courant de l’émulateur. Vérifier que VLOG reste présent et que U4 ne redémarre pas. Une coupure de VLOG invalide ce test de maintien. Dès perte USB, ARM doit tomber, CE rester inactif jusqu’au nouvel ON et aucune impulsion de recharge ne doit apparaître au retour. Arrêter au moindre réarmement spontané. Vérifier la remise unique à 100 mA et le réarmement volontaire. En qualification, répéter en I-REAL, puis tester séparément le démarrage complet sans émulateur avec ON maintenu, sans autorisation de charge. Conserver les essais de gel logiciel de [B](B.md).
 
-Appliquer la fiche de test sur les cinq exemplaires. Conserver la [matrice B](B.md), les [ADR-037 et 039 à 041](../ADR.md) et les [essais thermiques D](D.md) pour la qualification. Une pointe écrêtée par le banc ne qualifie pas SYS. Aucune garantie de 1,5 A continu.
+Appliquer la fiche de test sur chaque exemplaire assemblé. Conserver la [matrice B](B.md), les [ADR-037 et 039 à 041](../ADR.md) et les [essais thermiques D](D.md) pour la qualification. Une pointe écrêtée par le banc ne qualifie pas SYS. Aucune garantie de 1,5 A continu.
 
 **Aucun essai physique effectué. Aucune cellule réelle avant validation des protections.** L’accord documentaire ne vaut ni commande ni qualification électrique.
-
-## Migration des fichiers KiCad
-
-Le 22 décembre 2026, déplacement depuis `4762d07` vers [kicad/](../kicad/). Seuls les chemins des huit feuilles, les mentions de ces chemins dans le PCB et les deux tables de bibliothèques changent dans les sources KiCad. [PDF B](B.pdf) et [aperçu](../images/B.png) réexportés pour afficher ces chemins. XML KiCad identique hors date et chemins, 128 réseaux. Projet, règles, modèles et géométrie inchangés.
-
-Avec KiCad 9.0.2 sur une copie isolée, neuf feuilles accessibles, ERC, DRC et parité vierges, export STEP de 142 composants. Les sept Gerbers et deux Excellon réexportés concordent hors dates avec E5. Les 13 empreintes de cette livraison historique concordaient. Aucun changement de révision de fabrication ni de réserve fournisseur.
