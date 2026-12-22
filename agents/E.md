@@ -15,19 +15,23 @@ Comparer la géométrie réellement exportée à la carte validée, y compris d�
 - Isoler le ZIP du circuit nu. Vérifier intégrité et liste exacte des couches et fichiers d’usinage, sans doublon ni ancienne révision. Fournir hors ZIP le PDF de contrôle, le STEP si possible et une fiche de commande avec options, dimensions, empilage, finition, tolérances utiles, quantités, marquages, prix estimés ou devis daté et réserves.
 - Conserver le format commun de BOM.csv. Ajouter une table par repère reliant à la ligne de BOM, valeur, empreinte et face. Rapprocher les quantités par référence du PCB et de la variante. Expliquer chaque exclusion, accessoire, DNP et référence générique à confirmer. Repérer les manques pour le lot.
 - Pour une pose machine ou un pochoir demandé, séparer les exports correspondants. Vérifier les conventions du prestataire, origine, face, rotations, repères de polarité, concordance pose/BOM et ouvertures de pâte, en particulier aux pads exposés. Signaler toute opération manuelle.
-- Inclure les trois documents ci-dessous et leurs annexes opérationnelles locales. Tester leur lecture avec le seul dossier livré. Réutiliser les vues et tables validées, vérifier les copies contre leur source et les signaux critiques contre les pastilles finales. Ne pas recopier une ancienne révision. Marquer les éléments sans objet ou manquants et leurs conséquences.
+- Limiter la documentation à un rapport de reprise `reports/E.md`, un seul PDF pour les humains `fabrication/E.pdf` et, pour une carte programmable, `fabrication/Programmation.md` pour l’IA qui développera le firmware. Conserver à côté les fichiers techniques utiles, ZIP, BOM, STEP, SHA256SUMS et exports de production demandés. Aucun PDF de contrôle séparé, fiche Markdown supplémentaire ou CSV annexe de documentation.
+- Composer E.pdf dans le style de D.pdf avec pagination continue, révision, titres, vues légendées et sens de lecture. Y réunir fiche de commande, réserves fournisseur, contrôle recto/verso et usinages, plan de pose, table des repères par ligne de BOM, assemblage, accès de programmation et fiche de test imprimable sur une page. Réutiliser les vues validées sans anciens cartouches ni renvois périmés. Préserver les détails au zoom.
+- Vérifier les tables contre leur source et les signaux critiques contre les pastilles finales. Relire les pages rendues du PDF, contrôler les recadrages, la lisibilité, les liens et les espaces de relevé. Tester la reprise avec le seul dossier livré. Signaler les éléments manquants et leurs conséquences.
 
-### Assemblage.md
+### Assemblage dans E.pdf
 
 Fournir un plan lisible par face montée avec sens de vue et repères, les contrôles à réception, l’ordre de montage adapté au procédé, les détrompeurs, broches 1, polarités et variantes sensibles. Préciser les contraintes de pâte, de refusion, de reprise et les limites de l’inspection des joints cachés. Identifier la première carte à contrôler avant poursuite du lot.
 
 ### Programmation.md
 
+Intégrer directement les tables GPIO et les correspondances de canaux dans ce fichier autonome. Garder dans E.pdf les informations nécessaires à l’opérateur pour identifier la cible, raccorder, programmer et vérifier la carte.
+
 Documenter cible, alimentation, connecteur vu côté carte, sens des lignes, reset, démarrage et récupération. Joindre le tableau broche physique/GPIO/réseau/fonction/sens, niveaux actifs, états sûrs, remappages et conflits. Pour chaque bus, préciser instance, périphériques, adresses I²C sur 7 bits et straps, paramètres et séquences utiles. Donner les conversions, unités, signes, points et conditions de calibration, stockage, relecture, comportement si invalide et contrôle indépendant.
 
 Si disponible, identifier le firmware compatible, les versions des outils et les commandes éprouvées de compilation, écriture et vérification. Sinon séparer la spécification d’interface des opérations impossibles. Ne jamais présenter une image ou une procédure non testée comme validée.
 
-### Test-minimal.md
+### Contrôle minimal dans E.pdf
 
 Prévoir une fiche à renseigner par carte avec identifiant, révisions, opérateur, date, banc et verdict. Pour chaque étape indiquer état initial, stimulus et limites, point et référence de mesure, valeur attendue, critère d’acceptation ou d’arrêt, relevé et action en cas d’écart. Distinguer nominal, tolérance justifiée et limite absolue. Si un critère manque, laisser le verdict concerné en attente.
 
