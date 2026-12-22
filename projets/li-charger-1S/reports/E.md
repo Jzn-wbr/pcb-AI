@@ -31,15 +31,19 @@ Cinq cartes individuelles identiques, FR4 98 × 96 mm, 1,6 mm ±10 %, deux couch
 
 [Capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) relues le 21 décembre. [Profil et limites de C](C.md). Piste minimale 0,12 mm pour 0,10 publié, vias 0,50 ou 0,60 sur 0,30 mm, lumières ≥0,50 mm et longueur ≥2 largeurs satisfaites. J1 à la limite de 0,20 mm près des pions. U5 au pas de 0,40 mm, plages de 0,25 mm, intervalle nominal 0,15 mm, au minimum CMS entre réseaux. Pont vert minimal publié de 0,10 mm. Demander le maintien des ponts et la confirmation de planéité du HASL sans plomb pour les QFN et l’appui sur plaque. Si refus, chiffrer ENIG et soumettre le surcoût avant de changer de finition. Vérifier aussi le centrage des pointes après finition.
 
-**Réserve de fabricabilité.** JLCPCB indique 0,25 mm entre pistes du même réseau. D2 présente trois jeux inférieurs entre segments proches d’un coude au recto. Repères en mm depuis le coin haut gauche, x vers la droite, y vers le bas.
+### Rectificatif des trois espacements
 
-| Réseau | Jeu en mm | Zone à montrer au fabricant |
+Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Gerbers/li-charger-1S-F_Cu.gtl). Ce rectificatif remplace la réserve sur les trois encoches de la page 2 du PDF E7 archivé. Le calcul initial soustrayait les demi-largeurs à la distance entre axes de deux segments sans tenir compte du cuivre intermédiaire. Les trois intervalles sont occupés par du cuivre du même réseau. Aucun reroutage justifié par ces mesures.
+
+| Réseau | Distance initiale (mm) | Cuivre traversé sur le recto |
 |---|---:|---|
-| I2C_SDA | 0,155 | 46,65 / 29,3 |
-| CC1_ADC6 | 0,200 | 13,7 / 34,8 |
-| BAT_NEG_CONN | 0,220 | 84,5 / 57,5 |
+| I2C_SDA | 0,155 | Pastille 2 de R39 |
+| CC1_ADC6 | 0,200 | Pastille 1 de R3 et raccord horizontal |
+| BAT_NEG_CONN | 0,220 | Piste de 0,15 mm vers TP4, raccordée à celle de 1,25 mm |
 
-Mesure de D par distance entre axes moins les demi-largeurs, hors raccords directs et segments reliés par un seul segment. Un résidu de cuivre peut fermer une encoche du même potentiel. Faire confirmer ces géométries et les 0,125 mm entre trou de via et plage CMS de même réseau à Q13–16, où une ouverture de masque pourrait drainer la brasure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu. Le DRC seul ne tranche pas ces points.
+Contrôle local dans KiCad puis sur le rendu Gerbv à 2 540 dpi (0,01 mm par pixel). Depuis le coin supérieur gauche en mm, x vers la droite et y vers le bas, vérifier x = 46,65 de y = 29,175 à 29,45, y = 34,8 de x = 13,50 à 13,85 et x ≈ 85 de y = 57,05 à 57,97. Cette vérification ne couvre pas tous les espacements de la carte.
+
+**Réserve maintenue pour Q13 à Q16.** Faire confirmer au fabricant la couverture des vias GND proches des pastilles 2. Le bord du trou est à 0,125 mm de la plage CMS. Une ouverture du masque reliant la plage au trou pourrait drainer la brasure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu.
 
 ## Contrôle du lot numérique
 

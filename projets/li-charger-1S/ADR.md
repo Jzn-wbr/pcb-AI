@@ -116,7 +116,7 @@ Conserver le pilotage par le CH32 et câbler PGOOD_N également sur PB12, entré
 Conserver OPA2 et remplacer ses deux couples de résistances par 120 kΩ et 40,2 kΩ avec 4,7 kΩ de PA4 à GND. Le diviseur limite la tension en inversion même si la sortie de l’amplificateur flotte. Le gain nominal devient 0,335 et la sensibilité aux courants de fuite augmente.
 
 ## ADR-037 — Maintien de SYS jusqu’aux essais (B, accepté le 18 décembre 2026)
-Après examen du risque de pointe, l’utilisateur conserve le PMOS et le 1206L050YR de SYS, avec 350 mA visés en continu. Le déclassement à 100 mA par changement de PTC est écarté. La tenue en défaut reste à établir sur émulateur limité et dans les limites documentées avant toute cellule réelle.
+Après examen du risque de pointe, l’utilisateur conserve le PMOS et le 1206L050YR de SYS, avec 350 mA visés en continu. Le déclassement à 100 mA par changement de PTC est écarté. La tenue en défaut reste à établir sur émulateur limité et dans les limites documentées avant toute cellule réelle. Le 22 décembre 2026, l’utilisateur accepte explicitement le risque résiduel de court-circuit SYS pour cette conception. Les essais et les exigences de protection de la section 6 restent applicables.
 
 ## ADR-038 — Connecteur USB-C réutilisable (B3, accepté le 18 décembre 2026, remplace le choix J1 d’ADR-034)
 L’utilisateur retient le HRO TYPE-C-31-M-12 et le lot AliExpress de 20 comme piste d’achat. Les quatre ancrages traversants et les lignes USB 2.0 répondent au souhait de réutilisation sur d’autres cartes. Sur ce chargeur, conserver CC1 et CC2 indépendants et laisser les données libres. Vérifier le lot contre le [plan HRO](sources/TYPE-C-31-M-12.pdf).
