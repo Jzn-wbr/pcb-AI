@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
-**Sérigraphie · propositions en attente du choix du verso.** [Recto](images/serigraphie/Recto.png) et [comparatif A, B, C](images/serigraphie/Comparatif.png) étudiés sur copies de `67adc86`. Voir [la reprise en C](reports/C.md#propositions-de-sérigraphie). E5 reste le dossier de référence, sans ces variantes.
+**Sérigraphie · recto validé, choix du verso en attente.** [Recto](images/serigraphie/Recto.png) accepté sur `c17fc03`. [Nouveaux versos D et E](images/serigraphie/Versos-DE.png) sur copies de D2. Voir [la reprise en C](reports/C.md#propositions-de-sérigraphie). Intégrer ensemble les deux faces après choix. E5 reste le dossier de référence, sans ces variantes.
 
 **Phase E · APPROVED — dossier E5 sur `dc3376f` validé le 22 décembre 2026.** Base E4 `2a07854`. Seuils du banc, repli sur calibration invalide et retour USB ajoutés au protocole. [Gerbers et perçages](fabrication/Gerbers/). [Rapport E](reports/E.md) · [Dossier atelier](reports/E.pdf) · [Programmation](fabrication/Programmation.md) · [SHA256](fabrication/SHA256SUMS).
 
@@ -81,4 +81,5 @@
 
 - 22 décembre 2026, migration demandée depuis `4762d07` vers [kicad/](kicad/). Ouvrir [le projet](kicad/li-charger-1S.kicad_pro) avec ses huit [sous-feuilles](kicad/sheets/). Les validations A à E sont conservées. Voir [les contrôles de migration](reports/E.md#migration-des-fichiers-kicad).
 
+- 22 décembre 2026, accord sur le recto de `c17fc03` uniquement. Les versos A à C laissent trop de contacts sans rôle graphique. Nouvelles propositions D et E en attente.
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.
