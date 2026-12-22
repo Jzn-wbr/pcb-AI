@@ -1,6 +1,10 @@
-# E7 — Dossier de fabrication du 22 décembre 2026
+# E8 — Dossier de fabrication du 22 décembre 2026
 
-**Dossier E7 validé le 22 décembre 2026 sur `138213e`. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le lot **D2 / E7**. E5 validée sur `dc3376f` reste disponible dans Git. L’accord couvre les deux sérigraphies, la signature et les fichiers de production.
+**E8 en attente de validation.** [Gerber.zip](../fabrication/Gerber.zip) ajoute le [pochoir recto](../fabrication/Gerbers/li-charger-1S-F_Paste.gtp) aux neuf fichiers E7 inchangés. Sources KiCad identiques à `138213e`. Export KiCad 9.0.2 avec les mêmes options Gerber et `--layers F.Paste`. Aucun dépôt au verso. Pour la pose manuelle, format proposé sans cadre 150 × 150 mm, épaisseur indicative 0,10 mm. Vérifier le fichier de production du pochoir avant découpe.
+
+Gerbv à 1 270 dpi (0,02 mm par pixel), superposition recto sur cuivre, masque et perçages métallisés. Les 441 ouvertures correspondent aux 445 pastilles de pâte KiCad, dont quatre paires superposées sur J1. Quatre fenêtres par plage thermique de U1 et U5. À cette résolution, aucun dépôt hors cuivre exposé ni sur un trou métallisé. Points de mesure, contacts de programmation et curseur exclus. Archive extraite et comparée octet par octet au dossier, dix entrées à la racine. Les 15 empreintes couvrent aussi le ZIP et le PDF actualisé.
+
+**Dossier E7 validé le 22 décembre 2026 sur `138213e`. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le nouveau lot **D2 / E8**. E5 validée sur `dc3376f` reste disponible dans Git. L’accord couvre les deux sérigraphies, la signature et les fichiers de production.
 
 Le [PDF atelier](E.pdf) montre l’assemblage en couverture, les options de commande p. 2, les vues Gerbv p. 3–5, la pose p. 6–8, l’assemblage et la programmation p. 9 et la fiche de test p. 10. Conserver le brochage du programmateur p. 9, le verso porte uniquement la signature. [Interface firmware](../fabrication/Programmation.md).
 
@@ -23,7 +27,7 @@ Les [attributs Git](../../../.gitattributes) préservent les fins de ligne LF de
 
 [SPEC §7–10](../SPEC.md) · [routage D2](D.md) validé sur `5aee966` · [accords](../STATE.md).
 
-[Gerbers et perçages](../fabrication/Gerbers/) · [Contrôle recto, verso et perçages](E.pdf#page=3) · [STEP](../fabrication/Li-CHARGER-1S-D2.step) · [BOM](../fabrication/BOM.csv) · [Empreintes numériques](../fabrication/SHA256SUMS). Depuis fabrication/, lancer `sha256sum -c SHA256SUMS`. Dans GerbView de KiCad, charger les sept Gerbers puis les deux fichiers de perçage Excellon PTH et NPTH du même répertoire. [Plan de montage](E.pdf#page=6) et [schéma](B.pdf) pour l’atelier. Aucun fichier de pose ni pochoir demandé.
+[Gerbers et perçages](../fabrication/Gerbers/) · [Contrôle recto, verso et perçages](E.pdf#page=3) · [STEP](../fabrication/Li-CHARGER-1S-D2.step) · [BOM](../fabrication/BOM.csv) · [Empreintes numériques](../fabrication/SHA256SUMS). Depuis fabrication/, lancer `sha256sum -c SHA256SUMS`. Dans GerbView de KiCad, charger les huit Gerbers puis les deux fichiers de perçage Excellon PTH et NPTH du même répertoire. [Plan de montage](E.pdf#page=6) et [schéma](B.pdf) pour l’atelier. Pochoir recto inclus. Aucun fichier de placement machine demandé.
 
 ## Paramètres et points à confirmer avant commande
 
@@ -33,7 +37,7 @@ Cinq cartes individuelles identiques, FR4 98 × 96 mm, 1,6 mm ±10 %, deux couch
 
 ### Rectificatif des trois espacements
 
-Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Gerbers/li-charger-1S-F_Cu.gtl). Ce rectificatif remplace la réserve sur les trois encoches de la page 2 du PDF E7 archivé. Le calcul initial soustrayait les demi-largeurs à la distance entre axes de deux segments sans tenir compte du cuivre intermédiaire. Les trois intervalles sont occupés par du cuivre du même réseau. Aucun reroutage justifié par ces mesures.
+Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Gerbers/li-charger-1S-F_Cu.gtl). Ce rectificatif remplace la réserve sur les trois encoches de la page 2 du PDF E7 archivé dans Git. Le calcul initial soustrayait les demi-largeurs à la distance entre axes de deux segments sans tenir compte du cuivre intermédiaire. Les trois intervalles sont occupés par du cuivre du même réseau. Aucun reroutage justifié par ces mesures.
 
 | Réseau | Distance initiale (mm) | Cuivre traversé sur le recto |
 |---|---:|---|
@@ -79,4 +83,4 @@ Appliquer la fiche de test sur les cinq exemplaires. Conserver la [matrice B](B.
 
 Le 22 décembre 2026, déplacement depuis `4762d07` vers [kicad/](../kicad/). Seuls les chemins des huit feuilles, les mentions de ces chemins dans le PCB et les deux tables de bibliothèques changent dans les sources KiCad. [PDF B](B.pdf) et [aperçu](../images/B.png) réexportés pour afficher ces chemins. XML KiCad identique hors date et chemins, 128 réseaux. Projet, règles, modèles et géométrie inchangés.
 
-Avec KiCad 9.0.2 sur une copie isolée, neuf feuilles accessibles, ERC, DRC et parité vierges, export STEP de 142 composants. Les sept Gerbers et deux Excellon réexportés concordent hors dates avec E5. Les 13 empreintes SHA256 de livraison restent valides. Aucun changement de révision de fabrication ni de réserve fournisseur.
+Avec KiCad 9.0.2 sur une copie isolée, neuf feuilles accessibles, ERC, DRC et parité vierges, export STEP de 142 composants. Les sept Gerbers et deux Excellon réexportés concordent hors dates avec E5. Les 13 empreintes de cette livraison historique concordaient. Aucun changement de révision de fabrication ni de réserve fournisseur.
