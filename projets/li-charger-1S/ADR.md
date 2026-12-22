@@ -163,3 +163,7 @@ Conserver C6 et réserver au verso la bande de retour de 2 mm et le centre de U4
 ## ADR-051 — Maintien du routage D2 et du HASL sans plomb (E7 accepté, 22 décembre 2026)
 
 Les trois rapprochements signalés traversent du cuivre continu. L’utilisateur conserve les espacements, les vias couverts de Q13 à Q16 à leur emplacement actuel et la finition HASL sans plomb. La confirmation de la couverture du masque et de la planéité pour les QFN reste à obtenir du fabricant avant commande.
+
+## ADR-052 — Passifs des kits 0603 (A12, proposé)
+
+Pour les cinq cartes, utiliser les valeurs du [stock](../../STOCK.csv) selon la [BOM A12](BOM.csv) et les [calculs A12](reports/A.md), avec sept résistances en série supplémentaires et quatre condensateurs passant en 0603 par carte. Si accepté, ce choix remplace les valeurs incompatibles des ADR antérieurs, notamment 033, 036, 039, 047 et 048, en conservant les fonctions et le brochage B11. Reprendre B à E, conditionner le montage à la qualification des MLCC et contrôler la calibration sur les cinq cartes.
