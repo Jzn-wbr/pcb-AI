@@ -8,7 +8,7 @@
 
 **Références C6.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [projet](kicad/li-charger-1S.kicad_pro), [profil](kicad/rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). Pour retrouver la carte non routée de C6, utiliser `9ce5e6c`.
 
-**Prochaine action.** Attendre une autorisation distincte avant tout envoi fournisseur ou achat. Avant commande, confirmer avec JLCPCB les vias près de Q13–16, les ponts de masque et la finition QFN. Si refus, rouvrir D. Aucun devis réel. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Attendre une autorisation distincte avant tout envoi fournisseur ou achat. Avant commande, confirmer avec JLCPCB les vias près de Q13–16, les ponts de masque et la finition QFN. En cas de refus, soumettre le point avant tout changement. Aucun devis réel. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 22 décembre 2026
 
@@ -86,5 +86,6 @@
 
 - 22 décembre 2026, validation explicite du dossier E7 sur `138213e`, sérigraphies et signature comprises. Les 13 empreintes SHA256 concordent. Réserves fournisseur et essais matériels maintenus.
 - 22 décembre 2026, risque de court-circuit SYS accepté pour le montage actuel (ADR-037). Qualification sur émulateur maintenue. Voir le [rectificatif du rapport E](reports/E.md#rectificatif-des-trois-espacements) pour la page 2 du PDF E7.
+- 22 décembre 2026, maintien des espacements, des vias couverts en place et du HASL sans plomb ([ADR-051](ADR.md)). Aucun changement du PCB ou des exports E7.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.

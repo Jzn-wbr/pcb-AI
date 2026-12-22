@@ -29,7 +29,7 @@ Les [attributs Git](../../../.gitattributes) préservent les fins de ligne LF de
 
 Cinq cartes individuelles identiques, FR4 98 × 96 mm, 1,6 mm ±10 %, deux couches 1 oz (35 µm nominaux), fraisage rectangulaire, masque vert et sérigraphie blanche sur les deux faces. Vias couverts des deux côtés, conserver les ouvertures des points de mesure. Éviter tout ajout de numéro sur le curseur, les graduations ou les contacts. Aucun panneau, impédance contrôlée ou remplissage de via requis.
 
-[Capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) relues le 21 décembre. [Profil et limites de C](C.md). Piste minimale 0,12 mm pour 0,10 publié, vias 0,50 ou 0,60 sur 0,30 mm, lumières ≥0,50 mm et longueur ≥2 largeurs satisfaites. J1 à la limite de 0,20 mm près des pions. U5 au pas de 0,40 mm, plages de 0,25 mm, intervalle nominal 0,15 mm, au minimum CMS entre réseaux. Pont vert minimal publié de 0,10 mm. Demander le maintien des ponts et la confirmation de planéité du HASL sans plomb pour les QFN et l’appui sur plaque. Si refus, chiffrer ENIG et soumettre le surcoût avant de changer de finition. Vérifier aussi le centrage des pointes après finition.
+[Capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) relues le 21 décembre. [Profil et limites de C](C.md). Piste minimale 0,12 mm pour 0,10 publié, vias 0,50 ou 0,60 sur 0,30 mm, lumières ≥0,50 mm et longueur ≥2 largeurs satisfaites. J1 à la limite de 0,20 mm près des pions. U5 au pas de 0,40 mm, plages de 0,25 mm, intervalle nominal 0,15 mm, au minimum CMS entre réseaux. Pont vert minimal publié de 0,10 mm. Demander le maintien des ponts et la confirmation de planéité du HASL sans plomb pour les QFN et l’appui sur plaque. Finition retenue le 22 décembre 2026 selon [ADR-051](../ADR.md) — HASL sans plomb. En cas de refus, demander une décision avant tout changement. Vérifier aussi le centrage des pointes après finition.
 
 ### Rectificatif des trois espacements
 
@@ -43,7 +43,7 @@ Le 22 décembre 2026, relecture de D2 et du [cuivre recto E7](../fabrication/Ger
 
 Contrôle local dans KiCad puis sur le rendu Gerbv à 2 540 dpi (0,01 mm par pixel). Depuis le coin supérieur gauche en mm, x vers la droite et y vers le bas, vérifier x = 46,65 de y = 29,175 à 29,45, y = 34,8 de x = 13,50 à 13,85 et x ≈ 85 de y = 57,05 à 57,97. Cette vérification ne couvre pas tous les espacements de la carte.
 
-**Réserve maintenue pour Q13 à Q16.** Faire confirmer au fabricant la couverture des vias GND proches des pastilles 2. Le bord du trou est à 0,125 mm de la plage CMS. Une ouverture du masque reliant la plage au trou pourrait drainer la brasure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu.
+**Q13 à Q16 — vias conservés en place selon ADR-051.** Faire confirmer au fabricant la couverture des vias GND proches des pastilles 2. Le bord du trou est à 0,125 mm de la plage CMS. Une ouverture du masque reliant la plage au trou pourrait drainer la brasure. En cas de refus, rouvrir D, refaire la revue et régénérer E. Aucun accord fabricant obtenu.
 
 ## Contrôle du lot numérique
 
