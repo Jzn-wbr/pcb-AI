@@ -1,6 +1,6 @@
 # E8 — Dossier de fabrication du 22 décembre 2026
 
-**E8 en attente de validation.** [Gerber.zip](../fabrication/Gerber.zip) ajoute le [pochoir recto](../fabrication/Gerbers/li-charger-1S-F_Paste.gtp) aux neuf fichiers E7 inchangés. Sources KiCad identiques à `138213e`. Export KiCad 9.0.2 avec les mêmes options Gerber et `--layers F.Paste`. Aucun dépôt au verso. Pour la pose manuelle, format proposé sans cadre 150 × 150 mm, épaisseur indicative 0,10 mm. Vérifier le fichier de production du pochoir avant découpe.
+**E8 validée le 22 décembre 2026 sur `1097c54`.** [Gerber.zip](../fabrication/Gerber.zip) ajoute le [pochoir recto](../fabrication/Gerbers/li-charger-1S-F_Paste.gtp) aux neuf fichiers E7 inchangés. Sources KiCad identiques à `138213e`. Export KiCad 9.0.2 avec les mêmes options Gerber et `--layers F.Paste`. Aucun dépôt au verso. Pour la pose manuelle, format proposé sans cadre 150 × 150 mm, épaisseur indicative 0,10 mm. Vérifier le fichier de production du pochoir avant découpe.
 
 Gerbv à 1 270 dpi (0,02 mm par pixel), superposition recto sur cuivre, masque et perçages métallisés. Les 441 ouvertures correspondent aux 445 pastilles de pâte KiCad, dont quatre paires superposées sur J1. Quatre fenêtres par plage thermique de U1 et U5. À cette résolution, aucun dépôt hors cuivre exposé ni sur un trou métallisé. Points de mesure, contacts de programmation et curseur exclus. Archive extraite et comparée octet par octet au dossier, dix entrées à la racine. Les 15 empreintes couvrent aussi le ZIP et le PDF actualisé.
 
