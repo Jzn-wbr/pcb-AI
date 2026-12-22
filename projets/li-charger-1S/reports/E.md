@@ -1,6 +1,6 @@
 # E9 — Fabrication du 22 décembre 2026
 
-**Revue documentaire en attente. Commande suspendue.** [D3](D.md) validée sur `82e1d6e0fbfd146b523d62195478259035e92916`, après [A13](A.md), [B12](B.md) et [C7](C.md). [SPEC](../SPEC.md) · [accords](../STATE.md) · [dossier atelier](E.pdf) · [archive fabricant](../fabrication/Gerber.zip).
+**Dossier E9 validé le 22 décembre 2026 sur `0c82343`. Commande suspendue.** [D3](D.md) validée sur `82e1d6e0fbfd146b523d62195478259035e92916`, après [A13](A.md), [B12](B.md) et [C7](C.md). [SPEC](../SPEC.md) · [accords](../STATE.md) · [dossier atelier](E.pdf) · [archive fabricant](../fabrication/Gerber.zip).
 
 Cinq circuits nus identiques, deux ou trois montages manuels selon ADR-053. Les fichiers E8 ne conviennent plus. Conserver le dessin accepté, le recto C7 et le groupe hirondelle de 252 polygones. Seul le texte SHA au verso change depuis D3. Le retour au texte précédent restitue exactement le blob Git validé. Le marquage `github : Jzn-wbr/pcb-AI` et `SHA 82e1d6e0fbfd` désigne la base propre avant marquage, distincte du commit de livraison. Lecture extérieure vérifiée sur [l’agrandissement](E.pdf#page=4), hauteur 1 mm, trait 0,16 mm. Même emplacement hors curseur et fixations. Finesse des fleurs et vides du dessin inchangés depuis E7, à contrôler sur tirage avec les rondelles et le tactile.
 
