@@ -2,7 +2,7 @@
 
 [Projet KiCad](../kicad/li-charger-1S.kicad_pro) · [Schéma éditable](../kicad/li-charger-1S.kicad_sch) · [PDF vectoriel](B.pdf) · [Image](../images/B.png) · [ERC](ERC.rpt) · [BOM](../BOM.csv)
 
-**Révision soumise après [A13](A.md) validée sur `90b65e6` ([ADR-053](../ADR.md)).** [SPEC](../SPEC.md) §2 à 6 et §9. Deux ou trois assemblages de 142 pièces et une sonde externe chacun. Le PCB et le dossier de fabrication restent ceux de E8. Ne pas les employer pour B12. Conserver les contraintes [C6](C.md) et [D2](D.md) à la synchronisation.
+**B12 validée sur `a03308e` après [A13](A.md) validée sur `90b65e6` ([ADR-053](../ADR.md)).** [SPEC](../SPEC.md) §2 à 6 et §9. Deux ou trois assemblages de 142 pièces et une sonde externe chacun. Le [placement C7](C.md) applique B12. Le dossier de fabrication reste celui de E8 et ne doit pas être utilisé avec B12.
 
 **Écarts avec E8.** 29 valeurs de résistance et quatre empreintes de condensateur changent, sans nouvelle pièce ni changement de liaison. La BOM A13 reste intacte. Les deux kits couvrent 49 résistances et les 16 condensateurs par carte en quantité. Réserver R8, R20, R23, R24, R32 et R34 hors kit. Le shunt, les PTC et la CTN sont distincts.
 

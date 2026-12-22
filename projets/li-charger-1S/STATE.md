@@ -1,8 +1,8 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
-**Phase B · WAITING_APPROVAL · B12 du 22 décembre 2026.** A13 validée explicitement sur `90b65e6`, sans écart au démarrage de B. [ADR-053 accepté](ADR.md) · [SPEC](SPEC.md) · [BOM inchangée](BOM.csv) · [Calculs A13](reports/A.md) · [Rapport B12](reports/B.md) · [Schéma](kicad/li-charger-1S.kicad_sch) · [PDF](reports/B.pdf) · [Vue principale](images/B.png) · [ERC](reports/ERC.rpt).
+**Phase C · WAITING_APPROVAL · C7 du 22 décembre 2026.** B12 validée sur `a03308e`, aucune modification depuis la revue à la reprise. A13 validée sur `90b65e6`. [Rapport C7](reports/C.md) · [Plan de montage](reports/C.pdf) · [Recto](images/C-dessus.png) · [Verso](images/C-dessous.png) · [3D](images/C-3D.png) · [PCB](kicad/li-charger-1S.kicad_pcb) · [B12](reports/B.md) · [A13](reports/A.md) · [BOM](BOM.csv) · [SPEC](SPEC.md).
 
-**Prochaine action.** Présenter B12 et attendre accord. ERC vierge et 128 réseaux inchangés sous KiCad 10.0.1 sur copie. Debian 9.0.2 non testé pour B12. Après accord, vérifier les bibliothèques partagées puis reprendre en C avec [C6](reports/C.md) et [D2](reports/D.md). Préserver les 14 pastilles propres au PCB, les retours Kelvin, les transitions CC, le tactile et les réservations. Synchroniser 29 valeurs et quatre empreintes C1/8/9/15, réconcilier les champs descriptifs absents sur la carte E8 signalés par KiCad 10. C à E à revalider. PCB, Gerbers, copie atelier de la BOM et instructions de programmation E8 incompatibles avec B12. Qualifier les MLCC avant fabrication. Aucun achat, aucune cellule réelle.
+**Prochaine action.** Présenter C7 et attendre accord. Zéro violation DRC, connexion ouverte ou écart de parité avec et sans remplissage sous KiCad 10.0.1. Après accord, reprendre en D avec [D2](reports/D.md) comme historique. Préserver les 1 205 segments et 264 vias si les contrôles le permettent, les réservations User.1/2, les retours Kelvin, TG2 et TG3, les départs CC et TKEY et les 14 contacts TG/TM. Recontrôler les huit plages modifiées, le profil, les plans et budgets A13. Vérification Debian 9.0.2 en attente. D et E à revalider. **Gerbers, pochoir et instructions E8 incompatibles.** Aucune commande. Qualifier les MLCC avant fabrication et vérifier sur émulateur avant toute cellule réelle.
 
 ## Historique des révisions précédentes
 
@@ -95,5 +95,6 @@
 - 22 décembre 2026, maintien des espacements, des vias couverts en place et du HASL sans plomb ([ADR-051](ADR.md)). Aucun changement du PCB ou des exports E7.
 - 22 décembre 2026, E8 demandée sur la base E7 validée. Pochoir recto ajouté, dix fichiers vérifiés dans le ZIP. PCB inchangé. Lot E8 validé explicitement sur `1097c54`, 15 empreintes SHA256 vérifiées.
 - 22 décembre 2026, A12 écartée et A13 approuvée sur `90b65e6`. Cinq PCB, deux ou trois montages de 142 pièces et une sonde externe par carte.
+- 22 décembre 2026, B12 approuvée sur `a03308e`. Accord consigné avant reprise du placement C7.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.

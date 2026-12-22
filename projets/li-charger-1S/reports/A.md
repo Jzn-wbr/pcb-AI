@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — Architecture pour le schéma
 
-> **A13 · validée le 22 décembre 2026 sur `90b65e6` pour deux ou trois montages sur cinq PCB.** Réouverture après E8 (`1097c54`). Le [schéma B12](../kicad/li-charger-1S.kicad_sch) applique A13. Le PCB et les exports E8 ne conviennent plus. Conserver le [brochage](MCU.csv), les prises Kelvin et les contraintes de [D2](D.md).
+> **A13 · validée le 22 décembre 2026 sur `90b65e6` pour deux ou trois montages sur cinq PCB.** Réouverture après E8 (`1097c54`). Le [schéma B12](../kicad/li-charger-1S.kicad_sch) applique A13. Le [PCB C7](C.md) reprend B12. Les exports E8 ne conviennent plus. Conserver le [brochage](MCU.csv), les prises Kelvin et les contraintes de [D2](D.md).
 
 **Périmètre.** Deux CI principaux (chargeur et MCU), trois auxiliaires (pilote LED, LDO et comparateur autonome avant le MCU), une protection ESD à diodes. Aucun changement de fonction. La [BOM](../BOM.csv) affecte chaque passif à ses repères. Les valeurs sont celles des étiquettes du [stock](../../../STOCK.csv), sans mesure physique.
 
