@@ -25,7 +25,7 @@ Codex récupère le profil DRC JLCPCB approprié avant le routage, le compare au
 | B | Schéma, alimentation, ERC |
 | C | Placement, mécanique, antenne, rendus 3D |
 | D | Routage couche par couche, pistes, masse, vias, DRC |
-| E | Gerbers, BOM, STEP, paramètres de fabrication et essais |
+| E | Gerbers avec couches de pâte, Gerber.zip, BOM, STEP, paramètres de fabrication et essais |
 
 À chaque revue, réponds simplement « OK, passe à la suite » si tout te convient. Sinon indique ce que tu souhaites changer, sans format imposé. Codex enregistre l'accord dans STATE.md et actualise ADR.md. Aucun fichier d'approbation à remplir. Ne pas utiliser `codex exec` pour ce dialogue interactif.
 
@@ -53,13 +53,14 @@ projets/<nom>/
 │   │   └── 3d/
 │   └── rules/
 ├── fabrication/
-│   └── Gerbers/
+│   ├── Gerbers/
+│   └── Gerber.zip
 ├── reports/
 ├── images/
 ├── sources/
 └── simulations/
 ```
 
-Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. Le dossier `Gerbers/` est créé lors de l’export. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Pour les contrôles et les exports, privilégier les outils natifs de KiCad selon les [règles communes](AGENTS.md#outils-et-bibliothèques).
+Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. La phase E livre le dossier `Gerbers/` et son archive `Gerber.zip` avec les couches de pâte des faces concernées. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Pour les contrôles et les exports, privilégier les outils natifs de KiCad selon les [règles communes](AGENTS.md#outils-et-bibliothèques).
 
 Les validations sont des instructions, pas un verrou logiciel. Le workflow n'a pas été testé de bout en bout sur Debian. Aucun achat automatique.
