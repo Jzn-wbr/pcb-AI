@@ -6,7 +6,7 @@ Transformer la révision D validée en un dossier utilisable par le fabricant, l
 
 ## Contrôles avant fabrication
 
-Après validation D, relancer ERC, DRC et parité avec zones remplies. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers finaux de `fabrication/Gerbers/`, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
+Après validation D, relancer ERC, DRC et parité avec zones remplies. Exporter depuis le PCB de `kicad/` vers `fabrication/Gerbers/` à la racine du projet. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers finaux de `fabrication/Gerbers/`, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
 
 Comparer la géométrie réellement exportée à la carte validée, y compris découpe, lumières orientées, couverture des vias, ouvertures des contacts et zones fonctionnelles. Si le remplissage recalculé diffère, préciser quelle copie a servi et vérifier les différences utiles avant libération. Un rendu seul ne mesure pas un jeu inférieur à sa résolution.
 

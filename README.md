@@ -16,7 +16,7 @@ Dans Codex, demander « Travaille sur projets/mon-pcb. Reprends la phase courant
 Détacher tmux : Ctrl+B puis D. Revenir : `tmux attach -t pcb`. Codex peut travailler pendant la déconnexion, mais attendra ton accord à la revue.
 
 ## Règles de fabrication
-Codex récupère le profil DRC JLCPCB approprié avant le routage, le compare aux capacités officielles et vérifie son activation dans KiCad. À défaut de fichier officiel importable, il utilise le profil communautaire kicad-druid vérifié. Les profils sont archivés dans rules/ ; aucune largeur générique n'est imposée par le template. Les contraintes électriques propres au circuit restent nécessaires. Le téléchargement et les tests sont effectués sur le serveur, pas inclus dans ce ZIP.
+Codex récupère le profil DRC JLCPCB approprié avant le routage, le compare aux capacités officielles et vérifie son activation dans KiCad. À défaut de fichier officiel importable, il utilise le profil communautaire kicad-druid vérifié. Les profils originaux sont archivés dans `kicad/rules/`. Le modèle laisse les largeurs à définir selon le projet. Les contraintes électriques propres au circuit restent nécessaires.
 
 ## Validations dans le chat
 | Phase | À inspecter |
@@ -34,6 +34,32 @@ Si le contexte devient trop important, demander à Codex de sauvegarder l'état 
 ## Fichiers
 Modifier [AGENTS.md](AGENTS.md) pour les règles communes et le fichier correspondant dans [agents/](agents/) pour une phase précise. Par exemple, en phase A, Codex lit les règles communes et [agents/A.md](agents/A.md). La phase active est indiquée dans `STATE.md`.
 
-`STOCK.csv` recense les composants. Chaque projet possède un cahier des charges `SPEC.md`, un suivi `STATE.md` et un journal des décisions `ADR.md`. Les dossiers kicad/, reports/, renders/, scripts/, datasheets/, libraries/, 3dmodels/, fabrication/ et rules/ sont créés au besoin. Ne pas utiliser _template comme projet actif.
+`STOCK.csv` recense les composants. Chaque projet possède un cahier des charges `SPEC.md`, un suivi `STATE.md` et un journal des décisions `ADR.md`. La nomenclature `BOM.csv` complète ces trois fichiers. Copier [le modèle](projets/_template/) avant de commencer.
+
+### Où ouvrir un projet
+
+Ouvrir `projets/<nom>/kicad/<nom>.kicad_pro` dans KiCad. Pour Li-CHARGER, ouvrir [li-charger-1S.kicad_pro](projets/li-charger-1S/kicad/li-charger-1S.kicad_pro). Pour transférer la conception, copier tout le dossier `kicad/`. Pour transmettre aussi l’historique des décisions et les livrables, conserver tout le dossier du projet.
+
+```text
+projets/<nom>/
+├── SPEC.md, STATE.md, ADR.md, BOM.csv
+├── kicad/
+│   ├── <nom>.kicad_pro, <nom>.kicad_sch, <nom>.kicad_pcb, <nom>.kicad_dru
+│   ├── sym-lib-table, fp-lib-table
+│   ├── sheets/
+│   ├── libs/
+│   │   ├── symbols/
+│   │   ├── footprints/
+│   │   └── 3d/
+│   └── rules/
+├── fabrication/
+│   └── Gerbers/
+├── reports/
+├── images/
+├── sources/
+└── simulations/
+```
+
+Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. Le dossier `Gerbers/` est créé lors de l’export. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Voir aussi les [commandes de contrôle](src/README.md).
 
 Les validations sont des instructions, pas un verrou logiciel. Le workflow n'a pas été testé de bout en bout sur Debian. Aucun achat automatique.

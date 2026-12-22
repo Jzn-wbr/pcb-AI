@@ -1,6 +1,13 @@
 # Scripts communs
 
-Depuis la racine du workspace, remplacer `carte.kicad_pcb` et les chemins d'exemple par ceux du projet.
+Depuis la racine du workspace, définir les chemins du projet et un dossier de travail temporaire.
+
+```sh
+projet=projets/li-charger-1S
+pcb="$projet/kicad/$(basename "$projet").kicad_pcb"
+travail=$(mktemp -d)
+```
+
 Les cinq scripts utilisent UV et lisent le format KiCad 9 sans importer `pcbnew`.
 Les rapports JSON vont sur la sortie standard et chaque script accepte `--help`.
 Un code de sortie non nul indique une anomalie à examiner ou un échec d'exécution.
@@ -13,18 +20,18 @@ Le décompte inclut les réseaux nommés des broches volontairement non connect�
 Cet inventaire ne vérifie pas la continuité électrique.
 
 ```sh
-uv run python src/inspect_pcb.py carte.kicad_pcb --details
+uv run python src/inspect_pcb.py "$pcb" --details
 ```
 
 ## validate_pcb.py
 
 Contrôle les pistes, vias traversants et remplissages enregistrés, puis lance le DRC KiCad avec parité du schéma.
 Placer le schéma, le projet et les règles personnalisées sous le même nom de base que le PCB.
-Ajouter `--reference sauvegarde/carte.kicad_pcb` pour comparer les réglages, classes de nets, couches, empilage et SHA256 des règles à une copie validée.
+Ajouter `--reference sauvegarde/kicad/carte.kicad_pcb` pour comparer les réglages, classes de nets, couches, empilage et SHA256 des règles à une copie validée.
 Les avertissements sont signalés et la présence de polygones remplis ne garantit ni leur actualité ni la qualité des retours de courant.
 
 ```sh
-uv run python src/validate_pcb.py carte.kicad_pcb
+uv run python src/validate_pcb.py "$pcb"
 ```
 
 ## export_views.py
@@ -35,7 +42,7 @@ Les trois rendus 3D montrent le dessus, le dessous vu de dessous et une perspect
 Un rendu réussi peut contenir des composants sans modèle 3D.
 
 ```sh
-uv run python src/export_views.py carte.kicad_pcb rapports/vues
+uv run python src/export_views.py "$pcb" "$travail/vues"
 ```
 
 ## check_portability.py
@@ -46,7 +53,12 @@ Répéter `--no-model TP1` avec chaque référence volontairement dépourvue de 
 Cet audit statique ne vérifie ni les dimensions des modèles ni l'ouverture sur un autre ordinateur.
 
 ```sh
-uv run python src/check_portability.py carte.kicad_pcb --no-model TP1
+# Sous Bash, pour les contacts, électrodes et trous de Li-CHARGER
+args=()
+for ref in E{1..5} H{1..4} JTP{1..6} TG{1..10} TM{1..4} TP{1..24}; do
+    args+=(--no-model "$ref")
+done
+uv run python src/check_portability.py "$pcb" "${args[@]}"
 ```
 
 ## check_fabrication.py
@@ -55,7 +67,8 @@ Compare un ZIP plat ou dossier dédié à un réexport KiCad 9 sans X2, avec ext
 Le paramètre `--paste` accepte `front` par défaut, `back`, `both` ou `none` selon les couches de pâte attendues.
 Le script compare les perçages par diamètre au PCB puis, si les fichiers concordent, génère les vues Gerbv et une superposition dans un nouveau dossier.
 Les autres options d'export peuvent produire des écarts et tout diagnostic Gerbv, même sur une sérigraphie vide, demande une revue visuelle.
+Exemple pour un projet utilisant les options standard de ce script. Pour Li-CHARGER E5, suivre les [options du rapport E](../projets/li-charger-1S/reports/E.md) pour le réexport comparatif, notamment les lumières G85 et les macros désactivées.
 
 ```sh
-uv run python src/check_fabrication.py carte.kicad_pcb fabrication.zip rapports/gerbv --paste front
+uv run python src/check_fabrication.py projets/carte/kicad/carte.kicad_pcb projets/carte/fabrication/Gerbers "$travail/gerbv" --paste none
 ```

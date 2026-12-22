@@ -305,7 +305,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/fd3846b4-a98d-545e-88d8-6ccc15b218b9")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -526,7 +526,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/74e6513a-e79e-55d6-8c5f-fc0ba0746090")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -859,7 +859,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/2c9536c0-e37a-591d-9212-a7939c73bca1")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -1132,7 +1132,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/0ed75ff0-9ab0-50c3-8c92-7802ea21512e")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -1353,7 +1353,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/533a98d3-f2f7-53da-8b90-c6ee0b916de5")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -1687,7 +1687,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/e5416cdc-6bd0-5d5f-9c9a-16802b5653a8")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -1907,7 +1907,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/9d3c7fbd-45b0-5cec-804f-61ff69a95aff")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -1986,7 +1986,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/06e91042-5a7f-54f5-a083-d8d8b63b4272")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -2208,7 +2208,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/172227f4-f2bf-5e5e-acd8-56b08b47ae9d")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -2430,7 +2430,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/c488f0a5-3128-58ce-aa3e-2a728dbe515a")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -2630,7 +2630,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/24e580b6-baa7-5c19-b1f2-e8522e4d0fbb")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -2851,7 +2851,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/bfb2ecfa-6ba2-5f18-a208-d694c15eff21")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 3.61 -3.61)
@@ -3752,7 +3752,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/dded064c-4427-53ba-af17-df96f073f25b")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -3951,7 +3951,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/dd160ae1-10ed-4e82-90a1-2e48f2e21b95")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.7 -1.9)
@@ -4174,7 +4174,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/fd6ac2a4-a80f-5652-9945-f90ea3e1f265")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -4524,7 +4524,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/94ecbd89-dfc8-5796-b287-3d415d771b91")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -4858,7 +4858,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/cd9dd3f9-a9c0-5708-878e-3c861c60b4e8")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -5079,7 +5079,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/1c260262-0eb2-5169-b0f8-f0fddad3ca2d")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -5159,7 +5159,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/c9935078-85b8-525d-a1c0-2953da772b2e")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -5435,7 +5435,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/8589d72e-4fe5-504d-87f3-8abd65f99922")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -5656,7 +5656,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/a534d23a-a72f-521c-9adc-d1cf6941def9")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -5855,7 +5855,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/53471bc5-f36d-58b0-a307-1fce0a4c27ca")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -6054,7 +6054,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/4e0fc0ff-e50f-5de6-8f6f-b17e75cc727e")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -6253,7 +6253,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/7b0a0244-1f91-5fed-aebe-0107a3f2e82d")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -6528,7 +6528,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/5ed7fb1e-4241-571d-97eb-8797dcde99a1")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -6727,7 +6727,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/40a5992b-8eb4-5281-8f17-b82dc54ec063")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -6927,7 +6927,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/d27635ff-f746-5fda-9ca8-19e308201c3e")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -7126,7 +7126,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/1618c591-4994-56fe-a971-84e4444f2922")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -7460,7 +7460,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/a80ae757-37fd-5c6d-9d1a-b4c913aaff2a")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -7680,7 +7680,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/57414262-63ce-543b-8372-e255253631f4")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(pad "1" smd custom
 			(at 0 0)
@@ -7760,7 +7760,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/45729569-7cd8-5eac-a641-d2b2f6e9a579")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -7959,7 +7959,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/e4c13959-f26e-5833-8c12-e7bed99e08db")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -8158,7 +8158,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/bde8a81b-bf00-5a90-afb7-698954a5263f")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -8357,7 +8357,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/a7eb6304-60d2-5b7a-baac-2aba1db5c68b")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -8557,7 +8557,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/dc8e2050-c9e3-5b81-adaa-87e85f83d1c2")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -8778,7 +8778,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/d4203b31-955e-5790-ae87-5d9df3b8ef18")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -8858,7 +8858,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/38912102-001d-5f1b-a44d-14bdafcbe7d1")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -9058,7 +9058,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/16d148cf-c4a1-5384-9a98-04bff413c1fc")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -9280,7 +9280,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/8c2a23f6-7533-5294-b106-46b42b2d4abb")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -9501,7 +9501,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/16605aab-83d6-5761-b688-c944415886e0")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.602064 0.91)
@@ -9701,7 +9701,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/b2c26c02-6524-5212-a7d1-fe8de5ad2a9b")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -9923,7 +9923,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/18c05771-79aa-5cb7-9188-50223f475ca8")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -10144,7 +10144,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/feee0578-d5d6-5d58-b523-98fba76ccdcd")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -10343,7 +10343,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/930e0155-b50e-5013-b152-63fcc530420b")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -10424,7 +10424,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/22d9973d-3a92-516d-a413-481e47f13957")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.38 -2.65)
@@ -10743,7 +10743,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/e5bf0b1d-d4d7-5bd2-86b7-5b5e2b4be1fb")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -10942,7 +10942,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/d4687bbf-b8c6-5cca-b3ae-3f833be4d5b9")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -11141,7 +11141,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/6e852a50-8c1e-5a5c-8190-67aac9147b6c")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 0.735)
@@ -11341,7 +11341,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/6d873f58-e9c5-5401-a1dd-de16ec1e9b25")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -11540,7 +11540,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/e46c588a-6cb1-5049-b184-087f1ed982d2")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -11620,7 +11620,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/d03ee84f-5704-543d-81c3-630c989f45e6")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -11820,7 +11820,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/eb83ef95-66aa-5aca-8d86-48702cedc3d3")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -12117,7 +12117,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/65948777-51dd-5041-ae02-96cc0e674b8d")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -12197,7 +12197,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/126f0288-44a5-5c8f-aeab-d7e885dbe8e7")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -12277,7 +12277,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/04bdf11a-87aa-5d23-ad55-5b9f98572cb7")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -12358,7 +12358,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/da7f6fc1-bad4-5c51-aa7a-bd567a361a72")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -12558,7 +12558,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/a0d783d8-295b-5874-b131-204e81282200")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -12757,7 +12757,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/4390b90e-e166-59de-b320-2ece39596bb0")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 4.06 -3.31)
@@ -13118,7 +13118,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/6f90d1cb-c74d-5f5a-8f3f-29b1bbfce683")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -13318,7 +13318,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/fe7668a6-4d19-5c8e-8c6d-6ebd1beadbae")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -13517,7 +13517,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/c0b40157-dd7b-57f2-bcad-383fdffe7eaa")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -13598,7 +13598,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/40cf95f0-dc32-55be-9969-0737c83f2742")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.64 2.25)
@@ -13977,7 +13977,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/b34516ef-02f1-53f7-9fae-58169b7cce8f")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -3.51 -1.65)
@@ -14248,7 +14248,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/0778afdf-1c41-55ce-b835-5018852ddc76")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -14329,7 +14329,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/380da7b6-274d-5f1a-b0d7-a25f4945a28b")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -14663,7 +14663,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/8043ad9d-e3b9-5be0-9cba-ab7b40796f79")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -14886,7 +14886,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/6663b9fc-13cf-5c2e-82c2-f46a3ab35ec6")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.68 -1.16)
@@ -15216,7 +15216,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/46dad7c0-6b4b-512d-9a6d-a08841505888")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -15437,7 +15437,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/321e1079-7e20-5de4-b31d-31d1019e153d")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -15637,7 +15637,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/33cdca2c-d010-5e6a-8dc7-208cbf553828")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.38 -2.65)
@@ -15957,7 +15957,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/ffd2ff4f-e0bd-5df9-aaea-e1fc03b27254")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1.61 1.61)
@@ -16618,7 +16618,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/227dfaba-8d91-5a95-bd81-2f7d3e7e97e3")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -16840,7 +16840,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/cad85732-8622-557d-8be1-167d66c74bb0")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -17040,7 +17040,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/8d05117b-f71f-595a-a4fa-8c14c812cbd9")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -17239,7 +17239,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/b1659f83-44b0-54f6-89f6-7b4f8293a32d")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -17438,7 +17438,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/48dc4a9b-2a1e-5a81-a61a-4dac661319a7")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -17592,7 +17592,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/3ee1a97b-6d00-502d-996e-6f537766b7d8")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -17814,7 +17814,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/2834adf5-4deb-5b9b-a97c-7e7e84eea9db")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -18147,7 +18147,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/f0881a82-fd02-52b6-a765-be75efb18b6b")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -18228,7 +18228,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/9e193e8f-bcd3-586e-8926-eb367b0c3fe9")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -18450,7 +18450,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/7cef195b-a0b6-5e5c-bfdd-a3db64246cb4")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -18672,7 +18672,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/4400c512-daaa-5997-8e97-00023d6dadca")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -18894,7 +18894,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/e3456e9d-ef13-5765-9c46-eb6a370b8cd2")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -19115,7 +19115,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/436d6873-84e6-5121-893b-22ec0cdf8041")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -19466,7 +19466,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/8296ca94-c95f-536c-a7f0-e720296f0086")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -19665,7 +19665,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/1b370779-d368-529f-b355-73e87df84599")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -19999,7 +19999,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/e3de6bd6-081d-555e-9bcc-423817b3ea42")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -20220,7 +20220,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/44165615-4589-550d-87f6-dbbd6692906b")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -20301,7 +20301,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/30169416-7f2a-5d0f-ac89-cb25ea0218a0")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -20522,7 +20522,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/6b6dbc20-7d80-584a-b766-e2ebafe65583")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -20602,7 +20602,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/3f2bd08e-9cba-5879-8e16-eac5baf05fe2")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -20802,7 +20802,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/8d962654-e2c0-576e-815b-6675061cfc59")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -21001,7 +21001,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/440db869-05f9-54c2-b1e2-bd1bdd4b677c")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -21080,7 +21080,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/6daccff4-e70f-5eb2-8f54-c75a4abc97ab")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -21158,7 +21158,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/b5d0446e-1cb9-5da5-8da6-714aab204c83")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -21492,7 +21492,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/1ea015f9-9449-5e88-929c-68ab4b03c35f")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -21712,7 +21712,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/3a2c53ed-cfcc-51ff-8c21-7a65fa8843a5")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -21790,7 +21790,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/20e172ec-567e-52d3-9ff4-6e225ae51d57")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -21990,7 +21990,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/1f5ec6b9-85a1-5232-8007-7ad877a083af")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -22211,7 +22211,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/cf1e43c2-7ce6-501f-8f46-576e63a4147f")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -22410,7 +22410,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/b5a709a6-1bc1-5364-865a-62e0de262a27")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -22610,7 +22610,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/833b7e95-0de5-50a8-b660-2d31f7158192")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -22831,7 +22831,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/15b112c4-556f-50dc-ba21-683299a93d5a")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -22987,7 +22987,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/f250f6ec-42b0-5484-bfdb-ecb37f0900bb")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -23340,7 +23340,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/9d24f7d4-4ed5-5771-bb4d-7fca3cf0d210")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -23674,7 +23674,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/27d03615-21a9-5c00-8a2c-8b0a1ed52dab")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -23895,7 +23895,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/85e154c4-e12b-5ee0-8b3d-912af8b2ebb9")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -24170,7 +24170,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/1491051c-9db1-5bb5-b429-f87479b43928")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -24370,7 +24370,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/4d1bd040-085a-52ef-9e02-0fef1e848b8f")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -24570,7 +24570,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/c5ac0bce-c375-5976-95a5-6fb9e4bb4462")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -24769,7 +24769,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/6dd325be-8944-5bd3-9e42-837ed211672b")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -25102,7 +25102,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/e2f1ea19-83c3-505f-9bb4-790e8638c516")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.602064 0.91)
@@ -25302,7 +25302,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/41fca996-b877-5bed-ac88-96ba7a69b227")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -1.38 -2.65)
@@ -25621,7 +25621,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/093e5e9e-74ef-5477-93de-225e87eee930")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -25701,7 +25701,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/3ebe4ca8-5544-553c-bc24-558867bbc331")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -26035,7 +26035,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/9879a383-33a2-5aae-a102-1ab46c08212a")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -26234,7 +26234,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/b33a9e2a-cb5d-59fa-bd8b-89fa8d926ea0")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -26434,7 +26434,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/f98f91b6-43d5-569d-9b64-18c2b450dcd4")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -26655,7 +26655,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/4e461ceb-e1ca-5286-9a79-a45e4d28262a")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -26854,7 +26854,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/30468468-abba-5027-809a-02e3b2a65897")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -27053,7 +27053,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/4e0f628d-d363-5778-9347-1c808fb391b3")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -27133,7 +27133,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/db7d1bae-6130-52f1-9bac-6df9fe4884af")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -27478,7 +27478,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/2d560724-a457-52c4-bd1e-180a509c5d44")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 1.38 2.08)
@@ -27796,7 +27796,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/7743bbe3-743a-5517-89b3-642cf6cf44d5")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -27874,7 +27874,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/f32d4934-4407-5067-bf26-8e9d9bfa8601")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -28207,7 +28207,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/d5fc00f0-ad79-587c-a385-40acee9fdd77")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -28405,7 +28405,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/5874ff47-5c6a-5ea3-831d-23d57a21e8f5")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -28483,7 +28483,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/94dbc782-0f2c-4c76-bb54-8f56de5d7a42")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.7 -1.9)
@@ -28707,7 +28707,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/dcc744d5-4c4a-51bd-bee7-dffba41579ee")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -28928,7 +28928,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/2a33e433-3225-5ede-bcac-0023d5041fa7")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -29127,7 +29127,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/a3a14b8d-ab78-577d-8e33-24c58bb7ce28")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -29327,7 +29327,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/af9ee882-bb88-5a37-bd7b-2de41cc05cbb")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -29548,7 +29548,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/d364a22a-0b1d-51a5-9e9d-9a049077c3c3")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -29628,7 +29628,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/b0456718-fa5b-5501-82a3-d74198e20cd2")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -29828,7 +29828,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/2b29d55e-cbc4-59bd-be78-80d4fd4772e5")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -30161,7 +30161,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/9c26c013-0655-582e-b5ff-fa92a02fad3e")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -30360,7 +30360,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/fa067cd0-03f2-57c4-9156-b5ba2321682e")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -30559,7 +30559,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/e3f1cb28-50da-5abc-9ac4-86ac3ae41d87")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -30987,7 +30987,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/d44cffa6-d287-5543-9ef5-5bc473dd9663")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -31208,7 +31208,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/bdfda945-36fc-58a3-9a37-77851fb7147c")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -31405,7 +31405,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/3fe0fccf-b7bf-5104-8c51-3cf124c5f585")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_circle
 			(center -2.75 -2.75)
@@ -31946,7 +31946,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/11996ef2-c40b-5d1b-801d-4a9e9ed13b2a")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -32145,7 +32145,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/f62822ca-cce7-5536-b4d6-e66bda3d8f56")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 0.51)
@@ -32344,7 +32344,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/928c9e4d-5393-56fc-bb1a-46b8f866d98d")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -32424,7 +32424,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/abebcc21-13ac-5ac0-bbd6-640d6eff4ab1")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -32623,7 +32623,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/0f172308-69b4-53d5-b50f-80289c3c1267")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -32822,7 +32822,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/494653a4-cdd2-503d-8fca-68dd9f1df58a")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -33022,7 +33022,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/34f71ba6-9fc4-5f8f-aac9-36f9bdd0cbec")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -33220,7 +33220,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/195a137d-530c-5c97-a0e7-9d181e4394fc")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(fp_rect
 			(start -0.6 -0.8)
@@ -33374,7 +33374,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/989cb48e-8e8a-5b84-9528-0e0389298b73")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -33573,7 +33573,7 @@
 		)
 		(path "/91bf300f-4c61-5212-ba40-6542de54fcd9/2c377c13-f57c-5af2-8b02-86cd4fee1333")
 		(sheetname "Mesures différentielles")
-		(sheetfile "mesures.kicad_sch")
+		(sheetfile "sheets/mesures.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -33771,7 +33771,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/ad768729-b065-574e-899f-21d2060af64f")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(pad "1" smd custom
 			(at 0 0)
@@ -33851,7 +33851,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/c4e4e03d-8568-5473-be48-e32e66474491")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -34051,7 +34051,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/95eaff71-cd66-589a-98bd-74e1c8afb332")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0.8 -0.735)
@@ -34271,7 +34271,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/95540277-797c-5a88-8ae0-86064eb36fa7")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(pad "1" smd custom
 			(at 0 0)
@@ -34351,7 +34351,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/5dc38d6a-460e-53b7-83f4-4d586ab2e423")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -34684,7 +34684,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/81edbe2b-e3c9-5856-8fab-6975230f5ed5")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 -0.5225)
@@ -34884,7 +34884,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/17fdde02-df0e-5c19-b481-ea854c5d886f")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -35083,7 +35083,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/6ca61beb-b518-5dca-8c2d-bf903d26584c")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -35163,7 +35163,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/93760ca7-27b2-54d3-9f33-0e8fb65129dd")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -35243,7 +35243,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/e155797a-ff7b-5230-8386-c395858cccd7")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -35322,7 +35322,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/fce97bbc-301f-533e-bd53-169e7d7213d0")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(pad "1" smd custom
 			(at 0 0)
@@ -35403,7 +35403,7 @@
 		)
 		(path "/c1eb5574-4d6b-5f14-ba24-e28d3bffc519/836da3bc-36ce-5807-b261-70507c15c18c")
 		(sheetname "Affichage à courant constant")
-		(sheetfile "affichage.kicad_sch")
+		(sheetfile "sheets/affichage.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.261252 -0.735)
@@ -35602,7 +35602,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/4b4e2814-a693-50df-a6ad-4c8da0789dec")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -35801,7 +35801,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/64fdf3cb-5cc4-58db-b0cf-f5a4c8eb8142")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.602064 0.91)
@@ -36001,7 +36001,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/ea8a8906-ff94-552e-80d0-db0bcc31d6bf")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -36200,7 +36200,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/b6fcc5e4-ec1b-41a6-9918-80381cc64e05")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -4.7 -1.9)
@@ -36423,7 +36423,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/e2cda977-6727-58f1-a0b8-a4fa2558a55d")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 1.56)
@@ -36757,7 +36757,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/c10c9fae-de49-5577-8bb8-733f1631e23b")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.14058 -0.51)
@@ -36958,7 +36958,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/28802fbd-4a86-5874-a56d-44b856ec3270")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -3.51 1.65)
@@ -37228,7 +37228,7 @@
 		)
 		(path "/e37f8562-508e-5814-a07b-3f5d459ba31d/e6601efa-09a5-5077-82d5-8e1a2c2b5e17")
 		(sheetname "Microcontrôleur et interfaces")
-		(sheetfile "micro.kicad_sch")
+		(sheetfile "sheets/micro.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(pad "1" smd custom
 			(at 0 0)
@@ -37308,7 +37308,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/8d590786-76d2-529f-abe2-e63cf2939753")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -37389,7 +37389,7 @@
 		)
 		(path "/bbdae2a6-8706-5ccf-9b08-1ecf650eef3d/d3838776-70e9-5845-ac8d-56d0ca54e5f4")
 		(sheetname "Batterie et détection de polarité")
-		(sheetfile "batterie.kicad_sch")
+		(sheetfile "sheets/batterie.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -2.177064 1.71)
@@ -37588,7 +37588,7 @@
 		)
 		(path "/76e50b4c-7072-5c90-b178-ee429bdf9ac6/f67e27ef-2d5d-54c5-b122-2e4ed4e9fe7e")
 		(sheetname "Charge linéaire et partage de puissance")
-		(sheetfile "charge.kicad_sch")
+		(sheetfile "sheets/charge.kicad_sch")
 		(attr through_hole exclude_from_pos_files exclude_from_bom)
 		(fp_circle
 			(center 0 0)
@@ -37668,7 +37668,7 @@
 		)
 		(path "/16b5225b-63fa-5713-b294-85b6e65fe5c4/1d3be6dc-2a33-5075-b837-7465068c8e04")
 		(sheetname "Interverrouillage et réglage du courant")
-		(sheetfile "commande.kicad_sch")
+		(sheetfile "sheets/commande.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -37867,7 +37867,7 @@
 		)
 		(path "/dc5120ec-1904-5a72-bacf-420a56cf9f6a/36ae669f-f64b-52ba-a33a-2bc8aaaff7a7")
 		(sheetname "Alimentations externes commutées")
-		(sheetfile "sorties.kicad_sch")
+		(sheetfile "sheets/sorties.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start 0 -1.56)
@@ -38200,7 +38200,7 @@
 		)
 		(path "/018ddaad-5eea-5c10-8cf0-8c45d87c8eba/7129e853-89e1-595b-af60-8b49c3bcb2dc")
 		(sheetname "Entrée USB-C et alimentation logique")
-		(sheetfile "entree.kicad_sch")
+		(sheetfile "sheets/entree.kicad_sch")
 		(attr smd)
 		(fp_line
 			(start -0.237258 0.5225)

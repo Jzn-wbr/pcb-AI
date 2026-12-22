@@ -1,6 +1,6 @@
 # D2 — Routage du 21 décembre 2026
 
-[Carte](../li-charger-1S.kicad_pcb) · [11 vues](D.pdf) · [DRC](DRC.rpt) · [SPEC](../SPEC.md) · [A](A.md) · [B](B.md) · [C6](C.md) · [ADR-050](../ADR.md)
+[Carte](../kicad/li-charger-1S.kicad_pcb) · [11 vues](D.pdf) · [DRC](DRC.rpt) · [SPEC](../SPEC.md) · [A](A.md) · [B](B.md) · [C6](C.md) · [ADR-050](../ADR.md)
 
 **Routage sur deux couches validé le 21 décembre 2026 sur `5aee966`.** D1 `6c036e2` refusée après revue externe. Les 195 empreintes et 506 pastilles de C6 `9ce5e6c` sont conservées, positions, orientations, faces, UUID des empreintes, formes, tailles, perçages et réseaux contrôlés. Aucun changement de B11, de BOM, de profil ou de sérigraphie. FR4 1,6 mm, 98 × 96 mm, 35 µm nominaux par face.
 
@@ -64,7 +64,7 @@ Après une première connexion complète à 3 670 mm et 279 vias, reprise simult
 
 ## Contrôles et reprise
 
-KiCad 9.0.2, ERC et [DRC](DRC.rpt) vierges, parité vérifiée. [Projet](../li-charger-1S.kicad_pro) inchangé et [profil](../li-charger-1S.kicad_dru) identique à [l’original](../rules/JLCPCB-2L-1oz.kicad_dru), SHA256 `292b812a764c76785446b9de5e00c9e76bc58bd4019071f1f99294e81f3874d2`. Relancer depuis le projet `kicad-cli pcb drc --all-track-errors --schematic-parity --exit-code-violations -o /tmp/D.rpt li-charger-1S.kicad_pcb`.
+KiCad 9.0.2, ERC et [DRC](DRC.rpt) vierges, parité vérifiée. [Projet](../kicad/li-charger-1S.kicad_pro) inchangé et [profil](../kicad/li-charger-1S.kicad_dru) identique à [l’original](../kicad/rules/JLCPCB-2L-1oz.kicad_dru), SHA256 `292b812a764c76785446b9de5e00c9e76bc58bd4019071f1f99294e81f3874d2`. Relancer depuis `kicad/` `kicad-cli pcb drc --all-track-errors --schematic-parity --exit-code-violations -o /tmp/D.rpt li-charger-1S.kicad_pcb`.
 
 1 205 segments. Minimum passé de 0,10 à 0,12 mm. Signaux courants 0,12 à 0,18 mm. Après relecture, 254 vias traversants de 0,60/0,30 et dix de 0,50/0,30 en quinconce au sud de U5. Couronnes de 0,15 et 0,10 mm. Trois rapprochements de même réseau sous 0,25 mm hors raccords immédiats, aux coudes de SDA, CC1 et BAT−. Minimum trou–plage CMS de même réseau de 0,125 mm aux Q13–16. Confirmer [les capacités JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities), vias couverts, masque QFN et finition avant commande.
 

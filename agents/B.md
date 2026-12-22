@@ -4,7 +4,7 @@
 
 **Accord préalable sur la BOM.** Ne jamais modifier `BOM.csv` sans l’accord explicite de l’utilisateur. Avant toute modification, présenter les changements proposés (ajouts, retraits, substitutions, valeurs, quantités ou autres champs), leur motif et leurs conséquences. Attendre l’accord avant de les appliquer à la BOM et au schéma. Une demande de poursuivre la phase B ne vaut pas accord sur ces changements.
 
-Générer des fichiers .kicad_sch et .kicad_pro éditables et portables. Finaliser les passifs et la BOM dans le respect de l’accord préalable.
+Créer le projet et le schéma principal éditables et portables dans `kicad/`, les feuilles secondaires dans `kicad/sheets/`. Vérifier les liens hiérarchiques depuis la racine du schéma. Finaliser les passifs et la BOM dans le respect de l’accord préalable.
 
 ## Objectif et déroulement
 
@@ -107,7 +107,7 @@ Reprendre les livrables sans s’appuyer sur les intentions du dessin. Relire su
 
 ## Symboles et empreintes
 
-Rechercher les symboles et empreintes selon l’ordre commun. Importer dans un dossier temporaire. Vérifier référence, broches, correspondance symbole/empreinte, dimensions, orientation, pas, pad thermique, masque, pâte, sérigraphie et courtyard. Tester les nouvelles empreintes sur PCB temporaire avec le profil du fabricant.
+Rechercher les symboles et empreintes selon l’ordre commun. Importer dans un dossier temporaire. Vérifier référence, broches, correspondance symbole/empreinte, dimensions, orientation, pas, pad thermique, masque, pâte, sérigraphie et courtyard. Ranger les symboles dans `kicad/libs/symbols/` et les bibliothèques `.pretty` dans `kicad/libs/footprints/`. Tester les nouvelles empreintes sur PCB temporaire avec le profil du fabricant.
 
 ## Contrôles
 
