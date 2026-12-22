@@ -1,6 +1,6 @@
 # E7 — Dossier de fabrication du 22 décembre 2026
 
-**Sérigraphies intégrées, dossier en revue. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le lot **D2 / E7**. E5 validée sur `dc3376f` reste disponible dans Git. Les deux dessins sont acceptés. La revue porte sur leur intégration et les fichiers de production.
+**Dossier E7 validé le 22 décembre 2026 sur `138213e`. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le lot **D2 / E7**. E5 validée sur `dc3376f` reste disponible dans Git. L’accord couvre les deux sérigraphies, la signature et les fichiers de production.
 
 Le [PDF atelier](E.pdf) montre l’assemblage en couverture, les options de commande p. 2, les vues Gerbv p. 3–5, la pose p. 6–8, l’assemblage et la programmation p. 9 et la fiche de test p. 10. Conserver le brochage du programmateur p. 9, le verso porte uniquement la signature. [Interface firmware](../fabrication/Programmation.md).
 
