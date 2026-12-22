@@ -1,5 +1,7 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
+**Sérigraphie · propositions en attente du choix du verso.** [Recto](images/serigraphie/Recto.png) et [comparatif A, B, C](images/serigraphie/Comparatif.png) étudiés sur copies de `67adc86`. Voir [la reprise en C](reports/C.md#propositions-de-sérigraphie). E5 reste le dossier de référence, sans ces variantes.
+
 **Phase E · APPROVED — dossier E5 sur `dc3376f` validé le 22 décembre 2026.** Base E4 `2a07854`. Seuils du banc, repli sur calibration invalide et retour USB ajoutés au protocole. [Gerbers et perçages](fabrication/Gerbers/). [Rapport E](reports/E.md) · [Dossier atelier](reports/E.pdf) · [Programmation](fabrication/Programmation.md) · [SHA256](fabrication/SHA256SUMS).
 
 **Phase D · APPROVED — révision D2 sur `5aee966`.** Référence avant correction `6c036e2`. **Base validée.** Modification ciblée A/B11 et placement C6 validés le 20 décembre 2026 sur `9ce5e6c`. D1 refusée le 21 décembre après revue externe. Voir ADR-048, [brochage](reports/MCU.csv), [schéma PDF](reports/B.pdf), [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](kicad/li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [brochage et montage](reports/C.pdf#page=11).
