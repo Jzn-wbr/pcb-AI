@@ -2,7 +2,7 @@
 
 ## Stratégie et ordre de routage
 
-Router soi-même par API, scripts KiCad ou édition structurée. Aucun autorouteur ni Freerouting. Recherche géométrique autorisée. Conserver le placement validé. Partir des boucles de courant de chaque mode, en régime continu et transitoire. Identifier références de tension, perturbateurs et chemins communs. Définir le rôle des couches et rendre les réservations de C vérifiables avant le premier tracé.
+Router soi-même en privilégiant l’API native `pcbnew`. Si nécessaire, utiliser du code ponctuel propre au projet ou une édition structurée. Aucun autorouteur ni Freerouting. Recherche géométrique autorisée. Conserver le placement validé. Partir des boucles de courant de chaque mode, en régime continu et transitoire. Identifier références de tension, perturbateurs et chemins communs. Définir le rôle des couches et rendre les réservations de C vérifiables avant le premier tracé.
 
 Adapter cet ordre à la physique du projet.
 
@@ -41,7 +41,7 @@ Préserver les références ADC, amplificateurs, capteurs et rétroactions des c
 
 Distinguer minima du fabricant, dimensions préférées et exceptions locales justifiées. Revenir aux dimensions préférées après les passages contraints. Privilégier les tracés directs à 45° ou orthogonaux. Supprimer microsegments inutiles, zigzags, dérivations mortes, détours et changements de largeur ou de couche évitables.
 
-Vérifier angles rentrants, languettes, intervalles difficiles à graver, étranglements et espacements de même réseau hors couverture du DRC. Examiner les transitions vers les plages, les vias près du masque ouvert et les déséquilibres thermiques à la refusion.
+Vérifier angles rentrants, languettes, intervalles difficiles à graver, étranglements et espacements de même réseau hors couverture du DRC. Pour chaque jeu suspect, examiner le cuivre réuni sur la couche après remplissage, y compris pastilles, raccords, vias et zones. Mesurer le vide réellement à graver entre les bords. Écarter les distances entre segments qui traversent du cuivre continu. Vérifier séparément les encoches réelles et les prises Kelvin. Examiner les transitions vers les plages, la couverture des vias selon les règles communes et les déséquilibres thermiques à la refusion.
 
 ## Vias et zones avec pcbnew
 

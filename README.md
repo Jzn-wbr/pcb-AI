@@ -60,6 +60,6 @@ projets/<nom>/
 └── simulations/
 ```
 
-Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. Le dossier `Gerbers/` est créé lors de l’export. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Voir aussi les [commandes de contrôle](src/README.md).
+Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. Le dossier `Gerbers/` est créé lors de l’export. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Pour les contrôles et les exports, privilégier les outils natifs de KiCad selon les [règles communes](AGENTS.md#outils-et-bibliothèques).
 
 Les validations sont des instructions, pas un verrou logiciel. Le workflow n'a pas été testé de bout en bout sur Debian. Aucun achat automatique.

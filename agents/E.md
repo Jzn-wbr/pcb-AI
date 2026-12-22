@@ -6,9 +6,13 @@ Transformer la révision D validée en un dossier utilisable par le fabricant, l
 
 ## Contrôles avant fabrication
 
-Après validation D, relancer ERC, DRC et parité avec zones remplies. Exporter depuis le PCB de `kicad/` vers `fabrication/Gerbers/` à la racine du projet. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers finaux de `fabrication/Gerbers/`, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
+Après validation D, recalculer les zones sur une copie isolée et relancer ERC, DRC et parité avec les outils natifs de KiCad. Exporter depuis le PCB de `kicad/` vers `fabrication/Gerbers/` à la racine du projet. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers finaux de `fabrication/Gerbers/`, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
 
-Comparer la géométrie réellement exportée à la carte validée, y compris découpe, lumières orientées, couverture des vias, ouvertures des contacts et zones fonctionnelles. Si le remplissage recalculé diffère, préciser quelle copie a servi et vérifier les différences utiles avant libération. Un rendu seul ne mesure pas un jeu inférieur à sa résolution.
+Comparer la géométrie réellement exportée à la carte validée, y compris découpe, lumières orientées, couverture des vias, ouvertures des contacts et zones fonctionnelles. Si le remplissage recalculé diffère, préciser quelle copie a servi et vérifier les différences utiles avant libération. Quantifier les écarts de remplissage et vérifier leur effet sur les connexions, les jeux et les retours avant de conclure à une régression. Un rendu seul ne mesure pas un jeu inférieur à sa résolution.
+
+Consigner la version et les options d’export KiCad dans le rapport. Pour reproduire un lot, reprendre les mêmes couches, origines, unités, attributs, macros et formats de perçage et de lumières. En cas de différence textuelle, identifier sa cause et comparer la géométrie avant de déclarer un défaut. Distinguer la reproductibilité des exports, la vérification de connectivité sur fichiers et les essais électriques physiques.
+
+Superposer les ouvertures de masque, le cuivre et les perçages de chaque face. Appliquer la règle commune sur les vias couverts. Vérifier les espacements suspects sur le cuivre final en tenant compte de tous les raccords. Pour la sérigraphie, vérifier les règles DRC actives et les ouvertures de masque, puis contrôler les traits fins et les vides des dessins selon les limites d’impression. Les règles de texte ne suffisent pas pour les polygones.
 
 ## Dossier fabrication/
 
