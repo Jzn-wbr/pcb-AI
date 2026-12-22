@@ -1,13 +1,19 @@
-# E6 — Dossier de fabrication du 22 décembre 2026
+# E7 — Dossier de fabrication du 22 décembre 2026
 
-**Sérigraphies intégrées, dossier en revue. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le lot **D2 / E6**. E5 validée sur `dc3376f` reste disponible dans Git. Les deux dessins sont acceptés. La revue porte sur leur intégration et les fichiers de production.
+**Sérigraphies intégrées, dossier en revue. Commande suspendue.** [Recto accepté](../images/serigraphie/Recto.png) sur `c17fc03` et [hirondelle](../images/serigraphie/E-Hirondelle.svg) choisie sur `4b54983`. Le [PCB](../kicad/li-charger-1S.kicad_pcb) conserve le routage D2 et le marquage C6. Étiqueter le lot **D2 / E7**. E5 validée sur `dc3376f` reste disponible dans Git. Les deux dessins sont acceptés. La revue porte sur leur intégration et les fichiers de production.
 
-Le [PDF atelier](E.pdf) montre l’assemblage en couverture, les options de commande p. 2, les vues Gerbv p. 3–5, la pose p. 6–8, l’assemblage et la programmation p. 9 et la fiche de test p. 10. Conserver le brochage du programmateur p. 9, le verso ne porte plus de texte. [Interface firmware](../fabrication/Programmation.md).
+Le [PDF atelier](E.pdf) montre l’assemblage en couverture, les options de commande p. 2, les vues Gerbv p. 3–5, la pose p. 6–8, l’assemblage et la programmation p. 9 et la fiche de test p. 10. Conserver le brochage du programmateur p. 9, le verso porte uniquement la signature. [Interface firmware](../fabrication/Programmation.md).
 
-### Finition après E5
+### Signature E7
+
+En bas à droite du verso, deux textes KiCad en miroir, hauteur 1 mm, trait 0,16 mm, hors réservation tactile. Le marquage `github : Jzn-wbr/pcb-AI` et `SHA 14823ab3a82e` renvoie au [commit E6 avant signature](https://github.com/Jzn-wbr/pcb-AI/commit/14823ab3a82e303647f3483ff7c58f0e6601840f). Le commit de livraison E7 contient cet ajout. Ne pas confondre le SHA de référence imprimé avec les SHA256 des fichiers livrés.
+
+Par rapport à E6, seul le Gerber B.SilkS change parmi les neuf fichiers. Rendu Gerbv comparé à 508 dpi, différences limitées à la signature. Aucune superposition avec une ouverture, 312 usinages concordants. ERC et DRC avec parité vierges, y compris après remplissage sur copie pour le DRC. PDF p. 1 et 4 actualisé, vérifier la lecture après impression et montage.
+
+### Finition E6 conservée
 
 - Recto, cadre du curseur élargi incluant les valeurs extrêmes, l’unité, le geste et les conditions de réglage. Les deux lignes génériques des points de test ont disparu. Noms des signaux, consignes de sécurité et polarités conservés.
-- [Verso vu de l’extérieur](../images/serigraphie/Verso-E6.png), groupe KiCad « Hirondelle - verso » de 252 polygones sur B.SilkS. Les 38 contacts donnent 20 cœurs de fleurs, 17 baies et un œil. Les quatre ancrages de J1 forment les ailes des libellules. Le métal et les soudures auront l’aspect de la finition réelle. Aucun dessin dans la bande des électrodes. Voir [l’étude](C.md#propositions-de-sérigraphie).
+- [Verso vu de l’extérieur](../images/serigraphie/Verso-E7.png), groupe KiCad « Hirondelle - verso » de 252 polygones sur B.SilkS. Les 38 contacts donnent 20 cœurs de fleurs, 17 baies et un œil. Les quatre ancrages de J1 forment les ailes des libellules. Le métal et les soudures auront l’aspect de la finition réelle. Aucun dessin dans la bande des électrodes. Voir [l’étude](C.md#propositions-de-sérigraphie).
 - Comparaison des objets KiCad avec `4b54983` identique hors sérigraphie et groupe graphique. Les 507 objets graphiques de sérigraphie coïncident avec la copie choisie. Le classement des tracés change lors de la sauvegarde native. Les deux rendus Gerbv concordent pixel par pixel à 508 dpi avec les propositions acceptées.
 - Seuls les deux Gerbers de sérigraphie ont changé dans le dossier Gerbers. Réexport des neuf fichiers, comparaison des sept autres hors dates, relecture du lot final sous Gerbv et vérification des 13 empreintes. Couverture des 264 vias et ouvertures de mesure conservées. ERC et DRC avec parité relancés, DRC également après remplissage sur copie. Résultats vierges. STEP de E5 conservé, sans sérigraphie. Contrôler sur le premier exemplaire la finesse des fleurs, la lisibilité du curseur et sa sensibilité.
 

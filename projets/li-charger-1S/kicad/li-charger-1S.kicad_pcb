@@ -46114,6 +46114,30 @@
 		(layer "User.2")
 		(uuid "fc64bd17-00ef-495c-a296-5207867078c3")
 	)
+	(gr_text "github : Jzn-wbr/pcb-AI"
+		(at 114.6 142.5 0)
+		(layer "B.SilkS")
+		(uuid "ed87c3c6-e339-442c-9c01-e7319ae10a18")
+		(effects
+			(font
+				(size 1 0.82)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "SHA 14823ab3a82e"
+		(at 114.6 144.8 0)
+		(layer "B.SilkS")
+		(uuid "3f5c4cd6-ee27-477e-b3d2-4d7397e9080b")
+		(effects
+			(font
+				(size 1 0.82)
+				(thickness 0.16)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "1500"
 		(at 193 138.8 0)
 		(layer "F.SilkS")
