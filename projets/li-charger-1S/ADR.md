@@ -164,6 +164,10 @@ Conserver C6 et réserver au verso la bande de retour de 2 mm et le centre de U4
 
 Les trois rapprochements signalés traversent du cuivre continu. L’utilisateur conserve les espacements, les vias couverts de Q13 à Q16 à leur emplacement actuel et la finition HASL sans plomb. La confirmation de la couverture du masque et de la planéité pour les QFN reste à obtenir du fabricant avant commande.
 
-## ADR-052 — Passifs des kits 0603 (A12, proposé)
+## ADR-052 — Passifs des kits 0603 (A12, refusé le 22 décembre 2026)
 
-Pour les cinq cartes, utiliser les valeurs du [stock](../../STOCK.csv) selon la [BOM A12](BOM.csv) et les [calculs A12](reports/A.md), avec sept résistances en série supplémentaires et quatre condensateurs passant en 0603 par carte. Si accepté, ce choix remplace les valeurs incompatibles des ADR antérieurs, notamment 033, 036, 039, 047 et 048, en conservant les fonctions et le brochage B11. Reprendre B à E, conditionner le montage à la qualification des MLCC et contrôler la calibration sur les cinq cartes.
+La proposition `143a3e6` ajoutait sept résistances pour couvrir cinq cartes avec le stock. L’utilisateur refuse l’augmentation du nombre de composants et précise qu’il assemblera deux ou trois cartes.
+
+## ADR-053 — Deux ou trois montages à effectif constant (A13, proposé)
+
+Repartir de E8 avec les mêmes repères et les mêmes capacités nominales, en réservant les [kits](../../STOCK.csv) pour trois montages selon la [BOM](BOM.csv) et le [rapport A13](reports/A.md). Conserver six résistances 0603 hors kit par carte pour les marges de charge et de mesure. Si accepté, ce choix remplace les valeurs et boîtiers incompatibles des ADR antérieurs, notamment 033, 036, 039, 047 et 048. Reprendre B à E et qualifier les MLCC avant fabrication.

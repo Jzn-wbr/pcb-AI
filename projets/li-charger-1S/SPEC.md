@@ -1,7 +1,7 @@
 # Spécifications — Li-CHARGER 1S
 
 ## 1. Nom et objectif
-Chargeur de laboratoire autonome pour batteries LiPo ou Li-ion 1S protégées uniquement, à fin de charge 4,2 V. Le BQ24074 assure la charge CC/CV et le Power Path. Un microcontrôleur économique et très répandu gère le curseur tactile, la consigne et les affichages. Utilisation sans ordinateur après programmation. Cinq cartes identiques entièrement assemblées avec trois sorties SYS OUT, VBUS et 3V3.
+Chargeur de laboratoire autonome pour batteries LiPo ou Li-ion 1S protégées uniquement, à fin de charge 4,2 V. Le BQ24074 assure la charge CC/CV et le Power Path. Un microcontrôleur économique et très répandu gère le curseur tactile, la consigne et les affichages. Utilisation sans ordinateur après programmation. Cinq PCB identiques dont deux ou trois à assembler avec trois sorties SYS OUT, VBUS et 3V3.
 
 ![Concept visuel du chargeur, masque vert](images/concept-pcb.png)
 
@@ -89,7 +89,7 @@ Trois interrupteurs identiques MSS22D18 à glissière CMS (SMD), levier de 2 mm,
 
 - MCU simple et très répandu, hors famille ESP32, programmable par UART depuis les pads pogo dès la première programmation.
 - BQ24074 imposé, référence exacte du lot commandé à vérifier. Tous les autres choix reviennent à la phase A. Comparer coût complet, disponibilité, documentation, programmation sous Debian, ressources tactiles et analogiques, nombre de broches et pilotage des LED. Acquisition tactile intégrée ou externe. Aucun comparateur ni pilote particulier imposé.
-- Prévoir sources du firmware, procédure reproductible de compilation, programmation, vérification et calibration. Tester les cinq exemplaires. L’extinction de l’affichage ne doit pas perturber la régulation CC/CV matérielle.
+- Prévoir sources du firmware, procédure reproductible de compilation, programmation, vérification et calibration. Tester chaque exemplaire assemblé. L’extinction de l’affichage ne doit pas perturber la régulation CC/CV matérielle.
 - Définir en A la commande de la résistance équivalente ISET et sa loi de conversion. Vérifier limites, tolérances, transitoires et défauts. Borner matériellement le courant maximal. Garantir un état sûr pendant démarrage, programmation, chute de tension, perte de commande ou blocage logiciel. Vérifier la coupure sur défaut et l’absence de reprise incontrôlée.
 
 ## 5. Alimentation, tensions, courant de pointe, autonomie
@@ -159,7 +159,7 @@ Fixer la sonde au contact de la cellule. Choisir le mode NTC en CHARGE OFF. Aucu
 
 ## 9. Quantité et budget PCB livré / composants
 
-- 5 PCB identiques, tous destinés au même assemblage complet.
+- 5 PCB identiques, dont 2 ou 3 à assembler entièrement. Conserver le nombre de composants de E8 (`1097c54`), soit 142 pièces par carte et une sonde externe en sus. Dimensionner le stock pour trois montages.
 - Objectif précédemment défini : maximum 2-4 CHF pour le lot de PCB sans prix de livraison, à confirmer par un devis réel.
 - Aucun plafond de prix pour les composants. Privilégier le stock existant et les références courantes à bas prix, en minimisant le coût total sans sacrifier la sécurité.
 

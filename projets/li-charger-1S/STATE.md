@@ -1,8 +1,8 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
-**Phase A · WAITING_APPROVAL · A12 du 22 décembre 2026.** Base E8 `1097c54`, accord consigné sur `c8493e2`. À la demande de l’utilisateur, recalcul pour les cinq cartes avec les kits inventoriés. [Rapport A12](reports/A.md) · [BOM A12](BOM.csv) · [Stock](../../STOCK.csv) · [ADR-052 proposé](ADR.md#adr-052--passifs-des-kits-0603-a12-proposé) · [SPEC](SPEC.md).
+**Phase A · WAITING_APPROVAL · A13 du 22 décembre 2026.** Base E8 `1097c54`, accord consigné sur `c8493e2`. A12 `143a3e6` écartée à la demande de l’utilisateur. Cinq circuits imprimés, deux ou trois assemblages de 142 pièces chacun. [Rapport A13](reports/A.md) · [BOM A13](BOM.csv) · [Stock](../../STOCK.csv) · [ADR-053 proposé](ADR.md#adr-053--deux-ou-trois-montages-à-effectif-constant-a13-proposé) · [SPEC](SPEC.md).
 
-**Prochaine action.** Présenter A12 et attendre accord. B à E à revalider pour cette variante. Le schéma, le PCB, la copie de fabrication de la BOM, les instructions et les Gerbers existants restent ceux de E8. Ne pas les utiliser avec A12. Après accord, reprendre en B dans une nouvelle session avec le [rapport B11](reports/B.md) comme historique, ajouter R58–64, modifier C1/8/9/15 et les valeurs, réviser les conversions, les contrôles et les réservations héritées. Qualification du lot MLCC requise avant fabrication, aucune mesure disponible. Aucun envoi ni achat.
+**Prochaine action.** Présenter A13 et attendre accord. B à E à revalider pour cette variante. Le schéma, le PCB, la copie de fabrication de la BOM, les instructions et les Gerbers existants restent ceux de E8. Ne pas les utiliser avec A13. Après accord, reprendre en B dans une nouvelle session avec le [rapport B11](reports/B.md) comme historique. Garder les repères E8, actualiser valeurs, empreintes C1/8/9/15, conversions et contrôles. Vérifier le lot MLCC avant fabrication, aucune mesure disponible. Aucun envoi ni achat.
 
 ## Historique des révisions précédentes
 
