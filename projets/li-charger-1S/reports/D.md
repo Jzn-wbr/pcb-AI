@@ -1,5 +1,7 @@
 # D2 — Routage du 21 décembre 2026
 
+Les vues de ce rapport conservent la sérigraphie de la revue D2. Pour le marquage actuel, consulter le [dossier E6, pages 3 et 4](E.pdf#page=3).
+
 [Carte](../kicad/li-charger-1S.kicad_pcb) · [11 vues](D.pdf) · [DRC](DRC.rpt) · [SPEC](../SPEC.md) · [A](A.md) · [B](B.md) · [C6](C.md) · [ADR-050](../ADR.md)
 
 **Routage sur deux couches validé le 21 décembre 2026 sur `5aee966`.** D1 `6c036e2` refusée après revue externe. Les 195 empreintes et 506 pastilles de C6 `9ce5e6c` sont conservées, positions, orientations, faces, UUID des empreintes, formes, tailles, perçages et réseaux contrôlés. Aucun changement de B11, de BOM, de profil ou de sérigraphie. FR4 1,6 mm, 98 × 96 mm, 35 µm nominaux par face.
