@@ -1,6 +1,6 @@
 # Li-CHARGER 1S — 22 décembre 2026
 
-**Phase E · WAITING_APPROVAL — E3 du 22 décembre 2026.** Regroupement documentaire de E2 `bd2625e`. [Rapport E](reports/E.md) · [Dossier atelier](fabrication/E.pdf) · [Programmation](fabrication/Programmation.md) · [SHA256](fabrication/SHA256SUMS).
+**Phase E · WAITING_APPROVAL — E4 du 22 décembre 2026.** Réorganisation de E3 `fbe1820`. [Gerbers et perçages](fabrication/Gerbers/). [Rapport E](reports/E.md) · [Dossier atelier](reports/E.pdf) · [Programmation](fabrication/Programmation.md) · [SHA256](fabrication/SHA256SUMS).
 
 **Phase D · APPROVED — révision D2 sur `5aee966`.** Référence avant correction `6c036e2`. **Base validée.** Modification ciblée A/B11 et placement C6 validés le 20 décembre 2026 sur `9ce5e6c`. D1 refusée le 21 décembre après revue externe. Voir ADR-048, [brochage](reports/MCU.csv), [schéma PDF](reports/B.pdf), [SPEC](SPEC.md) `da2bb06`, [BOM](BOM.csv), [schéma](li-charger-1S.kicad_sch), [rapport B](reports/B.md), [table LED conservée](reports/LED.csv), [brochage et montage](reports/C.pdf#page=11).
 
@@ -8,7 +8,7 @@
 
 **Références C6.** [Rapport C](reports/C.md), [assemblage et études](reports/C.pdf), [projet](li-charger-1S.kicad_pro), [profil](rules/JLCPCB-2L-1oz.kicad_dru), [dessus](images/C-dessus.png), [dessous](images/C-dessous.png), [3D](images/C-3D.png). Pour retrouver la carte non routée de C6, utiliser `9ce5e6c`.
 
-**Prochaine action.** Représenter E3 et attendre la validation du dossier. Avant commande, confirmer avec JLCPCB les trois jeux de même réseau, les vias près de Q13–16, les ponts de masque et la finition QFN. Si refus, rouvrir D. Aucun devis réel. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
+**Prochaine action.** Représenter E4 et attendre la validation du dossier. Avant commande, confirmer avec JLCPCB les trois jeux de même réseau, les vias près de Q13–16, les ponts de masque et la finition QFN. Si refus, rouvrir D. Aucun devis réel. Stock à confirmer pour cinq cartes, 80 × 10 kΩ et 5 × 4,99 kΩ en 0603 ±1 %. Firmware absent du dépôt, appliquer le brochage B11 et contrôler le reset et la ROM. Préserver les prises Kelvin, TG2 et TG3 sans reprise directe au plan, les réservations User.1 et User.2 et le tactile. Vérifier après toute synchronisation les 14 pastilles propres au PCB. Le DRC ne valide ni les performances électriques ni la thermique. Respecter ADR-037 et 039 à 041 et les essais sur émulateur de B. Aucune fabrication ni cellule réelle.
 
 ## Accords des 17 au 22 décembre 2026
 
@@ -73,6 +73,6 @@
 
 - 21 décembre 2026, phase E demandée sur D2 validée. Dossier E1 en revue, aucune autorisation de commande.
 
-- 22 décembre 2026, complément documentaire demandé en E2 puis regroupement des documents humains dans un seul PDF en E3. Accord en attente, aucun envoi fournisseur.
+- 22 décembre 2026, complément documentaire demandé en E2 puis regroupement des documents humains dans un seul PDF en E3. En E4, PDF dans reports/ et Gerbers non compressés. Accord en attente, aucun envoi fournisseur.
 
 [Illustration de phase A](images/A.png) à titre indicatif uniquement. Pour le schéma et le placement, se référer aux documents techniques validés.

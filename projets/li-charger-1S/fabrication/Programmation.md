@@ -4,9 +4,9 @@
 
 ## Accès et récupération
 
-[Plan recto](E.pdf#page=6), pogo au pas de 1,27 mm. Dans l’ordre des numéros, sens vu de la cible, JTP1 GND, 2 VLOG en mesure seule, 3 TX PA9 vers RX adaptateur, 4 RX PA10 depuis TX, 5 BOOT0, 6 NRST. USART1 logique 3,3 V, adaptateur haute impédance hors VLOG, aucune injection d’alimentation. TP21 SWDIO et TP22 SWCLK.
+[Plan recto](../reports/E.pdf#page=6), pogo au pas de 1,27 mm. Dans l’ordre des numéros, sens vu de la cible, JTP1 GND, 2 VLOG en mesure seule, 3 TX PA9 vers RX adaptateur, 4 RX PA10 depuis TX, 5 BOOT0, 6 NRST. USART1 logique 3,3 V, adaptateur haute impédance hors VLOG, aucune injection d’alimentation. TP21 SWDIO et TP22 SWCLK.
 
-Après [premier allumage](E.pdf#page=10), CHARGE OFF, USB présent, sans cellule. Maintenir le reset, BOOT0 à VLOG et contrôler PB2/BOOT1 bas avant libération de NRST. Identifier la ROM avec [wchisp série](https://github.com/ch32-rs/wchisp), arrêter si la cible diffère. Écrire puis vérifier l’image compatible seulement quand disponible. Relâcher BOOT0, réinitialiser et contrôler le démarrage Flash. Reprendre la séquence ROM en cas d’échec. Ne jamais forcer PB2 en sortie depuis le banc.
+Après [premier allumage](../reports/E.pdf#page=10), CHARGE OFF, USB présent, sans cellule. Maintenir le reset, BOOT0 à VLOG et contrôler PB2/BOOT1 bas avant libération de NRST. Identifier la ROM avec [wchisp série](https://github.com/ch32-rs/wchisp), arrêter si la cible diffère. Écrire puis vérifier l’image compatible seulement quand disponible. Relâcher BOOT0, réinitialiser et contrôler le démarrage Flash. Reprendre la séquence ROM en cas d’échec. Ne jamais forcer PB2 en sortie depuis le banc.
 
 ## Affectations et états
 

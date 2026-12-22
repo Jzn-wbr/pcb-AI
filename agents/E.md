@@ -6,18 +6,18 @@ Transformer la révision D validée en un dossier utilisable par le fabricant, l
 
 ## Contrôles avant fabrication
 
-Après validation D, relancer ERC, DRC et parité avec zones remplies. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers extraits du ZIP final, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
+Après validation D, relancer ERC, DRC et parité avec zones remplies. Vérifier Gerbers et Excellon PTH/NPTH de la même révision. Avec Gerbv, relire les fichiers finaux de `fabrication/Gerbers/`, inspecter chaque cuivre, masque, sérigraphie, contour et perçages. Contrôler superposition, unités, dimensions, origines, alignement et concordance des perçages avec le PCB (nombre et diamètres). Signaler les limites de lecture.
 
 Comparer la géométrie réellement exportée à la carte validée, y compris découpe, lumières orientées, couverture des vias, ouvertures des contacts et zones fonctionnelles. Si le remplissage recalculé diffère, préciser quelle copie a servi et vérifier les différences utiles avant libération. Un rendu seul ne mesure pas un jeu inférieur à sa résolution.
 
 ## Dossier fabrication/
 
-- Isoler le ZIP du circuit nu. Vérifier intégrité et liste exacte des couches et fichiers d’usinage, sans doublon ni ancienne révision. Fournir hors ZIP le PDF de contrôle, le STEP si possible et une fiche de commande avec options, dimensions, empilage, finition, tolérances utiles, quantités, marquages, prix estimés ou devis daté et réserves.
+- Livrer directement les Gerbers et les perçages Excellon PTH/NPTH dans `fabrication/Gerbers/` pour ouverture dans GerbView de KiCad. Aucun ZIP dans le dépôt. Vérifier intégrité et liste exacte des couches et fichiers d’usinage, sans doublon ni ancienne révision. Fournir le STEP si possible et intégrer dans `reports/E.pdf` les vues de contrôle et la fiche de commande avec options, dimensions, empilage, finition, tolérances utiles, quantités, marquages, prix estimés ou devis daté et réserves.
 - Conserver le format commun de BOM.csv. Ajouter une table par repère reliant à la ligne de BOM, valeur, empreinte et face. Rapprocher les quantités par référence du PCB et de la variante. Expliquer chaque exclusion, accessoire, DNP et référence générique à confirmer. Repérer les manques pour le lot.
 - Pour une pose machine ou un pochoir demandé, séparer les exports correspondants. Vérifier les conventions du prestataire, origine, face, rotations, repères de polarité, concordance pose/BOM et ouvertures de pâte, en particulier aux pads exposés. Signaler toute opération manuelle.
-- Limiter la documentation à un rapport de reprise `reports/E.md`, un seul PDF pour les humains `fabrication/E.pdf` et, pour une carte programmable, `fabrication/Programmation.md` pour l’IA qui développera le firmware. Conserver à côté les fichiers techniques utiles, ZIP, BOM, STEP, SHA256SUMS et exports de production demandés. Aucun PDF de contrôle séparé, fiche Markdown supplémentaire ou CSV annexe de documentation.
+- Limiter la documentation à un rapport de reprise `reports/E.md`, un seul PDF pour les humains `reports/E.pdf` et, pour une carte programmable, `fabrication/Programmation.md` pour l’IA qui développera le firmware. Conserver à côté les fichiers techniques utiles, Gerbers, perçages, BOM, STEP, SHA256SUMS et exports de production demandés. Aucun PDF de contrôle séparé, fiche Markdown supplémentaire ou CSV annexe de documentation.
 - Composer E.pdf dans le style de D.pdf avec pagination continue, révision, titres, vues légendées et sens de lecture. Y réunir fiche de commande, réserves fournisseur, contrôle recto/verso et usinages, plan de pose, table des repères par ligne de BOM, assemblage, accès de programmation et fiche de test imprimable sur une page. Réutiliser les vues validées sans anciens cartouches ni renvois périmés. Préserver les détails au zoom.
-- Vérifier les tables contre leur source et les signaux critiques contre les pastilles finales. Relire les pages rendues du PDF, contrôler les recadrages, la lisibilité, les liens et les espaces de relevé. Tester la reprise avec le seul dossier livré. Signaler les éléments manquants et leurs conséquences.
+- Vérifier les tables contre leur source et les signaux critiques contre les pastilles finales. Relire les pages rendues du PDF, contrôler les recadrages, la lisibilité, les liens et les espaces de relevé. Vérifier les liens entre reports/ et fabrication/. Signaler les éléments manquants et leurs conséquences.
 
 ### Assemblage dans E.pdf
 
@@ -39,6 +39,6 @@ Séparer inspection, contrôles hors tension, premier allumage limité, programm
 
 ## Revue et suivi fournisseur
 
-Dans `reports/E.md`, relier livrables, contrôles, limites et décisions en attente. Vérifier les liens et SHA256 des livrables finaux après la dernière modification. Pour une correction documentaire, contrôler les différences et réutiliser les résultats de la même révision inchangée. Ne régénérer que les sorties affectées.
+Dans `reports/E.md`, relier livrables, contrôles, limites et décisions en attente. Vérifier les liens et SHA256 des livrables finaux, y compris chaque fichier du dossier Gerbers/ après la dernière modification. Pour une correction documentaire, contrôler les différences et réutiliser les résultats de la même révision inchangée. Ne régénérer que les sorties affectées.
 
 Distinguer accord documentaire, aptitude à commander, autorisation de commande et qualification physique. Pour chaque réserve fournisseur, indiquer localisation, mesure, exigence, question et suite en cas de refus. Après autorisation d’envoi, comparer l’aperçu CAM et les éventuelles corrections aux fichiers remis. Consigner réponse, date, devis et référence de lot quand disponibles. Soumettre tout changement de procédé ou de géométrie avant acceptation. Aucun envoi ni achat automatique.
