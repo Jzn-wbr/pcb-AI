@@ -64,3 +64,9 @@ codex --sandbox workspace-write
 ```
 
 > Dans `projets/ma-carte`, définis avec moi une carte USB-C à quatre entrées analogiques 0–3,3 V, sur deux couches, au format 60 × 40 mm. Fais-moi valider `SPEC.md`, puis chaque phase.
+
+## Licence
+
+Les créations originales de pcb-AI sont placées sous [CC0 1.0](LICENSE). Tu peux les copier, les modifier et les commercialiser sans attribution obligatoire.
+
+Les ressources tierces restent soumises à leurs propres conditions, notamment les [bibliothèques KiCad](libraries/), les [modèles 3D](projets/li-charger-1S/reports/C.md), les images et le [profil de fabrication](projets/li-charger-1S/kicad/rules/LICENSE).

@@ -18,6 +18,9 @@ fp-info-cache
 # Fichiers générés
 **/datasheets/
 
+# Fiches techniques conservées localement
+**/sources/**/*.[pP][dD][fF]
+
 # Système
 .DS_Store
 Thumbs.db
