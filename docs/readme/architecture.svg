@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 296" width="1200" height="296">
+  <title>Li-CHARGER 1S — architecture simplifiée</title>
+  <rect width="1200" height="296" fill="#0c1c24"/>
+  <g fill="#14323b" stroke="#46757a" stroke-width="2">
+    <rect x="40" y="32" width="284" height="100" rx="9"/>
+    <rect x="438" y="32" width="324" height="100" rx="9" stroke="#65e4cc"/>
+    <rect x="876" y="32" width="284" height="100" rx="9"/>
+    <rect x="40" y="182" width="284" height="82" rx="9"/>
+    <rect x="438" y="182" width="324" height="82" rx="9"/>
+    <rect x="876" y="182" width="284" height="82" rx="9"/>
+  </g>
+  <path stroke="#65e4cc" stroke-width="3" fill="none" d="M324 82H428m-13-9 13 9-13 9 M762 82H866m-13-9 13 9-13 9 M324 223H428m-13-9 13 9-13 9 M762 223H866m-13-9 13 9-13 9 M600 182V142m-9 13 9-13 9 13"/>
+  <g text-anchor="middle" font-family="DejaVu Sans, sans-serif" fill="#fff" font-size="27" font-weight="bold">
+    <text x="182" y="76">USB-C</text><text x="600" y="76">Charge</text><text x="1018" y="76">Batterie 1S</text>
+    <text x="182" y="232">Curseur tactile</text><text x="600" y="219">Commande</text><text x="1018" y="232">Affichage LED</text>
+    <g font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="normal" fill="#92e5d7">
+      <text x="182" y="110">5 V</text><text x="600" y="110">BQ24074</text><text x="1018" y="110">Li-ion / LiPo protégée</text>
+      <text x="600" y="249">CH32V203</text>
+    </g>
+  </g>
+</svg>

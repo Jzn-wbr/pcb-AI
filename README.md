@@ -1,66 +1,66 @@
-# Workspace PCB — V4
+![pcb-AI — Du prompt au circuit imprimé](docs/readme/pcb-ai.jpg)
 
-## Démarrage
-Depuis la racine du workspace :
+# Décris ta carte. Codex la conçoit dans KiCad.
+
+Tu fixes les exigences dans [SPEC.md](projets/li-charger-1S/SPEC.md). Codex applique les [règles de conception](AGENTS.md), exécute les contrôles et documente chaque phase. **Tu valides chaque phase avant de passer à la suivante.**
+
+[**Démarrer**](#démarrer) · [Ouvrir le projet KiCad](projets/li-charger-1S/kicad/) · [Voir le dossier de fabrication](projets/li-charger-1S/fabrication/)
+
+## Li-CHARGER 1S · Conception KiCad 100 % IA
+
+Chargeur USB-C à commande tactile · 98 × 96 mm · 2 couches
+
+**[A · Architecture](#a--architecture) → [B · Schéma](#b--schéma) → [C · Placement](#c--placement) → [D · Routage](#d--routage) → [E · Fabrication](#e--fabrication)**
+
+## A · Architecture
+
+[![Architecture simplifiée du chargeur, de l’entrée USB-C à la batterie, avec commande tactile et affichage LED](docs/readme/architecture.svg)](projets/li-charger-1S/reports/A.md)
+
+Priorité au [stock personnel](STOCK.csv). La [BOM](projets/li-charger-1S/BOM.csv) regroupe quantités, coûts estimés et recherches AliExpress.
+
+## B · Schéma
+
+[![Schéma KiCad complet de la page 3 — Charge linéaire et partage de puissance autour du BQ24074](docs/readme/schema.png)](projets/li-charger-1S/reports/B.pdf#page=3)
+
+[Schéma complet](projets/li-charger-1S/reports/B.pdf) · [Contrôle électrique](projets/li-charger-1S/reports/ERC.rpt) · [Bibliothèque commune de symboles, empreintes et modèles 3D](libraries/)
+
+## C · Placement
+
+| Plan d’implantation | Rendu KiCad |
+| :---: | :---: |
+| [<img src="docs/readme/placement.png" width="480" alt="Implantation des composants">](projets/li-charger-1S/reports/C.pdf) | [<img src="docs/readme/montage.jpg" width="480" alt="Chargeur avec double affichage LED et curseur tactile">](projets/li-charger-1S/kicad/) |
+
+> « Aligne l’USB-C sur le boîtier. Garde les fixations et montre-moi la vue 3D avant de poursuivre. »
+
+## D · Routage
+
+| Des connexions aux pistes | Cuivre du recto |
+| :---: | :---: |
+| [<img src="docs/readme/routage.gif" width="480" alt="Du placement aux pistes de cuivre">](projets/li-charger-1S/reports/C.pdf#page=2) | [<img src="docs/readme/cuivre.png" width="480" alt="Pistes et plans de cuivre du recto">](projets/li-charger-1S/reports/D.pdf#page=4) |
+
+[11 vues du routage](projets/li-charger-1S/reports/D.pdf) · [0 violation DRC · 0 pastille non connectée](projets/li-charger-1S/reports/DRC.rpt)
+
+## E · Fabrication
+
+[![Du cuivre aux Gerbers, recto et verso](docs/readme/couches.gif)](projets/li-charger-1S/reports/E.pdf)
+
+[Recto](docs/readme/face-0.jpg) · [Verso](docs/readme/face-1.jpg) · [Gerber.zip](projets/li-charger-1S/fabrication/Gerber.zip) · [Paramètres JLCPCB](projets/li-charger-1S/reports/E.md)
+
+### JLCPCB · 5 circuits nus à 1,87 € en promotion
+
+**10,91 € avec pochoir, port estimé et remises.** Hors composants et assemblage.
+
+[![Panier JLCPCB pour cinq circuits nus et un pochoir](docs/readme/panier.png)](https://jlcpcb.com/)
+
+> **Prototype numérique.** [Commande en attente](projets/li-charger-1S/STATE.md). Firmware et essais matériels à réaliser. Aucune cellule réelle avant validation des protections.
+
+## Démarrer
+
+Depuis la racine du dépôt avec Codex CLI, KiCad, Git, Python et uv installés.
+
 ```bash
-cp -r projets/_template projets/mon-pcb
-nano STOCK.csv
-nano projets/mon-pcb/SPEC.md
-tmux new -s pcb
+cp -r projets/_template projets/ma-carte
 codex --sandbox workspace-write
 ```
-Installer au préalable Codex, KiCad CLI récent, Python, tmux, Git et les outils de rendu nécessaires. Vérifier les versions. Autoriser le réseau selon les besoins sans désactiver le sandbox par défaut.
 
-Dans Codex, demander « Travaille sur projets/mon-pcb. Reprends la phase courante et arrête-toi à chaque revue pour me demander mon accord. »
-
-Détacher tmux : Ctrl+B puis D. Revenir : `tmux attach -t pcb`. Codex peut travailler pendant la déconnexion, mais attendra ton accord à la revue.
-
-## Règles de fabrication
-Codex récupère le profil DRC JLCPCB approprié avant le routage, le compare aux capacités officielles et vérifie son activation dans KiCad. À défaut de fichier officiel importable, il utilise le profil communautaire kicad-druid vérifié. Les profils originaux sont archivés dans `kicad/rules/`. Le modèle laisse les largeurs à définir selon le projet. Les contraintes électriques propres au circuit restent nécessaires.
-
-## Validations dans le chat
-| Phase | À inspecter |
-|---|---|
-| A | Architecture, composants, stock, prix et calculs |
-| B | Schéma, alimentation, ERC |
-| C | Placement, mécanique, antenne, rendus 3D |
-| D | Routage couche par couche, pistes, masse, vias, DRC |
-| E | Gerbers avec couches de pâte, Gerber.zip, BOM, STEP, paramètres de fabrication et essais |
-
-À chaque revue, réponds simplement « OK, passe à la suite » si tout te convient. Sinon indique ce que tu souhaites changer, sans format imposé. Codex enregistre l'accord dans STATE.md et actualise ADR.md. Aucun fichier d'approbation à remplir. Ne pas utiliser `codex exec` pour ce dialogue interactif.
-
-Si le contexte devient trop important, demander à Codex de sauvegarder l'état puis quitter et relancer Codex dans une nouvelle session. Il reprend à partir des fichiers ; si une revue est en attente, il te la présente de nouveau avant de demander ton accord.
-
-## Fichiers
-Modifier [AGENTS.md](AGENTS.md) pour les règles communes et le fichier correspondant dans [agents/](agents/) pour une phase précise. Par exemple, en phase A, Codex lit les règles communes et [agents/A.md](agents/A.md). La phase active est indiquée dans `STATE.md`.
-
-`STOCK.csv` recense les composants. Chaque projet possède un cahier des charges `SPEC.md`, un suivi `STATE.md` et un journal des décisions `ADR.md`. La nomenclature `BOM.csv` complète ces trois fichiers. Copier [le modèle](projets/_template/) avant de commencer.
-
-### Où ouvrir un projet
-
-Ouvrir `projets/<nom>/kicad/<nom>.kicad_pro` dans KiCad. Pour Li-CHARGER, ouvrir [li-charger-1S.kicad_pro](projets/li-charger-1S/kicad/li-charger-1S.kicad_pro). Pour transférer la conception, copier tout le dossier `kicad/`. Pour transmettre aussi l’historique des décisions et les livrables, conserver tout le dossier du projet.
-
-```text
-projets/<nom>/
-├── SPEC.md, STATE.md, ADR.md, BOM.csv
-├── kicad/
-│   ├── <nom>.kicad_pro, <nom>.kicad_sch, <nom>.kicad_pcb, <nom>.kicad_dru
-│   ├── sym-lib-table, fp-lib-table
-│   ├── sheets/
-│   ├── libs/
-│   │   ├── symbols/
-│   │   ├── footprints/
-│   │   └── 3d/
-│   └── rules/
-├── fabrication/
-│   ├── Gerbers/
-│   └── Gerber.zip
-├── reports/
-├── images/
-├── sources/
-└── simulations/
-```
-
-Les fichiers KiCad sont créés au fil des phases. Les fichiers `.gitkeep` préservent les dossiers vides du modèle. La phase E livre le dossier `Gerbers/` et son archive `Gerber.zip` avec les couches de pâte des faces concernées. Les sauvegardes automatiques de KiCad restent locales dans `kicad/<nom>-backups/`. La [bibliothèque commune](libraries/) reste à la racine du dépôt. Pour les contrôles et les exports, privilégier les outils natifs de KiCad selon les [règles communes](AGENTS.md#outils-et-bibliothèques).
-
-Les validations sont des instructions, pas un verrou logiciel. Le workflow n'a pas été testé de bout en bout sur Debian. Aucun achat automatique.
+> Dans `projets/ma-carte`, définis avec moi une carte USB-C à quatre entrées analogiques 0–3,3 V, sur deux couches, au format 60 × 40 mm. Fais-moi valider `SPEC.md`, puis chaque phase.
