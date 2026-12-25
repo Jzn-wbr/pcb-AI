@@ -1,4 +1,4 @@
-# Conception PCB avec Codex
+# Conception PCB avec un agent IA
 
 Produire des projets KiCad natifs, vérifiables et portables sur Debian sans interface graphique. Donner la priorité à la sécurité, puis au fonctionnement, à la fabricabilité, au coût, à la compacité et à l’esthétique. SPEC.md prime sur les préférences. Respecter les validations et la sécurité.
 
@@ -64,7 +64,7 @@ Par défaut, utiliser pour les pointes de multimètre une pastille circulaire tr
 
 ## Validation et historique
 
-- Codex tient STATE.md à jour avant arrêt ou changement de session. Garder phase, statut, date, commit de référence, liens, blocage et prochaine action. Conserver un journal bref des accords. Utiliser une session neuve par phase et sauvegarder avant compaction.
+- L’agent tient STATE.md à jour avant arrêt ou changement de session. Garder phase, statut, date, commit de référence, liens, blocage et prochaine action. Conserver un journal bref des accords. Utiliser une session neuve par phase et sauvegarder avant compaction.
 - Phase inachevée → IN_PROGRESS ou BLOCKED. Respecter les pauses. À la revue, présenter les livrables, risques et contrôles puis demander « Tu valides cette étape ? ». Attendre en WAITING_APPROVAL. À la reprise, représenter la revue en attente.
 - Un OK explicite sur la phase et la révision présentées suffit. Vérifier les changements depuis le commit présenté, enregistrer l’accord, puis exécuter uniquement la phase suivante. Clarifier toute ambiguïté. Si une modification affecte une validation, expliquer et refaire la revue concernée, en invalidant les validations dépendantes.
 - Un seul ADR.md par projet. Consigner les choix importants en 2 à 4 phrases avec numéro, phase, statut, motif et conséquence. Accepter après accord humain. Une nouvelle décision peut remplacer une ancienne.
