@@ -56,12 +56,14 @@ Priorité au [stock personnel](STOCK.csv). La [BOM](projets/li-charger-1S/BOM.cs
 
 ## Démarrer
 
-Depuis la racine du dépôt avec Codex CLI, KiCad, Git, Python et uv installés.
+Depuis la racine du dépôt avec Codex CLI ou Claude Code, KiCad, Git, Python et uv installés.
 
 ```bash
 cp -r projets/_template projets/ma-carte
 codex --sandbox workspace-write
 ```
+
+Avec Claude Code 2.1.277 ou plus récent, remplace la dernière commande par `claude`. `AGENTS.md` est lu automatiquement, sans `CLAUDE.md`.
 
 > Dans `projets/ma-carte`, définis avec moi une carte USB-C à quatre entrées analogiques 0–3,3 V, sur deux couches, au format 60 × 40 mm. Fais-moi valider `SPEC.md`, puis chaque phase.
 
